@@ -1,0 +1,428 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-06T10:59:06Z",
+ "title": "Design System: Ahmed Gamal · Site",
+ "extensions": {
+  "colorMeta": {
+   "brass": {
+    "role": "primary",
+    "displayName": "Signature Brass · النحاسي",
+    "canonical": "#BA984C",
+    "tonalRamp": [
+     "#BA984C"
+    ],
+    "note": "No tints or ramps by rule (The No-New-Shade Rule). One moment per screen."
+   },
+   "ink": {
+    "role": "neutral",
+    "displayName": "Warm Black · الحبر",
+    "canonical": "#0B0A09",
+    "tonalRamp": [
+     "#0B0A09",
+     "#302D22",
+     "#514E49",
+     "#7C7870",
+     "#938F85",
+     "#A79F8C",
+     "#D3CEBF",
+     "#EDE7D8"
+    ],
+    "note": "The ramp is the palette's own tints, not new colours."
+   },
+   "paper": {
+    "role": "neutral",
+    "displayName": "Warm Paper · الورقي",
+    "canonical": "#EDE7D8",
+    "tonalRamp": [
+     "#0B0A09",
+     "#302D22",
+     "#514E49",
+     "#7C7870",
+     "#938F85",
+     "#A79F8C",
+     "#D3CEBF",
+     "#EDE7D8"
+    ],
+    "note": "The ramp is the palette's own tints, not new colours."
+   },
+   "step-on-ink": {
+    "role": "neutral",
+    "displayName": "Step on Ink",
+    "canonical": "#302D22",
+    "tonalRamp": [
+     "#302D22"
+    ],
+    "note": "Decorative, never carries text (1.44:1)."
+   },
+   "step-on-paper": {
+    "role": "neutral",
+    "displayName": "Step on Paper",
+    "canonical": "#D3CEBF",
+    "tonalRamp": [
+     "#D3CEBF"
+    ],
+    "note": "Decorative, never carries text (1.28:1)."
+   },
+   "muted-on-ink": {
+    "role": "neutral",
+    "displayName": "Muted on Ink",
+    "canonical": "#938F85",
+    "tonalRamp": [
+     "#938F85"
+    ]
+   },
+   "muted-on-paper": {
+    "role": "neutral",
+    "displayName": "Muted on Paper",
+    "canonical": "#65625C",
+    "tonalRamp": [
+     "#65625C"
+    ]
+   },
+   "hairline-on-ink": {
+    "role": "neutral",
+    "displayName": "Hairline on Ink",
+    "canonical": "#514E49",
+    "tonalRamp": [
+     "#514E49"
+    ]
+   },
+   "hairline-on-paper": {
+    "role": "neutral",
+    "displayName": "Hairline on Paper",
+    "canonical": "#A79F8C",
+    "tonalRamp": [
+     "#A79F8C"
+    ]
+   },
+   "rule": {
+    "role": "neutral",
+    "displayName": "Rule",
+    "canonical": "#7C7870",
+    "tonalRamp": [
+     "#7C7870"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "The arc's stage name and the closing only."
+   },
+   "display-en": {
+    "displayName": "Display (English)",
+    "purpose": "Condensed wdth 87.5; the English closing takes wdth 75 in caps."
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "The opening claim (two lines on every desktop) and the sibling page titles."
+   },
+   "section-title": {
+    "displayName": "Section title",
+    "purpose": "Section heads, including the campaign arc."
+   },
+   "title": {
+    "displayName": "Title",
+    "purpose": "Menu links and the closing's call line."
+   },
+   "subhead": {
+    "displayName": "Subhead",
+    "purpose": "Chapters, cards, the opening's second line at reading weight."
+   },
+   "lead": {
+    "displayName": "Lead",
+    "purpose": "The line under a title, 27em measure."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Reading text, buttons, fields, 30em measure."
+   },
+   "body-en": {
+    "displayName": "Body (English)",
+    "purpose": "90% of the Arabic body."
+   },
+   "label": {
+    "displayName": "Label",
+    "purpose": "Labels, meta, captions, chrome. Arabic floor 14.5."
+   },
+   "label-en": {
+    "displayName": "Label (English)",
+    "purpose": "Caps typed as caps, 0.06em tracking. English floor 13."
+   },
+   "latin-in-arabic": {
+    "displayName": "Latin inside Arabic",
+    "purpose": "Acumin at 100%, twin weight 360 in text and 650 in headings."
+   },
+   "wordmark": {
+    "displayName": "Wordmark",
+    "purpose": "AHMED GAMAL in the header, 0.06em (0.03em in the 360–389 Arabic header)."
+   }
+  },
+  "shadows": [],
+  "motion": [
+   {
+    "name": "ease",
+    "value": "cubic-bezier(.65,0,.35,1)",
+    "purpose": "Moves between two places: the page stair, the cover (G-OD1), the viewer (S7-AN1), glides; and the header button fade."
+   },
+   {
+    "name": "out",
+    "value": "cubic-bezier(.2,.7,.2,1)",
+    "purpose": "Arrivals and entrances: reveals, the arc's rise, the stage wipe, hover nudges, the closing word."
+   },
+   {
+    "name": "in",
+    "value": "cubic-bezier(.5,0,.75,0)",
+    "purpose": "Exits: the closing word leaving (G-AN1)."
+   },
+   {
+    "name": "t-fast",
+    "value": "200ms",
+    "purpose": "Feedback and exits: colour, the cursor label, hover nudges leaving, the closing word leaving, reduced-motion cross-fades (G-AN1, G-AN3)."
+   },
+   {
+    "name": "t-move",
+    "value": "480ms",
+    "purpose": "State and entrances: hover nudges entering, reveal fades, the arc's text fade, the viewer's travel (S7-AN1)."
+   },
+   {
+    "name": "t-stage",
+    "value": "600ms",
+    "purpose": "The arc's image wipe and brass marker, the reveal's rise, the closing word's entrance."
+   },
+   {
+    "name": "page-stair",
+    "value": "640ms linear",
+    "purpose": "The five-tread page transition (documented web exception to identity 15), and the cover's flight with it (G-OD1)."
+   },
+   {
+    "name": "signature-width",
+    "value": "scroll-linked, wdth 75 → 100, linear",
+    "purpose": "S4-OD2: the footer signature widens to the edge with the scroll, from 600px wide."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "phone",
+    "value": "599px"
+   },
+   {
+    "name": "arc-stacked",
+    "value": "700px"
+   },
+   {
+    "name": "menu",
+    "value": "900px"
+   },
+   {
+    "name": "tablet",
+    "value": "1023px"
+   },
+   {
+    "name": "portrait-tablet",
+    "value": "1100px"
+   },
+   {
+    "name": "desktop-s",
+    "value": "1279px"
+   },
+   {
+    "name": "wide",
+    "value": "1920px"
+   },
+   {
+    "name": "max",
+    "value": "2560px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Primary Button (on Paper)",
+   "kind": "button",
+   "refersTo": "button-primary-on-paper",
+   "description": "The one solid action on a Paper ground.",
+   "html": "<a class=\"ds-btn\" href=\"#\">أرسل موجز مشروعك</a>",
+   "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:#0B0A09;color:#EDE7D8;font:500 18px/1 'cofo-sans-pro-arabic','Vazirmatn',sans-serif;border:0;border-radius:0;text-decoration:none;transition:background-color 200ms linear}.ds-btn:hover{background:#302D22}.ds-btn:focus-visible{outline:2px solid #0B0A09;outline-offset:3px}"
+  },
+  {
+   "name": "Primary Button (on Ink)",
+   "kind": "button",
+   "refersTo": "button-primary-on-ink",
+   "description": "The one solid action on an Ink ground.",
+   "html": "<a class=\"ds-btn-ink\" href=\"#\">Send your brief</a>",
+   "css": ".ds-btn-ink{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;background:#EDE7D8;color:#0B0A09;font:500 16.2px/1 'acumin-variable','Archivo',sans-serif;border-radius:0;text-decoration:none}.ds-btn-ink:hover{background:#D3CEBF}.ds-btn-ink:focus-visible{outline:2px solid #EDE7D8;outline-offset:3px}"
+  },
+  {
+   "name": "Text Link",
+   "kind": "custom",
+   "refersTo": "",
+   "description": "Every action that is not the primary one: a 2px rule that thickens to 4px.",
+   "html": "<a class=\"ds-lnk\" href=\"#\">شاهد الأعمال</a>",
+   "css": ".ds-lnk{display:inline-block;color:#0B0A09;border-bottom:2px solid currentColor;padding-bottom:3px;font:500 18px/1.3 'cofo-sans-pro-arabic','Vazirmatn',sans-serif;text-decoration:none}.ds-lnk:hover{border-bottom-width:4px;padding-bottom:1px}.ds-lnk:focus-visible{outline:2px solid #0B0A09;outline-offset:3px}"
+  },
+  {
+   "name": "Arrow Button",
+   "kind": "button",
+   "refersTo": "arrow-button-on-paper",
+   "description": "Square strip arrow; brass on hover (interactive brass, mouse state only).",
+   "html": "<button class=\"ds-arw\" type=\"button\" aria-label=\"Next\">→</button>",
+   "css": ".ds-arw{width:48px;height:48px;border:0;border-radius:0;background:#D3CEBF;color:#0B0A09;font:500 22px/1 'acumin-variable','Archivo',sans-serif;cursor:pointer;transition:background-color 200ms linear}.ds-arw:hover,.ds-arw:focus-visible{background:#BA984C;color:#0B0A09}.ds-arw:focus-visible{outline:2px solid #0B0A09;outline-offset:3px}"
+  },
+  {
+   "name": "Field",
+   "kind": "input",
+   "refersTo": "",
+   "description": "No box: a 2px bottom rule that thickens to 4px on focus; the label darkens.",
+   "html": "<label class=\"ds-fld\"><span>الاسم</span><input type=\"text\"></label>",
+   "css": ".ds-fld{display:grid;gap:4px;font:500 15px/1.4 'cofo-sans-pro-arabic','Vazirmatn',sans-serif;color:#65625C}.ds-fld input{appearance:none;background:transparent;border:0;border-bottom:2px solid #0B0A09;border-radius:0;min-height:48px;padding:12px 0 10px;font:500 18px/1.6 'cofo-sans-pro-arabic','Vazirmatn',sans-serif;color:#0B0A09}.ds-fld input:focus-visible{outline:none;border-bottom-width:4px;padding-bottom:8px}.ds-fld:focus-within{color:#0B0A09}"
+  },
+  {
+   "name": "Chip",
+   "kind": "chip",
+   "refersTo": "chip-selected",
+   "description": "A choice on a 2px rule; the chosen one is a solid block.",
+   "html": "<label class=\"ds-chip\"><input type=\"radio\" name=\"from\" checked><span>وكالة</span></label>",
+   "css": ".ds-chip{position:relative;display:inline-flex}.ds-chip input{position:absolute;inset:0;opacity:0;margin:0}.ds-chip span{display:inline-flex;align-items:center;min-height:44px;padding:12px 24px;border-bottom:2px solid #0B0A09;font:500 18px/1.3 'cofo-sans-pro-arabic','Vazirmatn',sans-serif;color:#0B0A09}.ds-chip input:checked+span{background:#0B0A09;color:#EDE7D8}.ds-chip input:focus-visible+span{outline:2px solid #0B0A09;outline-offset:3px}"
+  },
+  {
+   "name": "Campaign Arc Stair",
+   "kind": "custom",
+   "refersTo": "arc-marker",
+   "description": "Five equal treads in the step tone on a 2px floor; one brass step marks the chosen stage.",
+   "html": "<div class=\"ds-arc\"><i style=\"height:48px\"></i><i style=\"height:96px\"></i><i style=\"height:144px\" class=\"on\"></i><i style=\"height:192px\"></i><i style=\"height:240px\"></i></div>",
+   "css": ".ds-arc{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;width:480px;border-bottom:2px solid #EDE7D8;background:#0B0A09;padding-top:24px}.ds-arc i{display:block;background:#302D22}.ds-arc i.on{background:#BA984C}"
+  },
+  {
+   "name": "Cursor Label",
+   "kind": "custom",
+   "refersTo": "cursor-label",
+   "description": "Mouse only: a golden rectangle in brass with one word in Ink; Paper over the closing.",
+   "html": "<span class=\"ds-cur\">شاهد</span>",
+   "css": ".ds-cur{display:inline-grid;place-items:center;width:78px;height:48px;background:#BA984C;color:#0B0A09;font:500 15px/1 'cofo-sans-pro-arabic','Vazirmatn',sans-serif}"
+  },
+  {
+   "name": "Header Thread",
+   "kind": "nav",
+   "refersTo": "header-thread",
+   "description": "G-CZ1: the header scroll rule in brass, a margin-wide seed growing to full width; Ink over the closing's Brass ground (F1). Frame, not a moment.",
+   "html": "<div class=\"ds-hd\"><b>AHMED GAMAL</b><i style=\"width:40%\"></i></div>",
+   "css": ".ds-hd{position:relative;height:60px;display:flex;align-items:center;justify-content:flex-end;padding:0 72px;background:#EDE7D8;color:#0B0A09;font:700 13.5px/1 'acumin-variable','Archivo',sans-serif;letter-spacing:.06em}.ds-hd i{position:absolute;bottom:0;right:0;height:2px;background:#BA984C}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Architecture of Victory · هندسة الانتصار",
+  "overview": "الموقع صفحة من دليل أحمد، لا بورتفوليو عام: البناء يحمل الوضوح، وصورة العميل تحمل إحساس المنافسة. الهيدر والتذييل هما إطار المنشورات والعروض نفسه، وبينهما تتبادل الأرضيات (الورقي ثم الحبر) قسمًا قسمًا حتى الختام النحاسي. لا زخرفة تعوّض بنية ضعيفة: الشبكة، والهوامش، وخط الأرضية تأتي قبل أي صورة أو حركة.\n\nالكثافة هادئة ومتزنة. كل قسم في الرئيسية شاشة واحدة، والعناوين جمل كبيرة بصوت أحمد، والصور تصاميم عملاء كاملة بألوانها لا تُقص ولا يُكتب عليها. الإشارة الوحيدة الخاصة بالعلامة هي درجات الانتصار: درج يقف على أرضية، يظهر وظيفيًا في مسار الحملة وفي الانتقال بين الصفحات.\n\nالمرفوض صراحةً (07 القسم 4، و01): النيون، والـ glitch، والجزيئات، وشاشة التحميل، والفيديو بصوت، والأيقونات، والظلال والتوهج والتدرجات والحواف المستديرة، وأي لون رابع.",
+  "keyCharacteristics": [
+   "ثلاثة ألوان: الحبر والورقي يعملان، والنحاسي لحظة واحدة.",
+   "مسطح وحاد الزوايا: لا ظل، ولا تدرج، ولا استدارة.",
+   "عربي أولًا (RTL) وإنجليزي بنسبة 90%، بمقياس واحد وأدوار واحدة.",
+   "شبكة العرض: 12 عمودًا، وفواصل 24، وكل مسافة من مضاعفات 12.",
+   "تصميم العميل كاملًا بهويته، وهوية أحمد تؤطره فقط.",
+   "درج واحد يقف على أرضية، بوضع الظل."
+  ],
+  "rules": [
+   {
+    "name": "The Thread-to-Trophy Rule",
+    "body": "النحاسي يعني التتويج. كل صفحة تبدأ ببذرة نحاسية في الهيدر وتمتلئ مع النزول حتى الختام، فيصل الختام وعدًا تحقق لا لونًا جديدًا. لا يُضاف نحاسي لا يخدم هذا المعنى (G-CZ1).",
+    "section": "colors"
+   },
+   {
+    "name": "The Three Grounds Rule",
+    "body": "الأرضية تحدد الألوان كلها: `.ed` (الورقي) و`.md` (الحبر) و`.an` (النحاسي) تبدّل الأدوار `--bg` و`--fg` و`--mu` و`--hl` و`--st` و`--fgh`. المكونات تستخدم الأدوار، ولا تستخدم قيمة لون ثابتة.",
+    "section": "colors"
+   },
+   {
+    "name": "The One Brass Moment Rule",
+    "body": "لحظة نحاسية واحدة في كل شاشة، والختام الثابت استثناء وحيد يُقرأ لحظة واحدة (قرار 10 نوفمبر). خيط الهيدر إطار ولا يُحسب (G-CZ1). النحاسي التفاعلي (الأسهم والملصق) حالة مرور لا لون ثابت، ولا يجتمع مع لحظة نحاسية ثابتة في الشاشة نفسها: فوق الختام يصير الملصق ورقيًا ومرور الأسهم بلون النص (قرار 15 نوفمبر). فحص `brass` في `tools/test.js` يعدّ اللحظات في كل شاشة.",
+    "section": "colors"
+   },
+   {
+    "name": "The Ink-on-Brass Rule",
+    "body": "النص على النحاسي بالحبر دائمًا (7.24:1). لا ورقي ولا أبيض على النحاسي، ولا نص نحاسي على الورقي بأي حجم (2.22:1). فحص آلي.",
+    "section": "colors"
+   },
+   {
+    "name": "The No-New-Shade Rule",
+    "body": "لا تدرجات، ولا شفافيات، ولا درجات جديدة من النحاسي أو غيره. الاستثناء الوحيد طبقة الخفوت بلون الأرضية (55%) على تصميم خارج البؤرة، وهي حالة عرض (قرار 15 نوفمبر).",
+    "section": "colors"
+   },
+   {
+    "name": "The Client Colors Rule",
+    "body": "داخل تصميم العميل تحكم ألوانه كاملة. الحبر والورقي والنحاسي يؤطرونه فقط، ولا يُعاد تلوين شيء منه.",
+    "section": "colors"
+   },
+   {
+    "name": "The Ninety Percent Rule",
+    "body": "كل دور إنجليزي يأخذ 90% من حجم الدور العربي (`--k:.9`)، فيُقرآن بحجم واحد. الإنجليزي داخل التصاميم والعروض على 90% أيضًا.",
+    "section": "typography"
+   },
+   {
+    "name": "The Twin Weight Rule",
+    "body": "الكلمة اللاتينية داخل العربي على الموقع بـ Acumin بحجم 100%، بالوزن التوأم 360 داخل النص و650 داخل العناوين، ومعلّمة بالإنجليزية لقارئ الشاشة (قرار 5 ديسمبر).",
+    "section": "typography"
+   },
+   {
+    "name": "The Reading Floor Rule",
+    "body": "لا عربي تحت 14.5 بكسل، ولا إنجليزي تحت 13، ولا تباعد حروف في العربي أبدًا. القراءة العربية بوزن 500، لأن ساق CoFo 400 أخف بـ 22% من Acumin بجانبه.",
+    "section": "typography"
+   },
+   {
+    "name": "The Phrase Lock Rule",
+    "body": "السطر ينكسر بين العبارات لا داخلها. «الرياضات الإلكترونية» (ومعها حرف الجر قبلها)، و«الدوري السعودي» و«المنتخب السعودي» و«الاتحاد السعودي»، وأسماء المشاريع، أقفال `.lk` ذرّية يضعها البناء. نقطة الفصل « · » لا تنهي سطرًا (`.ey2` و`.sepx`).",
+    "section": "typography"
+   },
+   {
+    "name": "The Tabular-Where-Needed Rule",
+    "body": "الأرقام الجدولية على اللاتيني والأرقام فقط (العدّادات، والسنوات، والأرقام)، لا على الصفحة كلها: ميزة tnum في CoFo توسّع المسافة بين الكلمات العربية.",
+    "section": "typography"
+   },
+   {
+    "name": "The Twelve Rule",
+    "body": "كل مسافة من مضاعفات 12. الحواف تتطابق أو تبتعد 24 على الأقل: لا اقتراب ناقص.",
+    "section": "layout"
+   },
+   {
+    "name": "The One Screen Rule",
+    "body": "قسم الرئيسية يُرى كاملًا في شاشة، ويُختبر على المقاسات الكاملة وعلى شاشات المتصفح الحقيقية (1366 × 657، و1440 × 789، و1536 × 730، و1920 × 969).",
+    "section": "layout"
+   },
+   {
+    "name": "The Flat Ground Rule",
+    "body": "لا ظلال، ولا توهج، ولا تدرجات، ولا ضبابية خلفية. ما يحتاج أن يبرز يأخذ أرضية أخرى أو كتلة مصمتة.",
+    "section": "elevation"
+   },
+   {
+    "name": "The Square Rule",
+    "body": "لا استدارة في أي مكان. الدائرة الوحيدة المسموحة صورة الحساب على المنصات، وليست على الموقع.",
+    "section": "shapes"
+   },
+   {
+    "name": "The Stair on a Floor Rule",
+    "body": "الدرج يقف على أرضية (خط 2 بكسل أو حافة الصورة) ولا يطفو، ولا يوضع على تصميم العميل، ولا يحمل نصًا. على الموقع وظيفي فقط: مسار الحملة والانتقال (قرار 17 نوفمبر).",
+    "section": "shapes"
+   }
+  ],
+  "dos": [
+   "**Do** ابنِ بالأدوار (`--bg` و`--fg` و`--mu` و`--hl` و`--st`) واترك الأرضية تبدّلها.",
+   "**Do** اجعل النحاسي لحظة واحدة في الشاشة تعني التتويج، والنص عليه بالحبر (#0B0A09). الخيط في الهيدر إطار.",
+   "**Do** اعرض تصميم العميل كاملًا بنسبته، داخل إطار بدرجة الدرج، بـ `object-fit: contain`.",
+   "**Do** اجعل كل مسافة من سلم 12 (12 و24 و36 و48 و72 و96)، والحواف متطابقة أو على بعد 24.",
+   "**Do** استخدم فعلًا أساسيًا واحدًا بكتلة مصمتة، وكل ما عداه رابط نصي على خط 2 بكسل.",
+   "**Do** اجعل الإنجليزي 90% من العربي، واللاتيني داخل العربي بالوزن التوأم 360 و650.",
+   "**Do** اختبر كل قسم في الرئيسية على شاشة واحدة، وعلى 320 بكسل وتكبير 400%، باللغتين."
+  ],
+  "donts": [
+   "**Don't** تضع نصًا نحاسيًا على الورقي، ولا نصًا ورقيًا أو أبيض على النحاسي.",
+   "**Don't** تضيف لونًا رابعًا، أو تدرجًا، أو شفافية، أو درجة جديدة من النحاسي.",
+   "**Don't** تضيء النحاسي التفاعلي باللمس، ولا تفتح القائمة أو أي تنقل على أرضية نحاسية.",
+   "**Don't** تستخدم ظلًا، أو توهجًا، أو حافة مستديرة، أو زرًا بإطار.",
+   "**Don't** تقص تصميم العميل، أو تمدده، أو تضع فوقه مؤثرًا أو نصًا أو درجًا.",
+   "**Don't** تضع درجًا يطفو أو يحمل نصًا، أو درجًا ثانيًا في الشاشة.",
+   "**Don't** تضيف تباعد حروف للعربي، أو عربيًا تحت 14.5 بكسل، أو إنجليزيًا تحت 13.",
+   "**Don't** تضيف أيقونات: ↗ للرابط الخارجي و← للتسلسل فقط.",
+   "**Don't** تستخدم نيونًا، أو glitch، أو جزيئات، أو شاشة تحميل، أو فيديو بصوت.",
+   "**Don't** تستخدم Indigo ‏#604CBA أو أي أثر من هوية Gimy."
+  ]
+ }
+}

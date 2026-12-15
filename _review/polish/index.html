@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>polish · الصقل والشهادة · v0.18.0</title>
+<meta name="claude:search" content="Review board for the final polish pass and audit of a bilingual portfolio website: fixes already applied with proof, six small decisions waiting for approval with before and after screenshots, an audit score out of twenty and a pre-publishing checklist. Arabic, right to left, ink paper and brass palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Vazirmatn:wght@400;500;700&display=swap">
+<style>
+/* VOICE: a site director's sign-off sheet: exact, calm, decisions first.
+   IDEA: the brand's own end card: ink, paper, one brass mark per code (the recommendation).
+   PICTURE: the before/after captures themselves, same size, one above the other.
+   COLOUR and TYPE: Ink #0B0A09, Paper #EDE7D8, Brass #BA984C; Vazirmatn + Archivo (the site's calibrated stand-ins).
+   LAYOUT: summary first, the six decisions, then what was applied, the certificate, the list before publishing. */
+:root{color-scheme:light;--ink:#0B0A09;--pap:#EDE7D8;--br:#BA984C;--mu:#5d5a52;--st:#D3CEBF;--f:"Vazirmatn",system-ui,sans-serif;--fe:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pap);color:var(--ink);font:17px/1.7 var(--f);overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.w{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.25;margin:0 0 12px;text-wrap:balance}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:21px}
+.lt{font-family:var(--fe)}code{font-family:var(--fe);font-size:.92em;overflow-wrap:anywhere;background:var(--st);padding:0 4px}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;vertical-align:top;padding:10px 8px;border-bottom:2px solid var(--st)}th{font-weight:700;font-size:15px;color:var(--mu)}
+a{color:inherit}img{display:block;max-width:100%;height:auto;background:var(--st)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--pap)}.top h1{font-size:clamp(30px,4.2vw,50px);margin-bottom:16px}.top p{max-width:64ch;margin:0 0 10px;color:#cfc9bb}
+.kpis{display:flex;flex-wrap:wrap;gap:28px;margin-top:24px}.kpis b{display:block;font:700 34px/1 var(--fe)}.kpis span{font-size:14px;color:#a8a294}
+</style>
+<header class="band top"><div class="w">
+<p class="lt" style="color:var(--br);margin-bottom:8px">AG_Site · v0.17.2 ← v0.18.0 · polish + audit</p>
+<h1>الموقع نظيف: 4 إصلاحات اتطبقت من غير ما يتحرك بكسل، و6 قرارات صغيرة مستنياك.</h1>
+<p>مريت على الـ 24 صفحة باللغتين: كل المقاسات، ولوحة المفاتيح، واللمس، والحركة شغالة ومقفولة، والنصوص قدام claude/27 و02، والكود قدام DESIGN.md و01. اللي ليه إجابة واحدة صح ومن غير أي تغيير ظاهر اتطبق في v0.18.0. واللي بيحرّك حاجة في الشكل، حتى لو 2 بكسل، هنا قدامك بقبل وبعد على نفس المقاس.</p>
+<p>البنود المقفولة في 01 (الإصدار 2.25) ما اتلمستش: سطر دور OVERWATCH، وتصميم إنجلترا في FIFAe، وترتيب المنتخبات، وNWPO. الرد على كل رمز: <b>اعتمد</b> أو <b>تجاهل</b> أو <b>عدّل</b>، والتوصية عليها علامة نحاسية.</p>
+<div class="kpis"><div><b>4 + 1</b><span>إصلاحات مطبقة، وأداة فحص (T-PL1)</span></div><div><b>6</b><span>قرارات مستنياك، ولا نص جديد</span></div><div><b>0</b><span>فرق ظاهر من 320 لـ 2560 (24 صفحة × 9 مقاسات)</span></div><div><b>18/20</b><span>شهادة audit</span></div></div>
+</div></header>
+
+<style>
+.sum td:first-child{font-family:var(--fe);font-weight:700;white-space:nowrap}.rec{display:inline-block;background:var(--br);color:var(--ink);padding:0 8px;font-weight:700;font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:0 8px;border:2px solid var(--ink)}.tag.on{background:var(--ink);color:var(--pap)}
+</style>
+<section class="band"><div class="w">
+<h2>الخلاصة</h2>
+<div style="overflow-x:auto"><table class="sum">
+<thead><tr><th>الرمز</th><th>الحالة</th><th>المشكلة</th><th>توصيتي</th></tr></thead>
+<tbody>
+<tr><td><a href="#s7-pl1">S7-PL1</a></td><td><span class="tag">مستنيك</span></td><td>رأس صفحة المشروع: الخطوط الثلاثة فوق النوع والجهة والدور على ارتفاعين (فرق 4 بكسل)</td><td><span class="rec">A</span> الثلاثة على خط واحد</td></tr>
+<tr><td><a href="#s10-pl2">S10-PL2</a></td><td><span class="tag">مستنيك</span></td><td>صفحة الموجز: زر الهيدر «أرسل الموجز» بيودّي على نفس الصفحة، وجنبه زر النموذج</td><td><span class="rec">A</span> يختفي هناك ومكانه محجوز</td></tr>
+<tr><td><a href="#g-pl4">G-PL4</a></td><td><span class="tag">مستنيك</span></td><td>خط المرور تحت العناوين الكبيرة 3 بكسل، برا سلّم 1 و2 و4، والضغط على اللمس 2</td><td><span class="rec">A</span> 4 بكسل في المرور والضغط</td></tr>
+<tr><td><a href="#s8-pl1">S8-PL1</a></td><td><span class="tag">مستنيك</span></td><td>الخدمات: علامة الخدمة اللي الرابط وصلها خط 6 بكسل، برا السلّم</td><td><span class="rec">A</span> 4 بكسل</td></tr>
+<tr><td><a href="#g-pl5">G-PL5</a></td><td><span class="tag">مستنيك</span></td><td>تحديد النص بأزرق المتصفح</td><td><span class="rec">A</span> لون النص كتلة ولون الأرضية نص</td></tr>
+<tr><td><a href="#g-pl6">G-PL6</a></td><td><span class="tag">مستنيك</span></td><td>الرئيسية على الموبايل حبر (S1-HV3)، وشريط أندرويد فوقها ورقي</td><td><span class="rec">A</span> الشريط حبر على الموبايل بس</td></tr>
+<tr><td><a href="#g-pl1">G-PL1</a></td><td><span class="tag on">اتطبق</span></td><td>G-HD5: الصفحة تتسحب يمين وشمال 8–10 بكسل تحت 312 (خط أندرويد 150%)</td><td>صفر سحب على 280 و262</td></tr>
+<tr><td><a href="#g-pl2">G-PL2</a></td><td><span class="tag on">اتطبق</span></td><td>في صفحة المشروع قارئ الشاشة بيقول عن رابط «الأعمال» إنه «الصفحة الحالية»</td><td>«الحالي» بدل «الصفحة الحالية»</td></tr>
+<tr><td><a href="#s10-pl1">S10-PL1</a></td><td><span class="tag on">اتطبق</span></td><td>صفحة الموجز: زرا الموجز في الهيدر والقائمة ما بيقولوش إنهم الصفحة نفسها</td><td>«الصفحة الحالية» لقارئ الشاشة</td></tr>
+<tr><td><a href="#t-pl1">T-PL1</a></td><td><span class="tag on">اتعمل</span></td><td>صفحة فحص حزمة Adobe مذكورة في 01 و23 ومش موجودة في الحزمة</td><td>اتعملت واتجربت</td></tr>
+<tr><td><a href="#g-pl3">G-PL3</a></td><td><span class="tag on">اتطبق</span></td><td>قواعد CSS لعناصر اتشالت من زمان، وتعليق قديم بيقول 90%</td><td>اتشالت، والتعليق اتصلح</td></tr>
+</tbody></table></div>
+<p style="margin-top:18px;color:var(--mu)">ما فيش ولا رمز محتاج نص جديد، ولا رمز بيعيد فتح قرار. ولا واحد محتاج لقطة بالخطوط الحقيقية قبل ما تقرر، بس لو اعتمدت S7-PL1 بصّة واحدة على رأس مشروع على 1536 × 730 من جهازك (في قائمة ما قبل النشر).</p>
+</div></section>
+
+<style>
+.code{border-top:4px solid var(--ink);padding-top:22px;margin-top:44px}.code h2 .lt{font-weight:800}
+.ba{display:grid;gap:10px;margin:16px 0}.ba figure{margin:0}.ba figcaption{font-size:14px;color:var(--mu);margin-bottom:6px}
+.ba2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.ba2 figure{margin:0}.ba2 figcaption{font-size:14px;color:var(--mu);margin-bottom:6px}
+@media(max-width:600px){.ba2{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;gap:8px;margin-top:14px}.opts p{margin:0;padding:10px 12px;background:#e2dccd}.opts p.r{background:var(--ink);color:var(--pap)}.opts p.r b:first-child{background:var(--br);color:var(--ink);padding:0 8px;margin-inline-end:8px}
+.why{max-width:72ch}
+</style>
+<section class="band" style="padding-top:0"><div class="w">
+<h2>مستنياك: ستة قرارات صغيرة</h2>
+
+<article class="code" id="s7-pl1"><h2><span class="lt">S7-PL1</span> رأس صفحة المشروع: ثلاثة خطوط على خط واحد</h2>
+<p class="why">على الديسكتوب (من عرض 900) النوع والجهة والدور صف واحد، كل واحد فوقه خط رفيع، زي «أعمل مع» وحقائق «من أنا». لكن خط النوع أعلى من الاتنين التانيين بـ 4 بكسل، في الصفحات الست وباللغتين. السبب إن الصف واخد محاذاة الأسطر (baseline) من تخطيط الموبايل، والنوع بحجم القراءة والاتنين التانيين بحجم التسمية. ده «اقتراب ناقص» ضد قاعدة الـ 12 في DESIGN.md: الحواف تتطابق أو تبعد 24.</p>
+<div class="ba"><figure><figcaption>قبل · 1536 × 730 · Bright Future · مكبّرة عند التقاء العمودين</figcaption><img src="img/B1z_ar_before.webp" alt="قبل: خط عمود «حملة فريق» أعلى من خط العمود المجاور" width="1440" height="146" loading="lazy"></figure>
+<figure><figcaption>بعد · نفس المقاس</figcaption><img src="img/B1z_ar_after.webp" alt="بعد: الخطان على ارتفاع واحد" width="1440" height="146" loading="lazy"></figure></div>
+<div class="ba"><figure><figcaption>قبل · الصف كامل · العربية</figcaption><img src="img/B1_ar_before.webp" alt="" width="1600" height="73" loading="lazy"></figure>
+<figure><figcaption>بعد</figcaption><img src="img/B1_ar_after.webp" alt="" width="1600" height="73" loading="lazy"></figure>
+<figure><figcaption>قبل · الإنجليزية</figcaption><img src="img/B1_en_before.webp" alt="" width="1600" height="68" loading="lazy"></figure>
+<figure><figcaption>بعد</figcaption><img src="img/B1_en_after.webp" alt="" width="1600" height="68" loading="lazy"></figure></div>
+<div class="opts"><p class="r"><b>A</b>الخطوط الثلاثة على خط واحد (<code>align-items:start</code> في الصف). أول سطر في كل عمود يبدأ من نفس المسافة تحت خطه، والفرق في خط الأساس بين حجمين مختلفين يكاد ما يبانش. ده نفس سلوك «أعمل مع».</p><p><b>B</b>تفضل زي ما هي (أسطر النص على خط أساس واحد، والخطوط على ارتفاعين).</p></div>
+</article>
+
+<article class="code" id="s10-pl2"><h2><span class="lt">S10-PL2</span> صفحة الموجز: زر الهيدر</h2>
+<p class="why">قاعدة الموقع: زر موجز واحد ظاهر في كل لحظة، وزر الهيدر يختفي ومكانه محجوز ما دام فيه زر موجز تاني ظاهر. في صفحة الموجز نفسها زر الهيدر بيفضل ظاهر، وبيودّي على نفس الصفحة، ولما تنزل للنموذج يبقى فوق زر «أرسل الموجز» بتاع النموذج. على الموبايل نفس الكلمتين بالظبط مرتين.</p>
+<div class="ba2"><figure><figcaption>قبل · 393 × 722</figcaption><img src="img/B2_m_before.webp" alt="قبل: زر «أرسل الموجز» في الهيدر داخل صفحة الموجز" width="786" height="1444" loading="lazy"></figure>
+<figure><figcaption>بعد · نفس المقاس</figcaption><img src="img/B2_m_after.webp" alt="بعد: مكان الزر فاضي ومحجوز" width="786" height="1444" loading="lazy"></figure></div>
+<div class="ba"><figure><figcaption>قبل · 1536 × 730</figcaption><img src="img/B2_d_before.webp" alt="" width="1536" height="730" loading="lazy"></figure>
+<figure><figcaption>بعد</figcaption><img src="img/B2_d_after.webp" alt="" width="1536" height="730" loading="lazy"></figure></div>
+<div class="opts"><p class="r"><b>A</b>يختفي في صفحة الموجز ومكانه محجوز، فما حدش يتحرك في الهيدر. زر الموجز في القائمة على الموبايل يفضل (بيقفل القائمة ويطلع لأول النموذج)، وبقى معلّم «الصفحة الحالية» لقارئ الشاشة (S10-PL1).</p><p><b>B</b>يفضل ظاهر.</p></div>
+</article>
+
+<article class="code" id="g-pl4"><h2><span class="lt">G-PL4</span> خط المرور تحت العناوين الكبيرة</h2>
+<p class="why">DESIGN.md: الخطوط 1 و2 و4 بس، و4 هو «الرابط عند المرور». تحت أسماء المشاريع في صفحة الأعمال، و«المشروع التالي»، وبطاقة «كل الأعمال» الخط 3 بكسل. وعلى اللمس نفس الروابط بيظهر تحتها 2 لما تضغط (G-AN2)، فالمرور والضغط مختلفين. أسماء البطاقات الأصغر في شريط «من أعمالي» والشريط والقائمة تفضل 2.</p>
+<div class="ba"><figure><figcaption>قبل · صفحة الأعمال · المرور على اسم المشروع · 1536 × 730</figcaption><img src="img/B3_row_before.webp" alt="قبل: خط 3 بكسل تحت اسم المشروع" width="1600" height="95" loading="lazy"></figure>
+<figure><figcaption>بعد</figcaption><img src="img/B3_row_after.webp" alt="بعد: خط 4 بكسل" width="1600" height="95" loading="lazy"></figure>
+<figure><figcaption>قبل · «المشروع التالي» في صفحة مشروع</figcaption><img src="img/B3_next_before.webp" alt="" width="1148" height="170" loading="lazy"></figure>
+<figure><figcaption>بعد</figcaption><img src="img/B3_next_after.webp" alt="" width="1148" height="170" loading="lazy"></figure></div>
+<div class="opts"><p class="r"><b>A</b>4 بكسل (<code>--rule-4</code>) في المرور والضغط على العناوين الكبيرة. قريب من الـ 3 الحالية، ومن السلّم، والمرور والضغط واحد.</p><p><b>B</b>2 بكسل زي أسماء البطاقات.</p><p><b>C</b>تفضل 3.</p></div>
+</article>
+
+<article class="code" id="s8-pl1"><h2><span class="lt">S8-PL1</span> علامة الخدمة اللي الرابط وصلها</h2>
+<p class="why">لما زائر يضغط خدمة في الرئيسية أو «شاهدها في» ويوصل لصفحة الخدمات، الخدمة بتتعلّم ثانيتين ونص بخط فوقها 6 بكسل. 6 برا السلّم.</p>
+<div class="ba"><figure><figcaption>قبل · /services/#direction · 1536 × 730</figcaption><img src="img/B4_before.webp" alt="قبل: خط 6 بكسل فوق الخدمة" width="1600" height="169" loading="lazy"></figure>
+<figure><figcaption>بعد</figcaption><img src="img/B4_after.webp" alt="بعد: خط 4 بكسل" width="1600" height="169" loading="lazy"></figure></div>
+<div class="opts"><p class="r"><b>A</b>4 بكسل: ضعف الخط العادي (2)، ونفس «الحالة» في كل الموقع.</p><p><b>B</b>تفضل 6.</p></div>
+</article>
+
+<article class="code" id="g-pl5"><h2><span class="lt">G-PL5</span> لون تحديد النص</h2>
+<p class="why">لما حد يحدد جملة عشان ينسخها (اسم مشروع، البريد، سطر من القصة)، بيطلع أزرق المتصفح على الحبر والورقي والنحاسي. ده آخر سطح في الموقع لسه بألوان المتصفح.</p>
+<div class="ba2"><figure><figcaption>قبل · على الحبر (قصة المشروع)</figcaption><img src="img/B5_ink_before.webp" alt="" width="1318" height="120" loading="lazy"></figure><figure><figcaption>بعد</figcaption><img src="img/B5_ink_after.webp" alt="" width="1318" height="120" loading="lazy"></figure>
+<figure><figcaption>قبل · على الورقي (الخدمات)</figcaption><img src="img/B5_paper_before.webp" alt="" width="1128" height="162" loading="lazy"></figure><figure><figcaption>بعد</figcaption><img src="img/B5_paper_after.webp" alt="" width="1128" height="162" loading="lazy"></figure>
+<figure><figcaption>قبل · على النحاسي (الختام)</figcaption><img src="img/B5_brass_before.webp" alt="" width="1600" height="84" loading="lazy"></figure><figure><figcaption>بعد</figcaption><img src="img/B5_brass_after.webp" alt="" width="1600" height="84" loading="lazy"></figure></div>
+<div class="opts"><p class="r"><b>A</b>لون نص الأرضية كتلة، ولون الأرضية نص: حبر بنص ورقي على الورقي، وورقي بنص حبر على الحبر، وحبر بنص ورقي على النحاسي. نفس قلب الألوان بتاع الاختيار في النموذج، وما فيش نحاسي جديد.</p><p><b>B</b>يفضل لون المتصفح.</p></div>
+</article>
+
+<article class="code" id="g-pl6"><h2><span class="lt">G-PL6</span> لون شريط المتصفح على الموبايل</h2>
+<p class="why">من S1-HV3 الافتتاح على الموبايل حبر والهيدر حبر. لكن الصفحة بتطلب من كروم أندرويد شريط عنوان ورقي (<code>theme-color</code>)، فأول ما تفتح الرئيسية على موبايلك فوق الحبر شريط فاتح. الصورة توضيح للشريط، مش لقطة من جهاز.</p>
+<div class="ba2"><figure><figcaption>قبل · 393 · توضيح</figcaption><img src="img/B6_before.webp" alt="توضيح: شريط عنوان ورقي فوق افتتاح حبر" width="786" height="1012" loading="lazy"></figure>
+<figure><figcaption>بعد · توضيح</figcaption><img src="img/B6_after.webp" alt="توضيح: شريط عنوان حبر فوق افتتاح حبر" width="786" height="1012" loading="lazy"></figure></div>
+<div class="opts"><p class="r"><b>A</b>في الرئيسية: الشريط حبر حتى عرض 599، وورقي من 600 زي ما هو. باقي الصفحات زي ما هي (الأعمال والمشاريع والخدمات و«من أنا» و404 حبر، والموجز ورقي).</p><p><b>B</b>يفضل ورقي.</p></div>
+</article>
+</div></section>
+
+<style>.ap{background:#e2dccd}.proof{display:flex;flex-wrap:wrap;gap:24px;margin:14px 0}.proof b{display:block;font:700 30px/1 var(--fe)}.proof span{font-size:14px;color:var(--mu)}</style>
+<section class="band ap"><div class="w">
+<h2>اتطبق في v0.18.0</h2>
+<p class="why">الإثبات إن ولا حاجة اتحركت: سكربت بيفتح الصفحات الـ 24 في النسختين ويقارن مكان ومقاس ولون وخلفية وحجم خط وخط كل عنصر في الصفحة، على 9 مقاسات من 320 لـ 2560. والسكربت نفسه بيلقط التغيير المقصود على 280، فعارفين إنه شايف.</p>
+<div class="proof"><div><b>0</b><span>فرق في 24 صفحة × 9 مقاسات</span></div><div><b>18 ← 0</b><span>صفحة بتتسحب على 280</span></div><div><b>0</b><span>صفحة عربي بتتسحب حتى 196</span></div></div>
+
+<article class="code" id="g-pl1"><h2><span class="lt">G-PL1</span> السحب الجانبي تحت 312 (يقفل G-HD5)</h2>
+<p class="why">لما حد مكبّر الخط في أندرويد 150% أو أكتر، موبايل 393 بيتعامل كأنه حوالي 262. هناك الـ 11 فاصل بتوع شبكة الـ 12 عمود (264 بكسل) أعرض من العمود نفسه، فالصفحة كانت بتتسحب 8–10 بكسل في 18 صفحة. الفاصل دلوقتي هو الـ 24 نفسه طول ما الـ 11 فاصل داخلين، وبيصغر بس لما ما يدخلوش (تحت 312). والبريد (كلمة واحدة 230 بكسل) بيلف جوه رابطه لو السطر أضيق منه. النتيجة: صفر سحب على 280 و262، والعربي نظيف لحد 196.</p>
+<div class="ba2"><figure><figcaption>قبل · 280 · قصة المشروع (العرض الفعلي 289)</figcaption><img src="img/G1_story_before.webp" alt="قبل: المحتوى أعرض من الشاشة" width="578" height="1040" loading="lazy"></figure>
+<figure><figcaption>بعد · 280</figcaption><img src="img/G1_story_after.webp" alt="بعد: المحتوى داخل الشاشة" width="560" height="1040" loading="lazy"></figure></div>
+<p class="why" style="color:var(--mu)">ما زال تحت 240 (خط 170% أو أكتر): كلمتين إنجليزي بحجم العناوين أعرض من السطر، «Recommendations» في الخدمات الإنجليزي، وعبارات الافتتاح الإنجليزي المقفولة. حلهم قرار خط (تقسيم الكلمة أو حجم أصغر)، والمعيار 320 والموقع سليم عليه، فمش موصّي بحاجة.</p>
+</article>
+<article class="code" id="g-pl2"><h2><span class="lt">G-PL2</span> «الأعمال» في صفحة المشروع</h2><p class="why">قارئ الشاشة كان بيقول عن رابط «الأعمال» في الهيدر والقائمة «الصفحة الحالية» وانت في صفحة مشروع. بقى «الحالي» (<code>aria-current="true"</code>): انت جوه الأعمال، مش في صفحتها. الخط تحت الرابط زي ما هو.</p></article>
+<article class="code" id="s10-pl1"><h2><span class="lt">S10-PL1</span> زرا الموجز في صفحة الموجز</h2><p class="why">زر الهيدر وزر القائمة في صفحة الموجز بيودّوا على الصفحة نفسها، وبقوا معلّمين «الصفحة الحالية» لقارئ الشاشة. ما فيش أي تنسيق بيتأثر.</p></article>
+<article class="code" id="g-pl3"><h2><span class="lt">G-PL3</span> تنظيف</h2><p class="why">قواعد لعناصر ما بقتش موجودة في أي صفحة (السنة في صفوف الأعمال، و<code>.belief</code> و<code>.a-step</code> و<code>.opt</code> و<code>.opt-hide</code>)، وتعليق كان بيقول إن اللاتيني داخل العربي 90% والكود والقرار 100%.</p></article>
+<article class="code" id="t-pl1"><h2><span class="lt">T-PL1</span> صفحة فحص حزمة Adobe (أداة، مش الموقع)</h2><p class="why">خطوة حذف الأوزان وLanguage Subsetting في 01 و23 بتقول «افحص بـ <code>checks/adobe-kit-check.html</code> قبل وبعد»، والملف ده عمره ما كان في حزمة. عملته: بيحمّل نفس الحزمة، ويسأل الخط الحقيقي عن كل حرف بيطبعه الموقع (العربي بتشكيله، واللاتيني، والأرقام، و« » · … والأسهم ← → ↗) في كل وزن مستخدم. وراه خط صغير معمول للصفحة بيرسم كل حرف «لا شيء»، فأي حرف وقع من الحزمة يبان فورًا. جربته هنا بالخطين البديلين مكان الحزمة (لقط إن Archivo ما فيهوش الأسهم)، ومع حجب الحزمة (قال إنها ما اتحمّلتش).</p></article>
+<p style="margin-top:24px">خريطة الرجوع لكل رمز في <code>CHANGES_v0.18.0.md</code>.</p>
+</div></section>
+
+<style>.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.sc div{border-top:2px solid var(--ink);padding-top:10px}.sc b{font-family:var(--fe)}</style>
+<section class="band"><div class="w">
+<h2>الشاشات العشر</h2>
+<div class="sc">
+<div><b>S1</b> الافتتاح: بلا رمز (والهيدر والشريط في G-PL6)</div>
+<div><b>S2</b> «من أعمالي»: بلا رمز</div>
+<div><b>S3</b> مسار الحملة: بلا رمز. شاشة واحدة على المقاسات الثمانية</div>
+<div><b>S4</b> النتيجة والختام والفوتر: بلا رمز (البريد في الفوتر ضمن G-PL1)</div>
+<div><b>S5</b> القائمة: بلا رمز، صفر ملاحظات على 18 مقاس × لغتين (G-PL2 لقارئ الشاشة)</div>
+<div><b>S6</b> الأعمال: G-PL4</div>
+<div><b>S7</b> صفحة المشروع: S7-PL1 وG-PL4. والقصص الست مطابقة لـ claude/27 حرفيًا</div>
+<div><b>S8</b> الخدمات: S8-PL1</div>
+<div><b>S9</b> من أنا: بلا رمز</div>
+<div><b>S10</b> الموجز و404: S10-PL1 (اتطبق) وS10-PL2</div>
+</div>
+</div></section>
+
+<style>.cert{background:var(--ink);color:var(--pap)}.cert th{color:#a8a294}.cert td,.cert th{border-bottom-color:#302D22}.cert .tot td{font-weight:700;border-top:2px solid var(--br)}.cert .sc0{font:700 22px/1 var(--fe)}</style>
+<section class="band cert" id="audit"><div class="w">
+<h2>شهادة audit · ‏18 من 20 · ممتاز</h2>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>البعد</th><th>الدرجة</th><th>أهم ما فيه</th></tr></thead>
+<tbody>
+<tr><td>الوصولية</td><td class="sc0">4</td><td>axe صفر في 24 صفحة × مقاسين (WCAG 2.0 و2.1 و2.2، A وAA)، وكل عنصر بيتركز عليه له حلقة، والحقول بخطها المصمم</td></tr>
+<tr><td>الأداء</td><td class="sc0">3</td><td>من optimize: أول رسم 1.6–1.7 ثانية على 4G بطيئة، وأكبر عنصر 1.6–2.1 في 6 من 7 صفحات، وCLS صفر. التقيل الحقيقي حزمة Adobe (1.11 ميجابايت)، ومستنية حذف الأوزان من عندك</td></tr>
+<tr><td>الألوان والرموز</td><td class="sc0">3</td><td>صفر لون برا الرموز. خطّين برا السلّم (G-PL4 وS8-PL1) وتحديد النص (G-PL5). تبقى 4 بعد اعتمادهم</td></tr>
+<tr><td>المقاسات</td><td class="sc0">4</td><td>13 مقاس × 24 صفحة صفر، والقائمة شاشة واحدة، والمسار شاشة واحدة، وصفر سحب على 280 و262</td></tr>
+<tr><td>سلامة التنفيذ</td><td class="sc0">4</td><td>الكاشف على الـ 24 صفحة: 4 ملاحظات كلها معروفة ومعتمدة (العنوان الصغير فوق جملة في الرئيسية و404 الإنجليزي، و«تباعد رتيب» تقريبي)</td></tr>
+<tr class="tot"><td>المجموع</td><td class="sc0">18 / 20</td><td>P0 صفر · P1 صفر · P2 اتنين اتصلحوا · P3 اتنين اتصلحوا و6 على اللوحة</td></tr>
+</tbody></table></div>
+<div style="overflow-x:auto;margin-top:28px"><table>
+<thead><tr><th>الفحص</th><th>v0.18.0</th><th>v0.17.2</th></tr></thead>
+<tbody>
+<tr><td>الروابط</td><td class="lt">3522 · 0 broken</td><td class="lt">3522 · 0</td></tr>
+<tr><td>html-validate · flat · البناء الإنتاجي</td><td class="lt">0 · 0 · exit 0</td><td class="lt">0 · 0 · exit 0</td></tr>
+<tr><td>sweep: ‏13 مقاس × 24 صفحة</td><td class="lt">0 in 9 items</td><td class="lt">0</td></tr>
+<tr><td>axe</td><td class="lt">0</td><td class="lt">0</td></tr>
+<tr><td>النحاسي</td><td class="lt">249 screens · 0 over · 0 pairs</td><td class="lt">249 · 0 · 0</td></tr>
+<tr><td>الصور: قص وتمدد وsrcset</td><td class="lt">0 · 0</td><td class="lt">0 · 0</td></tr>
+<tr><td>لوحة المفاتيح</td><td>نفس الـ 8 سطور المعلوماتية</td><td>8</td></tr>
+<tr><td>القائمة (menucheck)</td><td class="lt">0 flags · 18 × 2</td><td>—</td></tr>
+<tr><td>المسار (probe)</td><td>شاشة واحدة على 8 مقاسات × لغتين</td><td>نفسه</td></tr>
+<tr><td>السحب تحت 320</td><td class="lt">280: 0 · 262: 0 · 240: 1 · 196: 2</td><td class="lt">280: 18</td></tr>
+<tr><td>النصوص مقابل claude/27 و02</td><td class="lt">0 mismatches</td><td class="lt">0</td></tr>
+</tbody></table></div>
+</div></section>
+
+<style>.chk ol{padding-inline-start:1.3em;margin:0;display:grid;gap:8px;max-width:80ch}.chk h3{margin-top:26px}</style>
+<section class="band chk" id="pre"><div class="w">
+<h2>قبل النشر</h2>
+<h3>عندك أو على حساباتك</h3>
+<ol>
+<li>رد على اللوحة دي. اللي تعتمده يدخل v0.18.1 بالفحوص كاملة.</li>
+<li>الخطوط الحقيقية: <code>preview/index.html</code> و<code>checks/real-fonts-check.html</code> على كروم 125%، ولو اعتمدت S7-PL1 بصّة على رأس مشروع.</li>
+<li>Adobe Fonts: احذف كل الأوزان عدا CoFo 500 و700 وAcumin المتغير، وجرّب Language Subsetting. قبلها وبعدها افتح <code>checks/adobe-kit-check.html</code> من جهازك وصوّرها: الصفحة دي كانت مذكورة في 01 و23 ومكانتش في أي حزمة، فعملتها (T-PL1): بتقولك لو أي حرف بيطبعه الموقع، زي الأسهم ← ↗، وقع من الخط في أي وزن. وبعدها لقطة Network.</li>
+<li>آيفون: سفاري نفسه على الرئيسية بالطول، والغلاف وهو بيطير لصفحته على iOS 18.2 أو أحدث.</li>
+<li>رجّع نسخة فحص الموبايل الأولى (OD) خاصة من claude.ai.</li>
+<li>أخوك: قالب EmailJS قبل أول موجز حقيقي.</li>
+</ol>
+<h3>وقت النشر على Cloudflare Pages (<code>dist/</code> بس، مش <code>preview/</code>)</h3>
+<ol start="7">
+<li>الدومين: اتأكد إن <code>gamaldirects.com</code> متسجّل باسمك وإنه العنوان النهائي (الـ README القديم كان كاتب إنه مش متسجّل). <code>SITE</code> في <code>tools/pages.mjs</code> هو <code>https://gamaldirects.com</code>، ولو العنوان غيره يتغير ويتبني تاني.</li>
+<li>أول نشر على عنوان <code>pages.dev</code>: الكونسول بالخطوط الحقيقية وصفر مخالفات CSP، وصفحة 404 بمسار عميق باللغتين، واسم ملف قديم من v0.12 (تحويل 301).</li>
+<li>موجز تجريبي من الموقع المنشور، والرد عليه من Gmail لازم يروح للمرسل.</li>
+<li>التحليلات بلا كوكيز: لو اخترت أداة، مضيفها يدخل CSP في <code>build.mjs</code> الأول، وإلا هتتمنع من غير ما تبان.</li>
+<li>بعد توجيه الدومين: <code>sitemap.xml</code> في Google Search Console، ورابط مشروع في واتساب تشوف صورة المشاركة.</li>
+</ol>
+<p style="margin-top:18px;color:var(--mu)">ودوري: موجز تجريبي كل شهر (الأول وصل 8 ديسمبر). وكانت «احذف type.html» في القائمة القديمة: مش موجود في <code>dist/</code> ولا <code>preview/</code>، فاتشال من القائمة.</p>
+<h3 style="margin-top:32px">طريقة الرد</h3>
+<p>سطر واحد يكفي، مثلًا: «اعتمد الستة بالتوصية» أو «اعتمد S7-PL1 وG-PL6، وتجاهل G-PL5».</p>
+</div></section>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>فحص الخطوط الحقيقية · v0.13</title>
+<link rel="stylesheet" href="https://use.typekit.net/yix6bdk.css">
+<style>
+/* Open this page on Ahmed's computer, where the Adobe kit loads. Nothing here is a font file: the kit is linked, never copied. */
+:root{--ink:#0B0A09;--paper:#EDE7D8;--mu:#6B675E;--ar:"cofo-sans-pro-arabic",sans-serif;--en:"acumin-variable",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--ar);font-weight:500;padding:24px;line-height:1.6}
+h1{font-size:28px;font-weight:700;margin-bottom:8px}
+h2{font-size:18px;font-weight:700;margin:40px 0 12px;padding-top:16px;border-top:2px solid var(--ink)}
+.st{font-size:15px;padding:12px;border:2px solid var(--ink);margin:16px 0}
+.st b{font-weight:700}
+.note{font-size:14px;color:var(--mu);max-width:60em}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:12px}
+.cell{border-top:1px solid var(--mu);padding-top:8px}
+.cap{font-size:13px;color:var(--mu);font-family:var(--en);direction:ltr;text-align:right}
+.lt{font-family:var(--en);font-weight:var(--wl,360);line-height:1}
+.p100 .lt{font-size:1em}.p90 .lt{font-size:.9em}
+.w4 .lt{--wl:400}.w7 .lt{--wl:700}
+.b{font-weight:700}.b .lt{--wl:650}.b.w7 .lt{--wl:700}
+.s-body{font-size:18px}.s-title{font-size:32px;line-height:1.2}.s-h1{font-size:44px;line-height:1.15}
+.phone{width:390px;max-width:100%;border:2px dashed var(--mu);padding:0 24px 24px}
+.phone .h{font-size:36.2px;line-height:1.15;font-weight:700;--wl:650;margin-top:24px}
+.phone .h1b{font-size:24.5px;font-weight:500;line-height:1.5;margin-top:24px}
+</style>
+</head>
+<body>
+<h1>فحص الخطوط الحقيقية للنسخة v0.13</h1>
+<p class="note">افتح الصفحة على جهازك حيث تعمل حزمة Adobe. السطر التالي يقول إن كانت الخطوط الحقيقية حُمّلت. لو ظهر «لا»، فالمقارنة غير صالحة.</p>
+<p class="st" id="st">جارٍ التحقق من الخطوط…</p>
+
+<h2>1. القرار D-08: الكلمة اللاتينية داخل العربية بالحجم نفسه (100%) أم 90%؟</h2>
+<p class="note">الموقع الآن على 100% (اختيار D-08 c). قارن العمودين: لو بدت الكلمات اللاتينية في عمود 100% أكبر بوضوح من الحروف العربية حولها، أخبرني لنرجع إلى 90%.</p>
+<div class="row">
+  <div class="cell p100"><p class="cap">100% · Acumin 360 with CoFo 500 (site now)</p>
+    <p class="s-body">لـ <bdi dir="ltr" class="lt">Saudi Esports</bdi> · مع <bdi dir="ltr" class="lt">hrmny</bdi> · <span class="lt">2024</span></p>
+    <p class="s-body">صممت حملة <bdi dir="ltr" class="lt">FIFAe World Cup Riyadh 2024</bdi> من أول تشويق حتى التتويج.</p>
+    <p class="s-title b">الدوري السعودي <bdi dir="ltr" class="lt">X PUBG MOBILE</bdi></p>
+    <p class="s-h1 b">نظام تغطية <bdi dir="ltr" class="lt">PRIME eLEAGUE 2026</bdi></p></div>
+  <div class="cell p90"><p class="cap">90% · the rule before v0.13</p>
+    <p class="s-body">لـ <bdi dir="ltr" class="lt">Saudi Esports</bdi> · مع <bdi dir="ltr" class="lt">hrmny</bdi> · <span class="lt">2024</span></p>
+    <p class="s-body">صممت حملة <bdi dir="ltr" class="lt">FIFAe World Cup Riyadh 2024</bdi> من أول تشويق حتى التتويج.</p>
+    <p class="s-title b">الدوري السعودي <bdi dir="ltr" class="lt">X PUBG MOBILE</bdi></p>
+    <p class="s-h1 b">نظام تغطية <bdi dir="ltr" class="lt">PRIME eLEAGUE 2026</bdi></p></div>
+</div>
+
+<h2>2. C-092: وزن الكلمة اللاتينية (التوأم 360/650 أم 400/700)</h2>
+<p class="note">الموقع على 360 في النص العادي و650 في العناوين، لتطابق سُمك CoFo 500 و700. لو بدا 400/700 أقرب للعين، أخبرني.</p>
+<div class="row">
+  <div class="cell p100"><p class="cap">360 / 650 (site now)</p>
+    <p class="s-body">لـ <bdi dir="ltr" class="lt">Bright Future Esports Team</bdi> · عمل مباشر</p>
+    <p class="s-title b">المنتخب السعودي <bdi dir="ltr" class="lt">Overwatch</bdi></p></div>
+  <div class="cell p100 w4"><p class="cap">400 / 700</p>
+    <p class="s-body">لـ <bdi dir="ltr" class="lt">Bright Future Esports Team</bdi> · عمل مباشر</p>
+    <p class="s-title b w7">المنتخب السعودي <bdi dir="ltr" class="lt">Overwatch</bdi></p></div>
+</div>
+
+<h2>3. عرض الجوال 390: هل يتغير تكسير العنوان الرئيسي؟</h2>
+<p class="note">في السحابة (بالخطوط البديلة) يأخذ العنوان 3 أسطر والسطر الثاني سطرين. لو اختلف هنا كثيرًا فقد يظهر جزء أكبر من «من أعمالي» في أول شاشة.</p>
+<div class="phone"><p class="h">أقود حملات الرياضات الإلكترونية من أول تشويق حتى التتويج:</p><p class="h1b">توجه واحد، مصمم كنظام، وجاهز لكل نتيجة.</p></div>
+
+<script>
+(function(){var st=document.getElementById('st');
+  document.fonts.ready.then(function(){
+    var ar=document.fonts.check('500 18px "cofo-sans-pro-arabic"','أحمد'),en=document.fonts.check('360 18px "acumin-variable"','Ahmed');
+    var loaded=[].some.call(document.fonts,function(f){return f.status==='loaded'&&/cofo|acumin/i.test(f.family)});
+    st.innerHTML='الخطوط الحقيقية محمّلة: <b>'+(loaded?'نعم':'لا')+'</b> · CoFo Sans Pro Arabic: '+(ar&&loaded?'نعم':'لا')+' · Acumin: '+(en&&loaded?'نعم':'لا');
+  });
+})();
+</script>
+</body>
+</html>

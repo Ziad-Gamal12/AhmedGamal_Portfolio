@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص حزمة Adobe · yix6bdk</title>
+<!-- T-PL1 (v0.18.0): the check the Adobe step in 01 and claude/23 points to. Open it from disk on Chrome before and after changing the
+     web project (deleting weights, Language Subsetting). It loads the same kit as the site and asks, for every character the site prints,
+     whether the real face has it. A character the subset dropped falls back to another font on the site without any error. -->
+<link rel="stylesheet" href="https://use.typekit.net/yix6bdk.css">
+<style>
+/* AG Blank: a 1 kB probe face built for this page, every character below drawn as nothing at zero width. Behind the real face it
+   catches what the real face lacks: that character draws nothing */
+@font-face{font-family:"AG Blank";src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmE64NsAAAEoAAAAYGNtYXCgNI+lAAABkAAAAchnbHlmAAAAAAAAA2AAAAABaGVhZC2Xdn4AAACsAAAANmhoZWEDIf86AAAA5AAAACRobXR4AAAAAAAAAYgAAAAGbG9jYQAAAAAAAANYAAAABm1heHAAAwACAAABCAAAACBuYW1l+JpGuQAAA2QAAABjcG9zdG1nc80AAAPIAAAALAABAAAAAQAAdT1TsV8PPPUAAwPoAAAAAOdAms8AAAAA50CazwAAAAAAAAAAAAAAAwACAAAAAAAAAAEAAAMg/zgAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAEAAAACAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwAAAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAACADAAAAIAAAAAAAAAAAPz8/PwAAACEhlwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQBtAAAADAAIAAEABAAIQAmACkAOwBaAHoAqQCrALcAuwYMBhsGHwY6BksGTwZRIBkgHSAmIZAhkiGX//8AAAAhACYAKAAsAD8AYQCpAKsAtwC7BgwGGwYfBiEGQAZOBlEgGSAcICYhkCGSIZf////g/9sAAAAAAAAAAP9Y/1b/Sv9G+fX55vniAAAAAAAA+bDf6AAA39vecd5v3moAAQAAAAAALAAuAEwAggAAAAAAAAAAAAAAAAAAAKYA2ADuAAAAAADsAAAAAAAAAAAAAAABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQAAAAAAAAAAAAAAAAAAAAQANgABAAAAAAABAAgAAAABAAAAAAACAAcACAADAAEECQABABAADwADAAEECQACAA4AH0FHIEJsYW5rUmVndWxhcgBBAEcAIABCAGwAYQBuAGsAUgBlAGcAdQBsAGEAcgAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAABAgVibGFuaw==) format("truetype")}
+:root{--ink:#0B0A09;--paper:#EDE7D8;--brass:#BA984C;--mu:#65625C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 18px/1.6 "cofo-sans-pro-arabic",system-ui,sans-serif;padding:36px max(24px,5vw)}
+h1{font-size:34px;line-height:1.25;margin:0 0 12px}h2{font-size:22px;margin:36px 0 12px}
+p{max-width:70ch;margin:0 0 12px}.mu{color:var(--mu)}
+.lt{font-family:"acumin-variable",system-ui,sans-serif}
+#verdict{font-size:26px;font-weight:700;padding:18px 24px;margin:24px 0;background:var(--ink);color:var(--paper)}
+#verdict.bad{background:var(--brass);color:var(--ink)}
+table{border-collapse:collapse;width:100%;max-width:1100px}th,td{text-align:start;padding:8px;border-bottom:2px solid #D3CEBF;vertical-align:top}th{color:var(--mu);font-size:15px}
+.miss{font-size:28px;letter-spacing:.2em;direction:ltr;unicode-bidi:isolate}
+.spec{font-size:40px;line-height:1.4;border-top:2px solid var(--ink);padding-top:12px;margin-top:12px;overflow-wrap:anywhere}
+.n{font-family:"acumin-variable",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<h1>فحص حزمة Adobe للموقع (yix6bdk)</h1>
+<p>افتح الصفحة دي من الجهاز على كروم <b>قبل</b> أي تغيير في مشروع الويب على Adobe Fonts، وصوّرها. وبعد حذف الأوزان أو تفعيل Language Subsetting، استنى دقيقتين، وافتحها تاني بـ Ctrl+F5 وصوّرها. الصفحة بتحمّل نفس حزمة الموقع، وبتسأل الخط الحقيقي عن كل حرف بيظهر في الموقع: موجود ولا لأ.</p>
+<p><b>المهم المقارنة:</b> أي حرف يطلع ناقص في صورة «بعد» ومكانش ناقص في صورة «قبل»، يبقى الإعداد الجديد هو اللي أسقطه، فرجّع All Characters.</p>
+<p class="mu">الحرف اللي يقع من الحزمة بيظهر على الموقع بخط تاني من غير أي خطأ ظاهر، عشان كده الفحص ده. والأحجام بالكيلوبايت تظهر هنا لو Adobe سمح بقراءتها، وإلا خدها من تبويب Network.</p>
+<div id="verdict">جارٍ التحميل…</div>
+<table>
+<thead><tr><th>الخط والوزن</th><th>اتحمّل؟</th><th>الحروف المطلوبة</th><th>الناقص</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<h2>ملفات الحزمة</h2>
+<table><thead><tr><th>الملف</th><th>الحجم المنقول</th><th>المدة</th></tr></thead><tbody id="files"></tbody></table>
+<h2>عينات للعين</h2>
+<div id="specs"></div>
+<script>
+{
+  /* every character the site prints (v0.18.0 pages, plus the arrows, the dot and the viewer's strings), and the common Arabic punctuation */
+  const AR = 'ءآأؤإئابةتثجحخدذرزسشصضطظعغـفقكلمنهوىيًَُّ،؛؟';
+  const SHARED = '«»·…0123456789';   /* inside Arabic lines: CoFo draws them if it has them, Acumin (next in the site's stack) if not */
+  const LAT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&(),-./:;@©«·»’“”…←→↗!?';
+  /* the faces and weights the site uses (13_Typography, DESIGN.md): CoFo 500 and 700; Acumin at 360, 400, 500, 650 and 700 */
+  const CO = '"cofo-sans-pro-arabic"', AC = '"acumin-variable"';
+  const FACES = [
+    { fam: 'cofo-sans-pro-arabic', stack: CO, w: 500, set: AR, label: 'CoFo Sans Pro Arabic 500' },
+    { fam: 'cofo-sans-pro-arabic', stack: CO, w: 700, set: AR, label: 'CoFo Sans Pro Arabic 700' },
+    { fam: 'cofo-sans-pro-arabic', stack: CO + ', ' + AC, w: 500, set: SHARED, label: 'CoFo → Acumin 500 (« » · … والأرقام في السطر العربي)' },
+    { fam: 'cofo-sans-pro-arabic', stack: CO + ', ' + AC, w: 700, set: SHARED, label: 'CoFo → Acumin 700' },
+    { fam: 'acumin-variable', stack: AC, w: 360, set: LAT, label: 'Acumin Variable 360' },
+    { fam: 'acumin-variable', stack: AC, w: 400, set: LAT, label: 'Acumin Variable 400' },
+    { fam: 'acumin-variable', stack: AC, w: 500, set: LAT, label: 'Acumin Variable 500' },
+    { fam: 'acumin-variable', stack: AC, w: 650, set: LAT, label: 'Acumin Variable 650' },
+    { fam: 'acumin-variable', stack: AC, w: 700, set: LAT, label: 'Acumin Variable 700' },
+  ];
+  const cv = document.createElement('canvas'); cv.width = 160; cv.height = 120; const cx = cv.getContext('2d', { willReadFrequently: true });
+  /* the pixels a string leaves on the canvas in a given font */
+  const ink = (font, text) => { cx.clearRect(0, 0, 160, 120); cx.font = font; cx.fillStyle = '#000'; cx.fillText(text, 40, 84); return cx.getImageData(0, 0, 160, 120).data; };
+  const blank = d => { for (let i = 3; i < d.length; i += 4) if (d[i]) return false; return true; };
+  const same = (a, b) => { if (a.length !== b.length) return false; for (let i = 3; i < a.length; i += 4) if (a[i] !== b[i]) return false; return true; };
+  const MARK = /\p{Mn}/u;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  async function run() {
+    const rows = document.getElementById('rows'), verdict = document.getElementById('verdict');
+    let missingAll = 0, notLoaded = 0, html = '';
+    for (const f of FACES) {
+      const spec = `${f.w} 48px ${f.stack}`;
+      try { await Promise.race([Promise.all([document.fonts.load(spec, f.set), document.fonts.load('60px "AG Blank"', f.set)]), new Promise(r => setTimeout(r, 8000))]); } catch (e) {}
+      /* loaded = a face of this family that covers this weight has arrived (document.fonts.check says yes for a family it does not know) */
+      const loaded = [...document.fonts].some(ff => { if (ff.family.replace(/["']/g, '') !== f.fam || ff.status !== 'loaded') return false;
+        const r = String(ff.weight).split(/\s+/).map(Number); return r.length > 1 ? f.w >= r[0] && f.w <= r[1] : (r[0] === f.w || ff.weight === 'normal' && f.w === 400); });
+      const miss = [];
+      for (const ch of [...new Set(f.set)]) {
+        /* with AG Blank behind the real face, a character the face lacks draws nothing; a mark is drawn on «ب» and compared with «ب» alone */
+        const font = `${f.w} 60px ${f.stack}, "AG Blank"`;
+        if (MARK.test(ch) ? same(ink(font, 'ب' + ch), ink(font, 'ب')) : blank(ink(font, ch))) miss.push(ch);
+      }
+      if (!loaded) notLoaded++;
+      missingAll += miss.length;
+      html += `<tr><td class="lt">${esc(f.label)}</td><td>${loaded ? 'نعم' : '<b>لا</b>'}</td><td class="n">${[...new Set(f.set)].length}</td><td>${miss.length ? `<span class="miss" style="font-family:system-ui">${esc(miss.join(' '))}</span> <span class="n">(${miss.length})</span>` : 'لا شيء'}</td></tr>`;
+    }
+    /* «العربي متصل» (the condition in 01, 8 Dec): a joined word is narrower than its letters drawn apart. If the subset lost the joining
+       forms, the word measures as the sum of its isolated letters */
+    let joinBad = 0;
+    for (const w of [500, 700]) {
+      const font = `${w} 60px "cofo-sans-pro-arabic", "AG Blank"`;
+      const words = ['بيتمسك', 'التتويج', 'الرياضات', 'سنة'];
+      const ok = words.every(t => { cx.font = font; const whole = cx.measureText(t).width; const apart = [...t].reduce((n, ch) => n + cx.measureText(ch).width, 0); return whole > 0 && whole < apart * .92; });
+      if (!ok) joinBad++;
+      html += `<tr><td class="lt">CoFo Sans Pro Arabic ${w}: الاتصال</td><td>—</td><td class="n">4 كلمات</td><td>${ok ? 'متصل' : '<b>غير متصل</b>'}</td></tr>`;
+    }
+    missingAll += joinBad;
+    rows.innerHTML = html;
+    if (notLoaded) { verdict.textContent = `الحزمة ما اتحمّلتش كاملة: ${notLoaded} من ${FACES.length} أوزان. اتأكد من الاتصال، أو إن الوزن ما اتحذفش بالغلط.`; verdict.className = 'bad'; }
+    else if (missingAll) { verdict.textContent = `في الخط الحقيقي ${missingAll} مشكلة (حرف ناقص أو عربي غير متصل). ما تنشرش بالإعداد ده: رجّع All Characters، أو ابعتلي الصورة.`; verdict.className = 'bad'; }
+    else verdict.textContent = 'كل الأوزان اتحمّلت، وكل حرف بيظهر في الموقع موجود في الخط الحقيقي، والعربي متصل.';
+    /* the kit's files, as far as the browser lets this page see their sizes */
+    const files = performance.getEntriesByType('resource').filter(e => /typekit\.net/.test(e.name));
+    let tot = 0;
+    document.getElementById('files').innerHTML = files.map(e => { tot += e.transferSize || 0;
+      const name = e.name.replace(/^https:\/\/[^/]+/, '').split('?')[0].slice(-48);
+      return `<tr><td class="lt" dir="ltr" style="text-align:start">${esc(name)}</td><td class="n">${e.transferSize ? (e.transferSize / 1024).toFixed(1) + ' kB' : '—'}</td><td class="n">${Math.round(e.duration)} ms</td></tr>`; }).join('')
+      + `<tr><td><b>المجموع</b></td><td class="n"><b>${tot ? (tot / 1024).toFixed(1) + ' kB' : 'من تبويب Network'}</b></td><td></td></tr>`;
+    document.getElementById('specs').innerHTML = FACES.map(f => `<p class="mu lt" dir="ltr">${esc(f.label)}</p><p class="spec" style='font:${f.w} 40px/1.4 ${f.stack}, monospace'>${esc(f.set)}</p>`).join('');
+  }
+  if (document.readyState === 'complete') run(); else addEventListener('load', run);
+}
+</script>
+</body>
+</html>

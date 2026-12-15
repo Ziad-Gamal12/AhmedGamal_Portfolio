@@ -1,0 +1,130 @@
+(function(){
+  /* v0.13: one static page per language, so the language comes from <html lang> and never from storage (C-017) */
+  var root=document.documentElement;
+  window.$=function(s,c){return (c||document).querySelector(s)};
+  window.$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  window.agLang=function(){return root.lang==='en'?'en':'ar'};
+  var AR=agLang()==='ar';
+
+  /* ── phone menu (§M, C-012, C-025, C-035): focus moves in on open and stays in the panel; everything else is inert ── */
+  var menu=$('#menu'),mb=$('#menu-btn'),hd=$('.hd');
+  function menuOpen(){return !!(menu&&!menu.hidden)}
+  window.agMenuOpen=menuOpen;
+  function setInert(on){
+    $$('body > *').forEach(function(el){
+      if(el===hd||el===menu||el.tagName==='SCRIPT'||el.tagName==='DIALOG')return;
+      if(on){if(!el.hasAttribute('inert')){el.setAttribute('inert','');el.setAttribute('data-mi','')}}
+      else if(el.hasAttribute('data-mi')){el.removeAttribute('inert');el.removeAttribute('data-mi')}
+    });
+    if(hd)[].forEach.call(hd.children,function(el){
+      if(el===mb)return;
+      if(on){if(!el.hasAttribute('inert')){el.setAttribute('inert','');el.setAttribute('data-mi','')}}
+      else if(el.hasAttribute('data-mi')){el.removeAttribute('inert');el.removeAttribute('data-mi')}
+    });
+  }
+  function focusables(){return [mb].concat($$('a[href],button:not([disabled])',menu).filter(function(el){return el.offsetParent!==null}))}
+  function openMenu(){menu.hidden=false;mb.setAttribute('aria-expanded','true');root.style.overflow='hidden';setInert(true);root.classList.add('mo');
+    if(hd)hd.classList.remove('away');var f=$('ol a',menu);if(f)f.focus()}
+  function closeMenu(back){if(!menuOpen())return;menu.hidden=true;mb.setAttribute('aria-expanded','false');root.style.overflow='';setInert(false);root.classList.remove('mo');if(back)mb.focus()}
+  window.agCloseMenu=closeMenu;
+  if(mb&&menu){
+    mb.addEventListener('click',function(){if(menuOpen())closeMenu(true);else openMenu()});
+    document.addEventListener('keydown',function(e){
+      if(!menuOpen())return;
+      if(e.key==='Escape'){e.preventDefault();closeMenu(true);return}
+      if(e.key==='Tab'){var f=focusables(),i=f.indexOf(document.activeElement);
+        if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}
+        else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}}
+    });
+    /* any link in the panel closes it first, including the current page's own link (C-025) */
+    menu.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a)closeMenu(false)});
+    if(window.matchMedia){var mq=matchMedia('(min-width:901px)');if(mq.addEventListener)mq.addEventListener('change',function(){closeMenu(false)})}
+  }
+
+  /* ── brief form ── */
+  var form=$('#brief-form');
+  if(form){
+    var MAIL=(form.getAttribute('action')||'mailto:').replace(/^mailto:/,''),EP=form.getAttribute('data-endpoint');
+    /* S10-HD1 (approved 8 Dec 2026, v0.17.0): EmailJS REST, no SDK, no third-party script (Q3, 6 Dec 2026) */
+    var EJS=EP&&/emailjs\.com/.test(EP)?{s:form.getAttribute('data-service'),t:form.getAttribute('data-template'),k:form.getAttribute('data-key')}:null,hp=form.elements.namedItem('website');
+    var out=$('#brief-out'),outH=$('#brief-out-h'),btext=$('#brief-text'),bmail=$('#brief-mail'),bstat=$('#brief-stat'),blong=$('#brief-long');
+    var okP=$('#brief-ok'),okH=$('#brief-ok-h'),fail=$('#brief-fail'),send=$('#brief-send');
+    var fmtBox=$('#fmt'),fmtIn=$('#f-format'),fmtV=$('#fmt-v'),names={};try{names=JSON.parse(fmtBox.getAttribute('data-names'))}catch(e){}
+    var DRAFT='ag-brief-draft',EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,BASE={goal:'h-goal'},last={text:'',href:''};
+    function showFmt(k){if(!fmtBox)return;if(k&&names[k]){fmtIn.value=k;fmtV.textContent=names[k][AR?0:1];fmtBox.hidden=false}else{fmtIn.value='';fmtBox.hidden=true}}
+    var val=function(n){var el=form.elements.namedItem(n);return el&&el.value?el.value.trim():''};
+    var pick=function(n){return $$('input[name="'+n+'"]:checked',form).map(function(r){return r.parentNode.textContent.trim()}).join(AR?'، ':', ')};
+    function saveDraft(){try{var d={name:val('name'),org:val('org'),email:val('email'),goal:val('goal'),format:fmtIn?fmtIn.value:''};
+      var r=$('input[name=from]:checked',form);d.from=r?r.value:'';sessionStorage.setItem(DRAFT,JSON.stringify(d))}catch(e){}}
+    function clearDraft(){try{sessionStorage.removeItem(DRAFT);sessionStorage.removeItem('ag-brief')}catch(e){}}
+    /* a chosen format arrives with the link (#focused …) or from the services page; a half-written brief comes back (C-123) */
+    var h=location.hash.slice(1),pre={},d=null;
+    try{pre=JSON.parse(sessionStorage.getItem('ag-brief')||'{}')}catch(e){}
+    try{d=JSON.parse(sessionStorage.getItem(DRAFT)||'null')}catch(e){}
+    if(d){['name','org','email','goal'].forEach(function(n){if(d[n])form.elements.namedItem(n).value=d[n]});
+      if(d.from){var rr=$('input[name=from][value="'+d.from+'"]',form);if(rr)rr.checked=true}}
+    showFmt(names[h]?h:(pre.format||(d&&d.format)));
+    if(fmtBox)$('#fmt-x').addEventListener('click',function(){showFmt('');try{sessionStorage.removeItem('ag-brief')}catch(e){}
+      try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}saveDraft();form.elements.namedItem('name').focus()});
+    /* an error is described only while it shows, and clears as soon as the field is fixed (C-014, C-043) */
+    function flag(n,bad){var e=$('#e-'+n);if(e)e.hidden=!bad;
+      $$('[name="'+n+'"]',form).forEach(function(el){
+        /* the radio group carries its message on the fieldset only, so it is read once */
+        if(bad){el.setAttribute('aria-invalid','true');if(n!=='from')el.setAttribute('aria-describedby',(BASE[n]?BASE[n]+' ':'')+'e-'+n)}
+        else{el.removeAttribute('aria-invalid');if(BASE[n])el.setAttribute('aria-describedby',BASE[n]);else el.removeAttribute('aria-describedby')}});
+      if(n==='from'){var fs=e&&e.closest('fieldset');if(fs){if(bad)fs.setAttribute('aria-describedby','e-from');else fs.removeAttribute('aria-describedby')}}
+      return bad}
+    function bad(n){return n==='from'?!pick('from'):n==='email'?!EMAIL.test(val('email')):!val(n)}
+    function recheck(e){var n=e.target.name,er=n&&$('#e-'+n);if(er&&!er.hidden&&!bad(n))flag(n,false);saveDraft()}
+    form.addEventListener('input',recheck);form.addEventListener('change',recheck);
+    function compose(){
+      var rows=[[AR?'الاسم':'Name',val('name')],[AR?'الجهة والمنصب':'Organization and role',val('org')],[AR?'أكتب من':'Writing from',pick('from')],
+        [AR?'البريد الإلكتروني':'Email',val('email')],[AR?'صيغة التعاون':'Engagement format',fmtIn&&names[fmtIn.value]?names[fmtIn.value][AR?0:1]:''],
+        [AR?'هدف الحملة وجمهورها والمواعيد الأساسية':'The goals, the audience and the key dates',val('goal')]];
+      last.text=rows.filter(function(r){return r[1]}).map(function(r){return r[0]+': '+r[1]}).join('\n');
+      last.href='mailto:'+MAIL+'?subject='+encodeURIComponent((AR?'موجز مشروع: ':'Project brief: ')+val('org'))+'&body='+encodeURIComponent(last.text);
+      return {from:($('input[name=from]:checked',form)||{}).value||'',name:val('name'),org:val('org'),email:val('email'),goal:val('goal'),format:fmtIn?fmtIn.value:'',lang:agLang()};
+    }
+    function copy(stat){var ok=AR?'نُسخ الموجز.':'Brief copied.',no=AR?'تعذّر النسخ. حدّد النص وانسخه يدويًا.':'Copy failed. Select the text and copy it manually.';
+      try{navigator.clipboard.writeText(last.text).then(function(){stat.textContent=ok},function(){stat.textContent=no})}catch(e){stat.textContent=no}}
+    /* production (C-072): a real request with four states, used once the form carries data-endpoint.
+       S10-HD1/HD4 (approved 8 Dec 2026): the failure says why. again = try again (network, timeout, 429, 5xx); off = no connection;
+       stop = retrying cannot help (EmailJS refused it: quota, a disconnected Gmail, a wrong ID, or a brief over 50 KB), so email leads */
+    function params(data){return {subject:(AR?'موجز مشروع: ':'Project brief: ')+data.org,name:data.name,email:data.email,reply_to:data.email,org:data.org,
+      from:pick('from'),format:fmtIn&&names[fmtIn.value]?names[fmtIn.value][AR?0:1]:'',goal:data.goal,message:last.text,lang:data.lang,page:location.href}}
+    function post(data){
+      var lab=send.innerHTML,ctl=window.AbortController?new AbortController():null,to=null;
+      function done(ok,why){clearTimeout(to);send.disabled=false;send.removeAttribute('aria-busy');send.innerHTML=lab;
+        if(ok){$$('[data-email]',okP).forEach(function(el){el.textContent=data.email});form.hidden=true;okP.hidden=false;clearDraft();
+          okP.scrollIntoView({block:'start'});okH.focus({preventScroll:true})}
+        else{why=why||'again';$('#brief-fmail').href=last.href;$$('[data-f]',fail).forEach(function(p){p.hidden=p.getAttribute('data-f')!==why});
+          var rt=$('#brief-retry'),fm=$('#brief-fmail');rt.hidden=why==='stop';fm.className=why==='stop'?'btn':'lnk';
+          var fl=$('#brief-flong');if(fl)fl.hidden=last.href.length<=2000;
+          fail.hidden=false;fail.scrollIntoView({block:'nearest'});(why==='stop'?fm:rt).focus({preventScroll:true})}}
+      /* the hidden field is filled only by bots: they see the thank-you, nothing is sent (S10-HD3) */
+      if(hp&&hp.value){done(true);return}
+      var body=EJS?JSON.stringify({service_id:EJS.s,template_id:EJS.t,user_id:EJS.k,template_params:params(data)}):JSON.stringify(data);
+      if(window.TextEncoder&&new TextEncoder().encode(body).length>48000){done(false,'stop');return}
+      if(navigator.onLine===false){done(false,'off');return}
+      to=setTimeout(function(){if(ctl)ctl.abort()},15000);
+      send.disabled=true;send.setAttribute('aria-busy','true');send.textContent=AR?'جارٍ الإرسال…':'Sending…';fail.hidden=true;
+      fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:body,signal:ctl?ctl.signal:undefined})
+        .then(function(r){done(r.ok,r.status===429||r.status>=500?'again':'stop')},function(){done(false,navigator.onLine===false?'off':'again')});
+    }
+    form.addEventListener('submit',function(e){
+      e.preventDefault();if(send&&send.disabled)return;var first=null;
+      ['from','name','email','org','goal'].forEach(function(n){if(flag(n,bad(n))&&!first)first=n});
+      if(first){form.querySelector('[name="'+first+'"]').focus();return}
+      var data=compose();
+      if(EP){post(data);return}
+      /* the prototype sends nothing: the brief is composed for email or copy, and the panel's heading takes focus (C-098) */
+      btext.textContent=last.text;bmail.href=last.href;blong.hidden=last.href.length<=2000;bstat.textContent='';
+      form.hidden=true;out.hidden=false;out.scrollIntoView({block:'start'});outH.focus({preventScroll:true});
+    });
+    $('#brief-edit').addEventListener('click',function(){out.hidden=true;form.hidden=false;form.elements.namedItem('name').focus()});
+    $('#brief-copy').addEventListener('click',function(){copy(bstat)});
+    if(fail){$('#brief-retry').addEventListener('click',function(){post(compose())});$('#brief-fcopy').addEventListener('click',function(){copy($('#brief-fstat'))})}
+  }
+  /* remember a chosen format for the brief page */
+  $$('[data-brief]').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('ag-brief',a.getAttribute('data-brief'))}catch(e){}})});
+})();

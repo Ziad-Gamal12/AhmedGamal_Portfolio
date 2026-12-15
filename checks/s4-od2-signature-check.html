@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>فحص S4-OD2 بالخط الحقيقي · v0.16.0</title>
+<link rel="stylesheet" href="https://use.typekit.net/yix6bdk.css">
+<style>
+/* Open on Ahmed's computer in Chrome, where the Adobe kit loads. The kit is linked, never copied.
+   It shows the signature at the site's fitted size, at wdth 75 (start), 87.5 and 100 (the edge), and a slider for the widening. */
+@font-face{font-family:"AG Latin";src:url(../source/src/fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+:root{--ink:#0B0A09;--paper:#EDE7D8;--mu:#9A958A;--rule:#3A3731;--ar:"cofo-sans-pro-arabic",system-ui,sans-serif;--en:"acumin-variable","AG Latin",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--paper);font:500 16px/1.6 var(--ar);padding:32px 48px 64px}
+h1{font-size:24px;font-weight:700}
+.st{margin:12px 0 28px;padding:10px 14px;border:2px solid var(--paper);font-size:15px;display:inline-block}
+.st b{font-weight:700}
+.row{border-top:2px solid var(--rule);padding:18px 0 22px}
+.cap{font:500 14px/1.4 var(--en);color:var(--mu);direction:ltr;text-align:left;margin-bottom:10px}
+.box{direction:ltr}
+.sig{display:inline-block;font-family:var(--en);font-weight:700;line-height:.92;letter-spacing:-.03em;white-space:nowrap}
+.ctl{display:flex;gap:16px;align-items:center;direction:ltr;margin-bottom:10px;font:500 14px var(--en);color:var(--mu)}
+input[type=range]{width:min(520px,60vw);accent-color:#BA984C}
+.note{color:var(--mu);font-size:14px;max-width:62em;margin-top:28px}
+</style>
+</head>
+<body>
+<h1>فحص S4-OD2 بالخط الحقيقي</h1>
+<p class="st" id="st">جاري التحقق من الخط…</p>
+
+<div class="row"><p class="cap" id="c75">wdth 75 · the start</p><div class="box"><span class="sig" data-w="75">The Architecture of Victory.</span></div></div>
+<div class="row"><p class="cap" id="c875">wdth 87.5 · halfway</p><div class="box"><span class="sig" data-w="87.5">The Architecture of Victory.</span></div></div>
+<div class="row"><p class="cap" id="c100">wdth 100 · the edge (the signature today)</p><div class="box"><span class="sig" data-w="100">The Architecture of Victory.</span></div></div>
+<div class="row"><div class="ctl"><span>widening</span><input type="range" id="r" min="75" max="100" step=".5" value="75"><span id="rv">75</span></div><div class="box"><span class="sig" id="live">The Architecture of Victory.</span></div></div>
+
+<p class="note">لقطة واحدة للصفحة كلها على كروم بتكبير 125% (شاشتك العادية) تكفي. السطر الأخير بيتحرك بالشريط، عشان تحس بالتمدد بالخط الحقيقي.</p>
+
+<script>
+{
+  const sigs = [...document.querySelectorAll('.sig')], live = document.getElementById('live'), r = document.getElementById('r');
+  // the site's fit: the size that makes the line at wdth 100 fill the content width
+  function fit() {
+    const box = document.querySelector('.box'), W = box.clientWidth, t = sigs[2];
+    t.style.fontSize = '100px'; const s = t.getBoundingClientRect().width;
+    const fs = Math.min(100 * W / s * .995, 260);
+    sigs.forEach(x => { x.style.fontSize = fs + 'px'; if (x.dataset.w) x.style.fontVariationSettings = `"wdth" ${x.dataset.w}`; });
+    live.style.fontVariationSettings = `"wdth" ${r.value}`;
+    sigs.forEach(x => { if (x.dataset.w) { const p = Math.round(x.getBoundingClientRect().width / W * 1000) / 10;
+      document.getElementById('c' + x.dataset.w.replace('.', '')).textContent = `wdth ${x.dataset.w} · ${p}% of the width` + (x.dataset.w === '75' ? ' · the start' : x.dataset.w === '100' ? ' · the edge (the signature today)' : ''); } });
+  }
+  r.addEventListener('input', () => { live.style.fontVariationSettings = `"wdth" ${r.value}`; document.getElementById('rv').textContent = r.value; });
+  addEventListener('resize', fit);
+  document.fonts.ready.then(() => {
+    const ok = [...document.fonts].some(f => /acumin/i.test(f.family) && f.status === 'loaded');
+    document.getElementById('st').innerHTML = ok ? '<b>Acumin الحقيقي محمّل.</b> اللقطة صالحة.' : '<b>Acumin مش محمّل، والظاهر هو الخط البديل.</b> افتح الصفحة على كروم في جهازك (مش جوه تطبيق Claude).';
+    fit();
+  });
+}
+</script>
+</body>
+</html>

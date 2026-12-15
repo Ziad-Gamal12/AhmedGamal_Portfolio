@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>harden · المتانة · v0.17.0</title>
+<meta name="claude:search" content="Review board for a hardening round of a personal portfolio website: edge cases tested screen by screen, each with before and after screenshots, options and a recommendation. Includes a performance section with lab timings, first-visit weights and before/after numbers per fix. Arabic, right to left, ink paper and brass palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Vazirmatn:wght@400;500;700&display=swap">
+<style>
+/* VOICE: a site director's review sheet: exact, calm, decisions first.
+   IDEA: the brand's own end card and Victory Steps: ink, paper, one brass mark (the recommendation).
+   PICTURE: the before/after captures themselves, side by side, same size.
+   COLOUR and TYPE: Ink #0B0A09, Paper #EDE7D8, Brass #BA984C once per code; Vazirmatn + Archivo (the site's calibrated fallbacks).
+   LAYOUT: summary table first, then one block per code, then copy, no-change screens, setup and checks. */
+:root{color-scheme:light;--ink:#0B0A09;--pap:#EDE7D8;--br:#BA984C;--mu:#5d5a52;--st:#D3CEBF;--f:"Vazirmatn",system-ui,sans-serif;--fe:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pap);color:var(--ink);font:17px/1.7 var(--f);overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.w{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.25;margin:0 0 12px;text-wrap:balance}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:21px}
+.lt{font-family:var(--fe)}code{font-family:var(--fe);font-size:.92em;overflow-wrap:anywhere;background:var(--st);padding:0 4px}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;vertical-align:top;padding:10px 8px;border-bottom:2px solid var(--st)}th{font-weight:700;font-size:15px;color:var(--mu)}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--ink);color:var(--pap)}.top h1{font-size:clamp(32px,4.4vw,52px);margin-bottom:16px}.top p{max-width:62ch;margin:0 0 10px;color:#cfc9bb}
+.kpis{display:flex;flex-wrap:wrap;gap:28px;margin-top:24px}.kpis b{display:block;font:700 34px/1 var(--fe)}.kpis span{font-size:14px;color:#a8a294}
+</style>
+<header class="band top"><div class="w">
+<p class="lt" style="color:var(--br);margin-bottom:8px">AG_Site · v0.16.2 ← v0.17.0</p>
+<h1>harden: الموقع متين في أغلب الظروف، و11 نقطة تحتاج قرارك.</h1>
+<p>اختبرت الموقع في ظروف وحشة: سكربت ما اشتغلش، صور فشلت، خط Adobe اتأخر، طباعة، 404 بمسارات عميقة، شاشات أضيق من 320، ونموذج الموجز بكل ردود EmailJS الممكنة. الصور تحت «قبل» من v0.16.2 كما هي، و«بعد» نموذج في نسخة العمل، ولسه ما اتطبقش نهائيًا.</p>
+<p>وفي الآخر قياس optimize بأربع رموز OP (<a href="#optimize">انزل له</a>). الرد على كل رمز: <b>اعتمد</b> أو <b>تجاهل</b> أو <b>عدّل</b>. التوصية عليها علامة نحاسية.</p>
+<div class="kpis"><div><b>11</b><span>رمز (5 عامة و6 للموجز)</span></div><div><b>3</b><span>نصوص جديدة في التوصيات</span></div><div><b>9</b><span>شاشات بلا رمز خاص بها</span></div><div><b>0</b><span>مخالفات CSP مفعّلة على 10 صفحات</span></div></div>
+</div></header>
+
+<style>
+.sum td:first-child{font-family:var(--fe);font-weight:700;white-space:nowrap}.rec{display:inline-block;background:var(--br);color:var(--ink);padding:0 8px;font-weight:700;font-size:14px}
+.pri{font-size:14px;color:var(--mu)}
+</style>
+<section class="band"><div class="w">
+<h2>الخلاصة</h2>
+<div style="overflow-x:auto"><table class="sum">
+<thead><tr><th>الرمز</th><th>الحالة</th><th>توصيتي</th><th>نص جديد</th></tr></thead>
+<tbody>
+<tr><td>G-HD1</td><td>لو السكربت ما اشتغلش: تصاميم «النتيجة» وصيغ التعاون وسمات «من أنا» تختفي، وزر القائمة على الموبايل ميت</td><td><span class="rec">A</span> حماية في سكربت الرأس، وإخفاء الأزرار الميتة</td><td>لا</td></tr>
+<tr><td>G-HD2</td><td>الطباعة: كلمة الختام تطلع «الكشف» لو اتطبعت وهي بتمر</td><td><span class="rec">A</span> «التتويج.» دايمًا في الطباعة، وفحص على جهازك</td><td>لا</td></tr>
+<tr><td>G-HD3</td><td>تصميم فشل تحميله في صفحة المشروع: الصفحة تتسحب يمين وشمال حتى 1281 بكسل على الموبايل</td><td><span class="rec">A</span> إصلاح، بلا أي تغيير ظاهر</td><td>لا</td></tr>
+<tr><td>G-HD4</td><td>سياسة الأمان (CSP) تسجّل بس ولا تمنع، وEmailJS لازم يدخلها</td><td><span class="rec">A</span> تفعيلها في النسخة المنشورة</td><td>لا</td></tr>
+<tr><td>G-HD5</td><td>خط الموبايل الكبير جدًا (150% فأكثر): سحب جانبي 26 بكسل في 4 صفحات</td><td><span class="rec">A</span> بلا تغيير الآن، ويُراجع في polish</td><td>لا</td></tr>
+<tr><td>S10-HD1</td><td>الموجز يُرسل فعلًا عبر EmailJS، بكل حالاته</td><td><span class="rec">A</span> كما في النموذج</td><td>لا</td></tr>
+<tr><td>S10-HD2</td><td>سطر الخصوصية يذكر خدمة الإرسال (البند 14)</td><td><span class="rec">A</span> السطر المقترح</td><td>نعم</td></tr>
+<tr><td>S10-HD3</td><td>الحماية من السبام</td><td><span class="rec">A</span> حقل مخفي وحدود EmailJS، بلا reCAPTCHA</td><td>لا</td></tr>
+<tr><td>S10-HD4</td><td>رسالة الفشل تقول السبب: إعادة، أو لا اتصال، أو الإرسال متوقف</td><td><span class="rec">A</span> ثلاث حالات</td><td>نعم، سطران</td></tr>
+<tr><td>S10-HD5</td><td>لحظة النجاح بالنحاسي (بند colorize)</td><td><span class="rec">A</span> بلا نحاسي</td><td>لا</td></tr>
+<tr><td>S10-HD6</td><td>رد تلقائي للعميل</td><td><span class="rec">A</span> لا</td><td>لو B فقط</td></tr>
+</tbody></table></div>
+<p class="pri">الرموز اللي فيها «نعم» نصها بالعربي والإنجليزي في قسم «النصوص الجديدة» تحت، ويدخل 02 بعد اعتمادك.</p>
+</div></section>
+
+<style>
+.code{border-top:4px solid var(--ink);padding-top:22px;margin-top:56px}.code h2{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.code h2 .lt{font-size:.8em}
+.why{max-width:70ch}.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:20px 0}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border:2px solid var(--ink);background:#fff}figcaption{font-size:14px;color:var(--mu);margin-top:6px}
+figure.b figcaption::before{content:"قبل · "}figure.a figcaption::before{content:"بعد · ";color:var(--ink);font-weight:700}figure.o figcaption::before{content:"خيار · "}
+.opts{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}.opts li{padding:12px 14px;background:#e3ddcd}.opts li.r{background:var(--ink);color:var(--pap)}.opts li.r b:first-child{background:var(--br);color:var(--ink);padding:0 8px;margin-inline-end:6px}
+.meas{font-size:15px;border-inline-start:3px solid var(--ink);padding-inline-start:12px;max-width:72ch}
+.wide{grid-column:1/-1}
+</style>
+<main class="band" style="padding-top:0"><div class="w">
+
+<article class="code" id="g-hd1"><h2><span class="lt">G-HD1</span> لو السكربت ما اشتغلش</h2>
+<p class="why">الصفحة بتحط علامة <code>js</code> من سكربت الرأس قبل ما السكربت الأساسي (<code>app.js</code>) يوصل، والعناصر اللي بتظهر بالتمرير بتستنى السكربت ده. لو ما اشتغلش (متصفح داخلي قديم ما يفهمهوش، أو حاجب، أو الملف وقع في شبكة ضعيفة) فضلت مخفية للأبد. الأسوأ إن ده بيضرب طريق الموجز نفسه: صيغ التعاون الثلاث وروابطها.</p>
+<div class="pairs">
+<figure class="b"><img src="img/HD1_services_1440_before.jpg" alt="صيغ التعاون فارغة" loading="lazy"><figcaption>الخدمات 1440 × 900، السكربت ما اشتغلش: «صيغ التعاون» قسم فاضي</figcaption></figure>
+<figure class="a"><img src="img/HD1_services_1440_after.jpg" alt="الصيغ الثلاث ظاهرة" loading="lazy"><figcaption>الصيغ الثلاث وروابطها ظاهرة</figcaption></figure>
+<figure class="b"><img src="img/HD1_home_390_before.jpg" alt="قسم النتيجة بلا تصميمين" loading="lazy"><figcaption>الرئيسية 390 × 844: التصميمين مختفيين، وزر «القائمة» ما بيفتحش</figcaption></figure>
+<figure class="a"><img src="img/HD1_home_390_after.jpg" alt="التصميمان ظاهران والروابط في الهيدر" loading="lazy"><figcaption>التصميمين ظاهرين، والهيدر بروابطه زي الصفحة بلا سكربت</figcaption></figure>
+<figure class="b"><img src="img/HD1_ticker_1440_before.jpg" alt="زر الإيقاف والأسهم ظاهرة بلا عمل" loading="lazy"><figcaption>بلا سكربت 1440: «إيقاف الشريط» والأسهم والعدّاد ظاهرين وما بيعملوش حاجة</figcaption></figure>
+<figure class="a"><img src="img/HD1_ticker_1440_after.jpg" alt="بلا أزرار ميتة" loading="lazy"><figcaption>بلا أزرار ميتة، والشرائط تتسحب باللمس والعجلة</figcaption></figure>
+</div>
+<p class="meas">القياس (6 صفحات × مقاسين، بعد التمرير للآخر): قبل: 4 عناصر مخفية في الرئيسية، و9 في الخدمات، و8 في «من أنا». بعد: صفر في كل الصفحات. والمسار العادي ما اتغيرش: لما السكربت يشتغل، الظهور بالتمرير زي ما هو (مقاس). ما يتغطاش: أزرار مراحل المسار تفضل ظاهرة بلا سكربت لأنها أسماء المراحل، والمسار يعرض «التشويق».</p>
+<ul class="opts">
+<li class="r"><b>A</b><b>حماية وإخفاء:</b> سطر في سكربت الرأس: عند <code>load</code>، لو <code>app.js</code> ما اشتغلش تتشال علامة <code>js</code> فيظهر كل شيء، والأزرار اللي محتاجة سكربت (الإيقاف والأسهم والعدّادات) تختفي. حوالي 150 بايت.</li>
+<li><b>B</b> الحماية بس: المحتوى يظهر، والأزرار الميتة تفضل.</li>
+<li><b>C</b> بلا تغيير.</li></ul>
+</article>
+
+<article class="code" id="g-hd2"><h2><span class="lt">G-HD2</span> الطباعة</h2>
+<p class="why">مدير بيطبع صفحة مشروع أو يحفظها PDF يبعتها لفريقه. الختام فيه أربع كلمات فوق بعض، والطباعة بتطلع الكلمة اللي كانت ظاهرة لحظتها.</p>
+<div class="pairs">
+<figure class="b"><img src="img/HD2_print_close_before.jpg" alt="الختام يطبع إلى الكشف" loading="lazy"><figcaption>طباعة صفحة FIFAe والكلمة في نص المرور: «إلى الكشف»</figcaption></figure>
+<figure class="a"><img src="img/HD2_print_close_after.jpg" alt="الختام يطبع إلى التتويج" loading="lazy"><figcaption>«إلى التتويج.» دايمًا في الطباعة</figcaption></figure>
+</div>
+<p class="meas">نقطة عمياء محتاجة جهازك: كروم في السحابة لما يطبع من نافذة 1440 بيقص الصفحة العربية من الشمال (العنوان والصور). من نافذة 718 بيطبع سليم، فمش متأكد إن كروم الحقيقي بيعمل كده. افتح <code>preview/index.html</code>، واضغط Ctrl+P، وابعتلي لقطة من المعاينة. لو مقصوصة، أصلحها في polish.</p>
+<ul class="opts"><li class="r"><b>A</b>«التتويج.» في الطباعة دايمًا، ولقطة Ctrl+P منك.</li><li><b>B</b> بلا تغيير: الطباعة مش طريق مهم للموقع.</li></ul>
+</article>
+
+<article class="code" id="g-hd3"><h2><span class="lt">G-HD3</span> تصميم فشل تحميله</h2>
+<p class="why">في «تصاميم أخرى من الحملة»، لو صورة واحدة ما وصلتش (شبكة موبايل متقطعة)، خانتها بتاخد عرض الصورة الأصلي 1080 بكسل، فالصفحة كلها بتتسحب جانبيًا.</p>
+<div class="pairs">
+<figure class="b"><img src="img/HD3_project_390_before.jpg" alt="الصفحة مسحوبة جانبيًا" loading="lazy"><figcaption>صفحة FIFAe على 390، والصور فشلت، والصفحة مسحوبة لآخرها: عرضها 1281 بكسل</figcaption></figure>
+<figure class="a"><img src="img/HD3_project_390_after.jpg" alt="الشبكة داخل الشاشة" loading="lazy"><figcaption>الخانات في مكانها بوصف الصورة، والعرض 390</figcaption></figure>
+</div>
+<p class="meas">قبل: عرض الصفحة 1281 على شاشة 390. بعد: 390. والصور لما تتحمل عادي ما فيش أي فرق. الإصلاح سطران CSS (<code>minmax(0,1fr)</code> داخل الخانة).</p>
+<ul class="opts"><li class="r"><b>A</b>إصلاح.</li><li><b>B</b> بلا تغيير.</li></ul>
+</article>
+
+<article class="code" id="g-hd4"><h2><span class="lt">G-HD4</span> سياسة الأمان (CSP)</h2>
+<p class="why">ملف <code>_headers</code> فيه السياسة كـ <code>Report-Only</code> ومن غير عنوان تقارير، يعني المتصفح بيكتب ملاحظة في الكونسول وبس، وما بيمنعش أي سكربت غريب. ولإن الموجز هيكلم <code>api.emailjs.com</code>، لازم يدخل <code>connect-src</code> في كل الأحوال (اتعمل في النموذج).</p>
+<p class="meas">اختبرتها مفعّلة فعلًا على سيرفر محلي: 10 صفحات (العربي والإنجليزي، والمشروع، و404، والموجز مع إرسال وهمي لـ EmailJS): <b>صفر مخالفات</b>، والسكربت يشتغل، والانتقال بين الصفحات سليم. ما اقدرش أختبر خطوط Adobe من السحابة، وهي داخلة في السياسة أصلًا.</p>
+<ul class="opts"><li class="r"><b>A</b>تفعيلها في <code>dist</code> من الآن، وأول نشر على Cloudflare نبص على الكونسول بالخطوط الحقيقية قبل ما نوجّه الدومين.</li><li><b>B</b> تفضل Report-Only لحد يوم الإطلاق، وتتفعل في قائمة ما قبل النشر.</li><li><b>C</b> تفضل Report-Only.</li></ul>
+</article>
+
+<article class="code" id="g-hd5"><h2><span class="lt">G-HD5</span> خط الموبايل الكبير</h2>
+<p class="why">لو الزائر مكبّر الخط في إعدادات الموبايل، ممكن المتصفح يعرض الصفحة كأن الشاشة أضيق. حسبتها على شاشة 393: تكبير 130% ≈ 302 بكسل، و150% ≈ 262، و200% ≈ 196.</p>
+<div class="pairs"><figure class="b"><img src="img/narrow_home_262.jpg" alt="الرئيسية على 262" loading="lazy"><figcaption>الرئيسية على 262 بكسل</figcaption></figure></div>
+<p class="meas">على 302: صفر سحب جانبي في 7 صفحات. على 262: سحب 26 بكسل في الرئيسية والمشروع والخدمات و«من أنا». على 196: حتى 92. المعيار (WCAG 1.4.10) 320 بكسل، والموقع سليم عليه.</p>
+<ul class="opts"><li class="r"><b>A</b>بلا تغيير الآن، وأفتحه في polish مع باقي التفاصيل.</li><li><b>B</b> إصلاح في الجولة دي.</li></ul>
+</article>
+
+<article class="code" id="s10-hd1"><h2><span class="lt">S10-HD1</span> الموجز يُرسل فعلًا</h2>
+<p class="why">بالمعرّفات اللي بعتها. طلب مباشر لـ EmailJS من الكود الموجود (<code>post()</code> في <code>base.js</code>)، بلا مكتبة ولا سكربت خارجي. لوحة «هذه نسخة تجريبية… ولا ترسل شيئًا بعد» تختفي.</p>
+<div class="pairs">
+<figure class="b"><img src="img/form_ok_before_390.jpg" alt="لوحة النسخة التجريبية" loading="lazy"><figcaption>390: «موجزك جاهز… هذه نسخة تجريبية»</figcaption></figure>
+<figure class="a"><img src="img/form_sending_390.jpg" alt="جار الإرسال" loading="lazy"><figcaption>أثناء الإرسال: الزر «جارٍ الإرسال…» ومقفول</figcaption></figure>
+<figure class="a"><img src="img/form_ok_after_390.jpg" alt="وصلني موجزك" loading="lazy"><figcaption>بعد الرد 200: «وصلني موجزك.» والتركيز على العنوان</figcaption></figure>
+<figure class="a"><img src="img/form_longemail_after_390.jpg" alt="بريد طويل يلتف" loading="lazy"><figcaption>بريد 75 حرف: يلتف (كان يسحب الصفحة 191 بكسل)</figcaption></figure>
+</div>
+<p class="meas">ما يُرسل: <code>subject</code> و<code>name</code> و<code>email</code> و<code>reply_to</code> و<code>org</code> و<code>from</code> و<code>format</code> و<code>goal</code> و<code>message</code> (الموجز كاملًا كنص) و<code>lang</code> و<code>page</code>. الحالات (12 حالة × لغتين × مقاسين، والرد مُحاكى): ست ضغطات سريعة = طلب واحد؛ المهلة 15 ثانية ثم رسالة الفشل؛ بعد الفشل التركيز يروح لأول زر (كان بيضيع لأول الصفحة). ما اتختبرش: إرسال حقيقي، لأن السحابة ممنوعة من <code>api.emailjs.com</code>. أول ما يتطبق، ابعت موجز تجريبي من <code>preview/brief/index.html</code> على جهازك وقولي وصل ولا لأ، وإن «الرد» في Gmail بيروح لبريد المرسل.</p>
+<ul class="opts"><li class="r"><b>A</b>كما في النموذج.</li><li><b>B</b> عدّل (قولي إيه).</li></ul>
+</article>
+
+<article class="code" id="s10-hd2"><h2><span class="lt">S10-HD2</span> سطر الخصوصية</h2>
+<p class="why">البند 14 في 01: السطر لازم يقول إن الموجز بيعدي على خدمة إرسال. EmailJS في الخطة المجانية بتحفظ سجل الرسائل 7 أيام (صفحة أسعارها)، وممكن يتقفل من إعدادات القالب.</p>
+<div class="pairs">
+<figure class="b"><img src="img/priv_before_390.jpg" alt="السطر الحالي" loading="lazy"><figcaption>390</figcaption></figure>
+<figure class="a"><img src="img/priv_after_390.jpg" alt="السطر المقترح" loading="lazy"><figcaption>390، السطر المقترح</figcaption></figure>
+<figure class="b"><img src="img/priv_before_en_1440.jpg" alt="English line now" loading="lazy"><figcaption>EN 1440</figcaption></figure>
+<figure class="a"><img src="img/priv_after_en_1440.jpg" alt="English proposal" loading="lazy"><figcaption>EN 1440</figcaption></figure>
+</div>
+<ul class="opts"><li class="r"><b>A</b>السطر المقترح (النص تحت). ويقفل أخوك حفظ السجل في القالب لو متاح.</li><li><b>B</b> السطر الحالي كما هو.</li><li><b>C</b> المقترح ومعه «دون أن يُحفظ عندها»، بشرط إن السجل يتقفل فعلًا ونتأكد منه.</li></ul>
+<p class="pri">لست محاميًا: مراجعة السطر على نظام حماية البيانات الشخصية السعودي تفضل في البند 14.</p>
+</article>
+
+<article class="code" id="s10-hd3"><h2><span class="lt">S10-HD3</span> السبام</h2>
+<p class="why">المفتاح العام لـ EmailJS ظاهر في الصفحة بطبيعته، فأي بوت يقدر يكلم EmailJS مباشرة. الحقل المخفي بيصطاد البوتات اللي بتملا النموذج، مش اللي بتكلم الخدمة مباشرة.</p>
+<p class="meas">في النموذج: حقل مخفي بعيد عن الشاشة وعن لوحة المفاتيح وعن قارئ الشاشة. لو اتملا، البوت يشوف «وصلني موجزك.» وما يتبعتش حاجة (مقاس: صفر طلبات). وEmailJS نفسها: طلب واحد في الثانية، وحدود لكل IP. ولما الـ 200 طلب الشهرية تخلص، الطلبات بتترفض فتظهر رسالة «تعذّر الإرسال» ويقود البريد.</p>
+<ul class="opts"><li class="r"><b>A</b>الحقل المخفي وحدود EmailJS، ونراقب أول شهرين. reCAPTCHA بس لو جه سبام فعلًا.</li><li><b>B</b> reCAPTCHA v2 من EmailJS: سكربت Google وكوكيز ومربع «أنا لست روبوتًا» ظاهر، واستثناءات في CSP. يخالف «بلا كوكيز».</li><li><b>C</b> خطة Personal بـ 9 دولار في الشهر: قائمة دومينات مسموحة (تقفل المفتاح على موقعك)، و2000 طلب، وبلا شعار EmailJS في الرسالة، وسجل 30 يوم.</li></ul>
+</article>
+
+<article class="code" id="s10-hd4"><h2><span class="lt">S10-HD4</span> رسالة الفشل تقول السبب</h2>
+<p class="why">الرسالة الحالية واحدة: «حاول مرة أخرى». لكن لو حصة الشهر خلصت أو Gmail اتفصل عن EmailJS، الإعادة مش هتنفع أبدًا والزائر هيفضل يضغط. فقسمتها ثلاث حالات، والنص الأول معتمد زي ما هو:</p>
+<div class="pairs">
+<figure class="a"><img src="img/fail_again500_390.jpg" alt="حاول مرة أخرى" loading="lazy"><figcaption>إعادة (500 أو 429 أو الشبكة أو المهلة): النص الحالي، و«حاول مرة أخرى» الزر الأساسي</figcaption></figure>
+<figure class="a"><img src="img/fail_offline_390.jpg" alt="لا يوجد اتصال" loading="lazy"><figcaption>لا اتصال: سطر جديد، وما فيش طلب أصلًا</figcaption></figure>
+<figure class="a"><img src="img/fail_stop412_390.jpg" alt="تعذر الإرسال" loading="lazy"><figcaption>متوقف (412 أو 400 أو 403): سطر جديد، والبريد يبقى الزر الأساسي، وبلا إعادة</figcaption></figure>
+<figure class="a"><img src="img/fail_toolong_390.jpg" alt="موجز أطول من 48 كيلوبايت" loading="lazy"><figcaption>موجز أطول من حد EmailJS (50 كيلوبايت): «متوقف» ومعه سطر «انسخه أولًا» الموجود</figcaption></figure>
+</div>
+<ul class="opts"><li class="r"><b>A</b>ثلاث حالات (سطران جديدان تحت).</li><li><b>B</b> رسالة واحدة لكل الحالات، بلا نص جديد.</li></ul>
+</article>
+
+<article class="code" id="s10-hd5"><h2><span class="lt">S10-HD5</span> لحظة النجاح بالنحاسي</h2>
+<p class="why">بند من colorize للعرض. رأيي: لأ. صفحة الموجز هي «STEP 01 · فهم المشروع»، أول المنهجية. النحاسي معناه التتويج (G-CZ1)، ونجاح الإرسال بداية الحملة مش تتويجها. ولو استخدمناه هنا نكسر المعنى اللي الموقع كله مبني عليه، والختام تحت الصفحة فيه النحاسي أصلًا.</p>
+<div class="pairs">
+<figure class="a"><img src="img/brass_A_390.jpg" alt="بلا نحاسي" loading="lazy"><figcaption>A · 390: بلا نحاسي</figcaption></figure>
+<figure class="o"><img src="img/brass_B_390.jpg" alt="كتلة نحاسية" loading="lazy"><figcaption>B · 390: الشكر على كتلة نحاسية (نموذج)</figcaption></figure>
+<figure class="o wide"><img src="img/brass_B_1440.jpg" alt="كتلة نحاسية 1440" loading="lazy"><figcaption>B · 1440</figcaption></figure>
+</div>
+<ul class="opts"><li class="r"><b>A</b>بلا نحاسي.</li><li><b>B</b> الشكر على النحاسي بنص الحبر، لحظة الشاشة الوحيدة.</li></ul>
+</article>
+
+<article class="code" id="s10-hd6"><h2><span class="lt">S10-HD6</span> رد تلقائي للعميل</h2>
+<p class="why">القالب الثاني في الخطة المجانية. ضده: الموقع بيوعد بردك أنت («سأرد عليك بالبريد الإلكتروني.»)، والرسالة الآلية بتبان «نظام». وكل موجز يبقى طلبين من الـ 200، والقالب ده آخر قالب مجاني.</p>
+<ul class="opts"><li class="r"><b>A</b>لا.</li><li><b>B</b> نعم، بالنص المقترح تحت.</li></ul>
+</article>
+
+<style>.copy td{width:50%}.copy td.en{direction:ltr;text-align:left;font-family:var(--fe)}.copy th{white-space:nowrap}.old{color:var(--mu);text-decoration:line-through;text-decoration-thickness:1px}</style>
+<section class="code" id="copy"><h2>النصوص الجديدة (مقترحة، وتدخل 02 بعد الاعتماد)</h2>
+<div style="overflow-x:auto"><table class="copy">
+<thead><tr><th>الرمز</th><th>العربية</th><th style="text-align:left">English</th></tr></thead>
+<tbody>
+<tr><th>S10-HD2 الحالي</th><td class="old">تُستخدم بياناتك للرد على موجزك فقط.</td><td class="en old">Your details are used only to reply to your brief.</td></tr>
+<tr><th>S10-HD2 المقترح</th><td>يصلني موجزك عبر خدمة الإرسال <span class="lt">EmailJS</span>، ولا تُستخدم بياناتك إلا للرد عليه.</td><td class="en">Your brief reaches me through the EmailJS sending service, and your details are used only to reply to it.</td></tr>
+<tr><th>S10-HD2 · C</th><td>يصلني موجزك عبر خدمة الإرسال <span class="lt">EmailJS</span> دون أن يُحفظ عندها، ولا تُستخدم بياناتك إلا للرد عليه.</td><td class="en">Your brief reaches me through the EmailJS sending service without being stored there, and your details are used only to reply to it.</td></tr>
+<tr><th>S10-HD4 لا اتصال</th><td>لا يوجد اتصال بالإنترنت الآن، وما كتبته محفوظ. أرسله حين يعود الاتصال، أو انسخه.</td><td class="en">You’re offline right now. Nothing you wrote is lost: send it when you’re back online, or copy it.</td></tr>
+<tr><th>S10-HD4 متوقف</th><td>تعذّر الإرسال من هنا الآن، وما كتبته محفوظ. أرسله بالبريد أو انسخه.</td><td class="en">The form can’t send right now. Nothing you wrote is lost: email it or copy it instead.</td></tr>
+<tr><th>S10-HD6 · B العنوان</th><td>وصلني موجزك</td><td class="en">Your brief reached me</td></tr>
+<tr><th>S10-HD6 · B النص</th><td>شكرًا لك. وصلني موجزك، وسأقرؤه وأرد عليك بنفسي على هذا البريد. أحمد جمال</td><td class="en">Thank you. Your brief reached me. I’ll read it and reply to you myself at this address. Ahmed Gamal</td></tr>
+</tbody></table></div>
+<p class="pri">بلا تغيير ويُعاد استخدامه: «لم يُرسَل موجزك، وما كتبته محفوظ…»، و«الموجز أطول من أن تتسع له رسالة البريد…»، و«وصلني موجزك.» و«شكرًا لك. سأرد عليك على…».</p>
+</section>
+
+<section class="code" id="nochange"><h2>شاشات بلا تغيير، وليه</h2>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>الشاشة</th><th>ما اختُبر والنتيجة</th></tr></thead>
+<tbody>
+<tr><td>S1 الافتتاح</td><td>صورة فشلت: الخانة بمقاسها ووصف الصورة. بلا سكربت: سليم. خط Adobe معلّق: الصفحة ترسم بالبديل (الأرقام في optimize).</td></tr>
+<tr><td>S2 الشريط</td><td>الأزرار الميتة بلا سكربت في G-HD1. السحب: إلغاء اللمس وفقد الالتقاط وتغيير النافذة كلها بتنهي السحب (مقروء من الكود، مش من جهاز).</td></tr>
+<tr><td>S3 المسار</td><td>بلا سكربت: «التشويق» ظاهر بأسماء المراحل. السحب: نفس معالجات الإلغاء.</td></tr>
+<tr><td>S4 النتيجة والختام والفوتر</td><td>الزوج في G-HD1، والختام في الطباعة في G-HD2، والتوقيع ثابت بلا سكربت.</td></tr>
+<tr><td>S5 القائمة</td><td>بلا سكربت على الموبايل: الروابط في صف تحت الاسم. وبعد G-HD1 نفس الشيء لو السكربت فشل.</td></tr>
+<tr><td>S6 الأعمال</td><td>صور فشلت: الخانات بمقاسها. الأسهم في G-HD1.</td></tr>
+<tr><td>S7 صفحة المشروع</td><td>G-HD3. وخانات <code>[[ناقص]]</code>: خمس في كل مشروع × ستة، والبناء الإنتاجي بيرفض عمدًا لحد ما تتملا (قرار قائم).</td></tr>
+<tr><td>S8 الخدمات</td><td>الصيغ في G-HD1. روابط <code>#direction</code> وأخواتها: القسم يقف على 68–72 بكسل تحت هيدر 60 (مقاس).</td></tr>
+<tr><td>S9 من أنا</td><td>السمات في G-HD1. صورة فشلت: الخانة بمقاسها.</td></tr>
+<tr><td>S10 · 404</td><td>Cloudflare Pages بتقدّم أقرب <code>404.html</code> للمسار، فـ <code>/en/…</code> تاخد الإنجليزية (من وثائقهم). جربت <code>/work/fifae/deeper/</code> و<code>/en/work/x</code>: الأنماط تتحمل، الروابط مطلقة، و<code>noindex</code>.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="code" id="setup"><h2>إعداد EmailJS (لأخوك، مرة واحدة)</h2>
+<ol class="why">
+<li>القالب <code>template_uk0tnuc</code>: To <code>ahmedgeemmii@gmail.com</code>، وSubject <code>{{subject}}</code>، وReply To <code>{{reply_to}}</code>، وFrom Name <code>{{name}}</code>، والمحتوى <code>{{message}}</code> (أو الحقول واحدًا واحدًا: <code>{{name}}</code> و<code>{{email}}</code> و<code>{{org}}</code> و<code>{{from}}</code> و<code>{{format}}</code> و<code>{{goal}}</code> و<code>{{lang}}</code> و<code>{{page}}</code>).</li>
+<li>الخدمة <code>service_iafx89s</code> متصلة بـ Gmail. لو Gmail اتفصل (تغيير كلمة السر، أو سحب الصلاحية) الإرسال يقف، والنموذج يعرض «تعذّر الإرسال» ويقود للبريد. جرّب موجز كل شهر.</li>
+<li>لو S10-HD2 · A أو C: يقفل حفظ سجل الرسائل في إعدادات القالب، لو الخيار موجود في لوحته.</li>
+<li>الخطة المجانية بتحط شعار EmailJS في آخر الرسالة اللي بتوصلك (مش للعميل).</li>
+</ol></section>
+
+<style>
+.op{background:var(--ink);color:var(--pap);margin-top:72px;padding:clamp(24px,3vw,48px)}.op h2{color:var(--pap)}.op p{max-width:70ch;color:#cfc9bb}
+.op table th{color:#a8a294;border-color:#302D22}.op table td{border-color:#302D22}.num{font-family:var(--fe);white-space:nowrap;direction:ltr;unicode-bidi:isolate;text-align:left}
+.op .rec{background:var(--br)}.big{font:700 clamp(30px,4vw,44px)/1 var(--fe);color:var(--pap);direction:ltr;unicode-bidi:isolate;display:inline-block}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:22px 0}.find div{border-top:2px solid #938F85;padding-top:12px}.find p{font-size:15px;margin:8px 0 0}
+</style>
+<section class="op" id="optimize"><h2>optimize: القياس الأول</h2>
+<p>أول زيارة، والكاش مقفول، و3 مرات لكل صفحة (الوسيط). الموبايل بقيم Lighthouse لشبكة 4G البطيئة (تأخير 562 ملي ثانية، و1.47 ميجابت)، ومعالج أبطأ 4 مرات، و390 × 844 بكثافة 3. الديسكتوب 10 ميجابت و1440 × 900. النصوص مضغوطة brotli زي Cloudflare. وخطوط Adobe ممنوعة في السحابة، فقستها مرتين: من غيرها، وبنموذج بأحجامها (تحت).</p>
+<div class="find">
+<div><span class="big">1.15 MB</span><p><b>خطوط Adobe هي البطء الحقيقي.</b> أكتر من ضعف باقي الرئيسية كلها (<bdi dir="ltr">524 KB</bdi>). على 4G البطيئة الخط الحقيقي يوصل بعد 13.6 ثانية، وقبلها النص بالبديل. على الديسكتوب 1.4 ثانية.</p></div>
+<div><span class="big">6.8 s</span><p><b>Adobe نقطة فشل واحدة.</b> ملف الخطوط بيمنع أول رسم. لو اتأخر 6 ثوانٍ، الصفحة بيضا 6.8 ثانية على الموبايل.</p></div>
+<div><span class="big">4.1 s</span><p><b>الخدمات على الموبايل</b> الصفحة الوحيدة فوق 2.5: أول صورة فيها متأجلة وهي في أول شاشة.</p></div>
+<div><span class="big">1.7 s</span><p><b>الباقي سريع فعلًا.</b> أول رسم 1.6–1.7 ثانية، وأكبر عنصر 1.6–2.1، وCLS صفر، في 6 صفحات من 7. الديسكتوب كله تحت 0.65 ثانية.</p></div>
+</div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>الصفحة (موبايل، بلا Adobe)</th><th class="num">أول رسم</th><th class="num">أكبر عنصر</th><th class="num">CLS</th><th class="num">حجب المعالج</th><th class="num">الحجم</th></tr></thead>
+<tbody>
+<tr><td>الرئيسية</td><td class="num">1.71 s</td><td class="num">2.02 s</td><td class="num">0</td><td class="num">187 ms</td><td class="num">524 KB</td></tr>
+<tr><td>الأعمال</td><td class="num">1.74 s</td><td class="num">2.08 s</td><td class="num">0</td><td class="num">171 ms</td><td class="num">577 KB</td></tr>
+<tr><td>المنتخب 2026</td><td class="num">1.70 s</td><td class="num">1.92 s</td><td class="num">0</td><td class="num">112 ms</td><td class="num">296 KB</td></tr>
+<tr><td>FIFAe 2024</td><td class="num">1.68 s</td><td class="num">2.02 s</td><td class="num">0</td><td class="num">124 ms</td><td class="num">709 KB</td></tr>
+<tr><td>الخدمات</td><td class="num">1.67 s</td><td class="num"><b>4.14 s</b></td><td class="num">0</td><td class="num">132 ms</td><td class="num">503 KB</td></tr>
+<tr><td>من أنا</td><td class="num">1.66 s</td><td class="num">2.02 s</td><td class="num">0</td><td class="num">99 ms</td><td class="num">206 KB</td></tr>
+<tr><td>الموجز</td><td class="num">1.64 s</td><td class="num">1.64 s</td><td class="num">0</td><td class="num">103 ms</td><td class="num">159 KB</td></tr>
+</tbody></table></div>
+<p style="font-size:15px">نموذج Adobe: Acumin بحجم <bdi dir="ltr">907 KB</bdi> (الرقم المسجل في 01 البند 13)، وCoFo ثلاثة أوزان × <bdi dir="ltr">120 KB</bdi> <b>تقديرًا</b>. الأرقام الحقيقية محتاجة جهازك (تحت).</p>
+
+<article class="code" style="border-color:var(--pap)"><h2><span class="lt">OP1</span> أول صورة في الخدمات</h2>
+<p>أول خدمة صورتها <code>loading="lazy"</code> مع إنها في أول شاشة على الموبايل. خليتها تتحمل فورًا وبأولوية عالية.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>أكبر عنصر</th><th class="num">قبل</th><th class="num">بعد</th></tr></thead><tbody>
+<tr><td>موبايل عربي (5 مرات)</td><td class="num">4.15 s</td><td class="num">3.75 s</td></tr>
+<tr><td>موبايل إنجليزي (5 مرات)</td><td class="num">4.34 s</td><td class="num">3.54 s</td></tr>
+<tr><td>ديسكتوب (5 مرات)</td><td class="num">0.64 s</td><td class="num">0.42 s</td></tr></tbody></table></div>
+<p>الباقي فوق 2.5 سببه وزن الصورة نفسها: لوحة PRIME بأربع تصاميم، <bdi dir="ltr">138 KB</bdi> بعرض 1200. ما بقترحش أصغّرها، لأنها تصميم عميل.</p>
+<ul class="opts"><li class="r"><b>A</b>تحميل فوري.</li><li><b>B</b> بلا تغيير.</li></ul></article>
+
+<article class="code" style="border-color:var(--pap)"><h2><span class="lt">OP2</span> Adobe ما يمنعش أول رسم</h2>
+<p>ملف الخطوط بيتطلب من أول لحظة زي ما هو، بس سكربت الرأس بيطبقه من غير ما يوقف الرسم. البديلان المعايران بيرسموا الأول، والخط الحقيقي يحل مكانهم لما يوصل (swap)، وده اللي بيحصل أصلًا لما Adobe يبقى بطيء. وبلا سكربت: الرابط العادي داخل <code>noscript</code>.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>الحالة</th><th class="num">قبل</th><th class="num">بعد</th></tr></thead><tbody>
+<tr><td>Adobe متأخر 6 ثوانٍ · موبايل · أول رسم</td><td class="num">6.82 s</td><td class="num">1.75 s</td></tr>
+<tr><td>Adobe متأخر 6 ثوانٍ · ديسكتوب · أول رسم</td><td class="num">6.18–6.22 s</td><td class="num">0.16–0.46 s</td></tr>
+<tr><td>Adobe عادي · موبايل · أول رسم / أكبر عنصر</td><td class="num">1.76 / 2.00 s</td><td class="num">1.75 / 2.03 s</td></tr>
+<tr><td>Adobe عادي · ديسكتوب · أول رسم</td><td class="num">0.41 s</td><td class="num">0.43 s</td></tr></tbody></table></div>
+<p>في الظروف العادية الفرق جوه هامش القياس. ما اقدرش أقيس هنا «وميض» تبديل الخط بالخطوط الحقيقية، فده في فحص جهازك.</p>
+<ul class="opts"><li class="r"><b>A</b>تطبيق.</li><li><b>B</b> بلا تغيير.</li></ul></article>
+
+<article class="code" style="border-color:var(--pap)"><h2><span class="lt">OP3</span> وزن خطوط Adobe</h2>
+<p>All Characters باقية بقرارك (Q5)، وده قياس أثرها زي ما اتفقنا. في النموذج: Acumin لوحده <bdi dir="ltr">907 KB</bdi> من <bdi dir="ltr">1.15 MB</bdi>.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>الرئيسية · موبايل 4G البطيئة</th><th class="num">الخط الحقيقي يوصل</th><th class="num">حجم الزيارة الأولى</th></tr></thead><tbody>
+<tr><td>كما هي (All Characters)</td><td class="num">13.6 s</td><td class="num">2.27 MB</td></tr>
+<tr><td>Acumin لاتيني فقط (~150 KB، تقدير)</td><td class="num">8.1 s</td><td class="num">1.51 MB</td></tr></tbody></table></div>
+<ul class="opts"><li class="r"><b>A</b>احذف الأوزان اللي مش مستخدمة من المشروع (متفق عليه في 01)، وابعتلي أرقام DevTools الحقيقية، وبعدها نقرر.</li><li><b>B</b> يعيد فتح Q5: Language Subsetting بالعربي والإنجليزي. خطر معروف: العربي ما اشتغلش غير بـ All Characters يوم 24 نوفمبر (وكان مع Proxima)، فلازم يتجرب مع CoFo الأول.</li><li><b>C</b> بلا تغيير.</li></ul></article>
+
+<article class="code" style="border-color:var(--pap)"><h2><span class="lt">OP4</span> الأغلفة 3200 (Q4) قبل ما توصل</h2>
+<p>البناء بيعرف مقاسات 1600 و1080 و1400 بس. جربت غلاف FIFAe بأصل 3200 (مكبّر للاختبار): البناء طلّع ملفًا واحدًا بعرض 3200، يعني كل موبايل كان هينزّله. زودت سلّم 2400 و3200.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>غلاف صفحة المشروع بأصل 3200</th><th class="num">قبل</th><th class="num">بعد</th></tr></thead><tbody>
+<tr><td>موبايل 390 بكثافة 3</td><td class="num">3200w · 113 KB</td><td class="num">1200w · 43 KB</td></tr>
+<tr><td>ديسكتوب 1440</td><td class="num">3200w · 113 KB</td><td class="num">1600w · 60 KB</td></tr>
+<tr><td>ديسكتوب 1440 Retina</td><td class="num">3200w · 113 KB</td><td class="num">3200w · 113 KB</td></tr></tbody></table></div>
+<p>الأرقام من صورة مكبّرة بتنضغط كويس. التصدير الحقيقي بتفاصيله أتقل، فالفرق على الموبايل هيبقى أكبر. وقت ما تحط الأغلفة: الملف الجديد يحل محل <code>-1600.webp</code> في <code>masters/</code> (الاتنين مع بعض يلخبطوا البناء).</p>
+<ul class="opts"><li class="r"><b>A</b>تطبيق (ما فيش أي تغيير لحد ما الأغلفة توصل).</li><li><b>B</b> بلا تغيير.</li></ul></article>
+
+<h3 style="margin-top:40px;color:var(--pap)">اتقاس ومش محتاج تغيير</h3>
+<p>الكود: JS بـ <bdi dir="ltr">10 KB</bdi> وCSS بـ <bdi dir="ltr">14 KB</bdi> مضغوطين، وHTML من 4 لـ <bdi dir="ltr">11 KB</bdi>. وقت السكربت على معالج أبطأ 4 مرات حوالي 150 ملي ثانية، والباقي من «حجب المعالج» رسم وتخطيط وفك صور. الصور AVIF بـ srcset صحيح، وصورة الافتتاح المخفية على الموبايل ما بتتحملش أصلًا. التفاعل: فتح القائمة والضغط على مرحلة 56–104 ملي ثانية على المعالج الأبطأ (الحد 200). الكاش: <code>/assets</code> و<code>/img</code> دائمة، وHTML يتجدد. والتحميل المسبق لصفحتي الأعمال والموجز حوالي <bdi dir="ltr">10 KB</bdi> لكل واحدة.</p>
+</section>
+
+<section class="code" id="device"><h2>محتاج من جهازك (5 دقائق)</h2>
+<ol class="why">
+<li><b>أرقام Adobe الحقيقية (OP3):</b> افتح <code>preview/index.html</code> في كروم، وF12، وتبويب Network، وعلّم Disable cache، واعمل Reload، واكتب <code>typekit</code> في الفلتر، وابعت لقطة فيها عمود Size. وكرّرها مع <code>preview/en/index.html</code>.</li>
+<li><b>الطباعة (G-HD2):</b> في نفس الصفحة Ctrl+P، ولقطة من المعاينة: العنوان مقصوص من الشمال ولا لأ؟</li>
+<li><b>إرسال حقيقي (S10-HD1):</b> بعد ما أطبّق، موجز تجريبي واحد من <code>preview/brief/index.html</code>.</li>
+</ol></section>
+
+<section class="code" id="tested"><h2>ما اختُبر</h2>
+<p class="meas">بلا سكربت: 6 صفحات × مقاسين × لغتين. سكربت فاشل: 6 × 2، قبل وبعد. صور فاشلة: 6 × 2. شاشات ضيقة: 3 مقاسات × 7 صفحات. طباعة: 3 صفحات. 404: 4 مسارات × مقاسين. روابط الأقسام: 4 × 2. النموذج: 12 حالة × لغتين × مقاسين. CSP مفعّلة: 10 صفحات. كله بالخطين البديلين (Adobe ممنوع في السحابة)، وكروم في السحابة.</p>
+</section>
+
+</div></main>
+</body>
+</html>
