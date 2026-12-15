@@ -458,6 +458,13 @@ html[dir=rtl] .arc-mk{transform:translateX(calc(var(--j5,0)*-100%))}
 html[dir=rtl] .about .pf{grid-column:8/-1;grid-row:1}
 html[dir=rtl] .about>div:last-child{grid-column:1/span 6;grid-row:1}
 .about .pf img{width:min(100%,calc(100svh - var(--hd) - 2*var(--v4)));aspect-ratio:1/1;object-fit:cover;height:auto}
+/* [S9-AD4] the portrait's breakpoints, one layout each:
+     stacked          up to 1023, and upright tablets up to 1100 (G-AD1)   the photo above its text at the column's whole width (--pfs)
+     landscape phone  from 600, landscape, up to 500 tall                  beside its text at the screen's height (S9-AD1)
+     desktop          everything else                                      five of twelve columns, as tall as the screen allows
+   Stacked, the square takes the column's width. It narrows only when the screen is too short to show it whole under the header,
+   never under 240 px (G-AD3). It was capped at 420 px, which left 15–54 % of the column empty from 600 px up */
+.about{--pfs:min(100%,max(240px,calc(100svh - var(--hd) - var(--s48))))}
 html[dir=rtl] .about .pf img{margin-inline-start:auto}
 .about .lead{margin-top:var(--v3)}
 .about .lockup{margin-top:var(--v3)}
@@ -689,7 +696,7 @@ html[lang=ar] .fld input[dir=auto]:invalid,html[lang=ar] .fld textarea[dir=auto]
 @media (max-height:800px) and (min-width:901px){.svl h3{font-size:var(--fs-title)}}
 @media (max-width:1023px){
   .res-t,.res-p,.brief-g>div,.aside,.about .pf,.about>div:last-child,html[dir=rtl] .about .pf,html[dir=rtl] .about>div:last-child{grid-column:1/-1;grid-row:auto}
-  .about .pf img{width:min(100%,420px);margin-inline-start:0}
+  .about .pf img{width:var(--pfs);margin-inline-start:0}
   html[dir=rtl] .about .pf img{margin-inline-start:0}
   .res-p{justify-self:start;width:min(100%,560px)}
   .res-p figure{min-width:0}
@@ -1058,7 +1065,7 @@ html[lang=ar] .lab .lt{letter-spacing:var(--tr-mark)}
 @media (orientation:portrait) and (min-width:901px) and (max-width:1100px){
   .fs{min-height:0}
   .res-t,.res-p,.about .pf,.about>div:last-child,html[dir=rtl] .about .pf,html[dir=rtl] .about>div:last-child{grid-column:1/-1;grid-row:auto}
-  .about .pf img{width:min(100%,420px);margin-inline-start:0}
+  .about .pf img{width:var(--pfs);margin-inline-start:0}
   html[dir=rtl] .about .pf img{margin-inline-start:0}
   .res-p{justify-self:start;width:min(100%,560px)}
   .svd{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-bottom:var(--v4)}
