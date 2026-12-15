@@ -1,0 +1,7 @@
+# Local build outputs and tool state. The shipped copies are dist/ and preview/ at the root,
+# copied from source/dist and source/preview after each build (see the handoff, "قبل التسليم").
+source/dist/
+source/preview/
+source/tools/.cache/
+source/tools/node_modules/
+source/test-out/
