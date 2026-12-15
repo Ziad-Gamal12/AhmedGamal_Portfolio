@@ -468,6 +468,13 @@ html[dir=rtl] .arc-mk{transform:translateX(calc(var(--j5,0)*-100%))}
 html[dir=rtl] .about .pf{grid-column:8/-1;grid-row:1}
 html[dir=rtl] .about>div:last-child{grid-column:1/span 6;grid-row:1}
 .about .pf img{width:min(100%,calc(100svh - var(--hd) - 2*var(--v4)));aspect-ratio:1/1;object-fit:cover;height:auto}
+/* [S9-AD4] the portrait's breakpoints, one layout each:
+     stacked          up to 1023, and upright tablets up to 1100 (G-AD1)   the photo above its text at the column's whole width (--pfs)
+     landscape phone  from 600, landscape, up to 500 tall                  beside its text at the screen's height (S9-AD1)
+     desktop          everything else                                      five of twelve columns, as tall as the screen allows
+   Stacked, the square takes the column's width. It narrows only when the screen is too short to show it whole under the header,
+   never under 240 px (G-AD3). It was capped at 420 px, which left 15–54 % of the column empty from 600 px up */
+.about{--pfs:min(100%,max(240px,calc(100svh - var(--hd) - var(--s48))))}
 html[dir=rtl] .about .pf img{margin-inline-start:auto}
 .about .lead{margin-top:var(--v3)}
 .about .lockup{margin-top:var(--v3)}
@@ -624,7 +631,7 @@ html[dir=rtl] .svd:hover h3{transform:translateX(-12px)}
 .traits{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gut) var(--cgap);margin-top:var(--v5)}
 .traits>div{grid-column:span 3;border-top:var(--rule-2) solid var(--fg);padding-top:var(--s24);display:grid;gap:var(--s12);align-content:start}
 .facts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gut) var(--cgap)}
-.facts>div{grid-column:span 3;border-top:var(--rule-1) solid var(--hl);padding-top:var(--s12);display:grid;gap:4px;align-content:start}
+.facts>div{grid-column:span 4;border-top:var(--rule-1) solid var(--hl);padding-top:var(--s12);display:grid;gap:4px;align-content:start}
 .facts dt{color:var(--mu)}
 
 /* brief */
@@ -699,7 +706,7 @@ html[lang=ar] .fld input[dir=auto]:invalid,html[lang=ar] .fld textarea[dir=auto]
 @media (max-height:800px) and (min-width:901px){.svl h3{font-size:var(--fs-title)}}
 @media (max-width:1023px){
   .res-t,.res-p,.brief-g>div,.aside,.about .pf,.about>div:last-child,html[dir=rtl] .about .pf,html[dir=rtl] .about>div:last-child{grid-column:1/-1;grid-row:auto}
-  .about .pf img{width:min(100%,420px);margin-inline-start:0}
+  .about .pf img{width:var(--pfs);margin-inline-start:0}
   html[dir=rtl] .about .pf img{margin-inline-start:0}
   .res-p{justify-self:start;width:min(100%,560px)}
   .res-p figure{min-width:0}
@@ -707,7 +714,7 @@ html[lang=ar] .fld input[dir=auto]:invalid,html[lang=ar] .fld textarea[dir=auto]
   .svd{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-bottom:var(--v4)}
   .svd>*,.svd>.sv-art{grid-column:1/-1;grid-row:auto}
   .svd>.sv-art{order:-1;width:min(100%,640px,calc((100svh - var(--hd) - var(--s48))*1.6));margin-bottom:var(--s12)}   /* adapt: on a landscape phone the design fits the screen's height */
-  .traits>div,.facts>div{grid-column:span 6}
+  .traits>div{grid-column:span 6}
   .story dt,.story dd{grid-column:1/-1}
   .mt{grid-column:span 6}
 }
@@ -725,10 +732,17 @@ html[lang=ar] .fld input[dir=auto]:invalid,html[lang=ar] .fld textarea[dir=auto]
   .strip-g>.strip-c{justify-self:end;margin-top:var(--s24)}
   .arw{width:var(--target);height:var(--target);--arw:var(--target)}
 }
-/* the arc stacked: phones, and tablets held upright */
+/* the arc stacked: phones, and tablets held upright.
+   [S3-AD4] the arc's breakpoints, one layout each:
+     phone            up to 599, and up to 700 when taller than 500   stacked, five-part index, no stair (S3-AD3)
+     landscape phone  from 600, landscape, up to 500 tall             the design beside the text at the screen's height (S3-AD2)
+     upright tablet   701–1100, portrait                              stacked, with the stair
+     desktop          everything else                                 two columns, measured by fitArc()
+   Stacked, the design takes the column's whole width at 4:5. It narrows only when the screen is too short to show it whole
+   under the header, and never under 240 px tall (G-AD3). The heading and the index no longer take height from it */
 @media (max-width:700px),(orientation:portrait) and (max-width:1100px){
   #arc.fs{min-height:0}
-  .arcx{--g1:var(--s24);--mws:min(100%,calc((100svh - var(--hd) - 260px)*.8))}
+  .arcx{--g1:var(--s24);--mws:min(100%,max(192px,calc((100svh - var(--hd) - var(--s48))*.8)))}
   .arc-bd{grid-template-columns:minmax(0,1fr);column-gap:0;grid-template-rows:none}
   .arc-bd::after{display:none}
   .arc-hd{grid-row:1}
@@ -1064,7 +1078,7 @@ html[lang=ar] .lab .lt{letter-spacing:var(--tr-mark)}
 @media (orientation:portrait) and (min-width:901px) and (max-width:1100px){
   .fs{min-height:0}
   .res-t,.res-p,.about .pf,.about>div:last-child,html[dir=rtl] .about .pf,html[dir=rtl] .about>div:last-child{grid-column:1/-1;grid-row:auto}
-  .about .pf img{width:min(100%,420px);margin-inline-start:0}
+  .about .pf img{width:var(--pfs);margin-inline-start:0}
   html[dir=rtl] .about .pf img{margin-inline-start:0}
   .res-p{justify-self:start;width:min(100%,560px)}
   .svd{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-bottom:var(--v4)}
@@ -1075,8 +1089,10 @@ html[lang=ar] .lab .lt{letter-spacing:var(--tr-mark)}
 @media (pointer:coarse){.hd nav a{position:relative}.hd nav a::after{content:"";position:absolute;inset:0 calc(var(--s24)/-2)}}
 /* [S3-AD1] very short desktop screens (Windows 150 %): a third step, the arc's line goes as on phones and the stair steps 16 px */
 .arcx.tightest .arc-hd .lead{display:none}
-/* [S3-AD2] landscape phones: the phone's index beside a whole design, no stair */
-@media (orientation:landscape) and (max-height:500px) and (min-width:701px){
+/* [S3-AD2] landscape phones: the phone's index beside a whole design, no stair.
+   [S3-AD4] from 600, as every other landscape-phone rule (S5-AD1, S7-AD1, S9-AD1): from 600 to 700 the phone's stacked
+   layout shrank the design to its 240 px floor, a third of the width */
+@media (orientation:landscape) and (max-height:500px) and (min-width:600px){
   .arcx{--mw:calc((100svh - var(--hd) - 2*var(--v3))*.8)!important}
   .arc-bd{grid-template-columns:minmax(0,1fr) var(--mw);grid-template-rows:auto auto auto 1fr;column-gap:var(--gut)}
   .arc-bd::after{display:none}
@@ -1093,7 +1109,7 @@ html[lang=ar] .lab .lt{letter-spacing:var(--tr-mark)}
   .arc-ps{grid-column:1;grid-row:4;margin-top:var(--s12);padding-bottom:0}
   .arc-p .meta,.arc-p .sys{display:none}
   .arcx .arc-p h3,.arcx.tight .arc-p h3,.arcx.tighter .arc-p h3{font-size:var(--fs-h3);line-height:var(--lh-h3)}
-  .arc-ms{grid-column:2;grid-row:1/-1;align-self:start;width:var(--mw)}
+  .arc-ms{grid-column:2;grid-row:1/-1;align-self:start;width:var(--mw);margin-top:0}
 }
 /* [S5-AD1] landscape phones: the menu in one screen, the three links on one row at the Headline size, the footer of the menu one row */
 @media (orientation:landscape) and (max-height:500px) and (min-width:600px){
@@ -1187,17 +1203,18 @@ html.vw-vt::view-transition-new(root){animation:an-in var(--t-fast) linear both!
   #arc{padding-block:var(--s48)}
 }
 
-/* [S3-AD3] phones: the stage reads above the design it describes, out from under the thumb that swipes it. The heading, the stage,
-   the design and its index share one screen: the design takes the height that is left (4:5, whole, never under 240 px tall) and
-   the index stands under it at its width. The campaign line follows the index. The tournament notes leave the phone, as they
-   already do on landscape phones (S3-AD2). fitArc() measures the heading and the stage (--arc-top) and the index (--arc-idx) */
-@media (max-width:700px){
-  .arcx{--mwp:min(100%,max(192px,calc((100svh - var(--hd) - var(--s24) - var(--arc-top,190px) - var(--arc-idx,45px))*.8)))}
+/* [S3-AD3] phones: the stage reads above the design it describes, out from under the thumb that swipes it. The design follows
+   (4:5, whole) and the index stands under it at its width. The campaign line follows the index. The tournament notes leave the
+   phone, as they already do on landscape phones (S3-AD2).
+   [S3-AD4] the design fills the column (--mws, above) instead of the height the heading and the index left: that rule left
+   a gap beside the design on short or wide phones (78–90 % of the width) and still missed one screen. Landscape phones from
+   600 take S3-AD2, so this block stops at them */
+@media (max-width:599px),(max-width:700px) and (min-height:501px){
   .arc-ps{grid-row:2;margin-top:var(--s24)}
   .arc-p{align-content:end}
   .arc-p .sys{display:none}
-  .arc-ms{grid-row:3;width:var(--mwp);margin-top:var(--s24)}
-  .arc{grid-row:4;width:var(--mwp);justify-self:start}
+  .arc-ms{grid-row:3;width:var(--mws);margin-top:var(--s24)}
+  .arc{grid-row:4;width:var(--mws);justify-self:start}
   .arc-cap{grid-row:5;padding-top:var(--s24)}
 }
 

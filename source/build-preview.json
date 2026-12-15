@@ -1,12 +1,12 @@
 {
  "mode": "review",
  "flavor": "preview",
- "built": "2026-12-15T17:46:18.825Z",
+ "built": "2026-12-15T18:30:21.500Z",
  "assets": {
   "archivo-var.woff2": "/assets/fonts/archivo-var.e3a28ead.woff2",
   "vazirmatn-arabic-var.woff2": "/assets/fonts/vazirmatn-arabic-var.84a382e4.woff2",
-  "css": "/assets/site.9e45fb2b.css",
-  "js": "/assets/app.30fddb59.js"
+  "css": "/assets/site.c130937a.css",
+  "js": "/assets/app.d14bf5fa.js"
  },
  "inlineScriptSha256": "ziAXOW7ci6kOv/JYlHc4koRLzZCbhPnxD+R+3wTEHuU=",
  "pages": [

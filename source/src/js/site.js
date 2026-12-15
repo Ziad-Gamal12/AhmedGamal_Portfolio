@@ -252,17 +252,10 @@
       new IntersectionObserver(function(es){es.forEach(function(e){A.vis=e.intersectionRatio>=.6});updA()},{threshold:[0,.6,1]}).observe(msw||ax);
       var io3=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){$$('.arc-m img').forEach(function(im){im.loading='eager'});io3.disconnect()}},{rootMargin:'900px 0px'});io3.observe(ax)}
     /* two columns: the image takes the screen's height (whole, 4:5) up to 46% of the width; the text column fits beside it.
-       Stacked (phones, portrait tablets): one rule, width = min(column, (screen − header − title block − caption) × 0.8) (C-037) */
+       Stacked (phones, portrait tablets): CSS alone sizes the design to the column's width (--mws, S3-AD4), nothing to measure */
     var fitMQ=window.matchMedia?matchMedia('(min-width:701px) and (orientation:landscape),(min-width:1101px)'):{matches:true},ft=null;
-    var phMQ=matchMedia('(max-width:700px)');
     function fitArc(){if(!ax||!bd||!msw)return;ax.classList.remove('tight','tighter','tightest');ax.style.removeProperty('--rs');ax.style.removeProperty('--mw');ax.style.removeProperty('--mws');
-      if(!fitMQ.matches){var hh=$('.arc-hd',ax),cap=$('.arc-cap',ax),k;
-        for(k=0;k<2;k++){var avail=innerHeight-hd.offsetHeight-hh.getBoundingClientRect().height-(cap?cap.getBoundingClientRect().height:0)-48;
-          ax.style.setProperty('--mws',Math.max(240,Math.min(bd.clientWidth,avail*.8)).toFixed(1)+'px')}
-        /* S3-AD3 (phones): the design takes the height the heading, the stage and the index leave; CSS does the rest in svh */
-        if(phMQ.matches){var t0=hh.getBoundingClientRect().top,psb=$('.arc-ps',ax).getBoundingClientRect().bottom,ix=$('.arc',ax);
-          ax.style.setProperty('--arc-top',Math.ceil(psb-t0+24)+'px');if(ix)ax.style.setProperty('--arc-idx',Math.ceil(ix.getBoundingClientRect().height)+'px')}
-        return}
+      if(!fitMQ.matches)return;
       var sec=ax.closest('section'),cs=getComputedStyle(sec),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
       function size(){var capw=bd.clientWidth*.46,k,lab,mw;
         for(k=0;k<2;k++){lab=bd.getBoundingClientRect().bottom-msw.getBoundingClientRect().bottom;
