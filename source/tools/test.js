@@ -1,12 +1,12 @@
 // v0.13 automated checks (change prompt §10 and Annex E), against the built site served at --base (default :8013).
-// node tools/test.js [--part=static,sweep,axe,brass,media,kbd] [--out=dir]
+// node tools/test.js [--part=static,sweep,axe,brass,media,kbd,cta] [--out=dir]
 // Writes <out>/test-results.json and prints a summary. Typekit is aborted (blocked in the cloud), so fallback faces are measured.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist');
 const arg = k => (process.argv.find(a => a.startsWith('--' + k + '=')) || '').split('=')[1];
 const BASE = arg('base') || 'http://localhost:8013';
-const PARTS = (arg('part') || 'static,sweep,axe,brass,media,kbd').split(',');
+const PARTS = (arg('part') || 'static,sweep,axe,brass,media,kbd,cta').split(',');
 const OUT = arg('out') || path.join(ROOT, 'test-out'); fs.mkdirSync(OUT, { recursive: true });
 const R = {}; const log = (...a) => console.log(...a);
 
@@ -95,7 +95,10 @@ async function partSweep(b) {
         const hit = []; for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) { const a = kids[i].getBoundingClientRect(), c = kids[j].getBoundingClientRect();
           if (a.left < c.right - 1 && c.left < a.right - 1) hit.push(kids[i].className + '×' + kids[j].className); }
         const cut = kids.filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1).map(e => e.className);
-        const nm = document.querySelector('.hd .nm b'); if (nm && nm.scrollWidth > nm.clientWidth + 1) cut.push('name truncated');
+        /* the wordmark: its text against its box, in fractions of a pixel. scrollWidth and clientWidth are whole pixels (109 = 109), yet a
+           0.2 px shortfall already draws the ellipsis («...MED GAMAL» at 360, HD-NM1); 1/64 px is one layout unit */
+        const nm = document.querySelector('.hd .nm b'); if (nm) { const nr = document.createRange(); nr.selectNodeContents(nm);
+          const over = nr.getBoundingClientRect().width - nm.getBoundingClientRect().width; if (over > 1 / 64) cut.push('name truncated by ' + over.toFixed(2) + 'px'); }
         const small = kids.flatMap(e => e.matches('a,button') ? [e] : [...e.querySelectorAll('a,button')]).filter(e => { const r = e.getBoundingClientRect(); const min = innerWidth <= 900 ? 44 : 24; /* phone header controls 44 (T2-MB-015); desktop links 2.5.8 */ return r.width > 0 && (r.width < min || r.height < min) }).map(e => (e.className || e.textContent.trim().slice(0, 12)) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height));
         const h1 = [...document.querySelectorAll('h1')].filter(e => getComputedStyle(e).display !== 'none').length;
         /* S1-T2: the term never breaks across lines (from 360 up; below that a display-size lock lets go by design) */
@@ -196,6 +199,71 @@ async function partMedia(b) {
   log('crop/stretch', R.media.cropOrStretch.length, R.media.cropOrStretch.slice(0, 4)); log('srcset issues', R.media.srcset.length, R.media.srcset.slice(0, 6));
 }
 
+/* ── cta: one route, one ink brief button at a time (PRODUCT "طريق التحويل الواحد", S1-F2, S4-F1, S9-F1, S10-PL2, §M) ──
+   On every screen, count the solid brief buttons the visitor can actually see: the header's (.hd .cta) and the page's (a.btn to the brief).
+   A page button tucked under the fixed header is not seen. overOne: more than one in sight. none: none in sight, off the brief page
+   (below 320 the header button leaves by design, HD-NR1, was below 360 by C-070; a short window sends the header away on the way down, C-100: both are labelled).
+   tucked: a page button scrolled just under the header, where the page still counts it "on screen". menu: with the menu open, its button
+   alone. noHas: the same scan with :has() unknown to the browser (Safari < 15.4, Firefox < 121), by renaming it in the built CSS. */
+const BRIEF_PROBE = () => {
+  const vis = el => { if (el.closest('[hidden]')) return false;
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const c = getComputedStyle(e); if (c.display === 'none' || c.visibility === 'hidden' || parseFloat(c.opacity) < .05) return false } return true };
+  window.__briefSeen = (sel = 'a.btn[href*="brief"],.hd .cta') => {
+    const hd = document.querySelector('.hd'), hb = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
+    const seen = [...document.querySelectorAll(sel)].filter(el => { const r = el.getBoundingClientRect(), top = el.closest('.hd,.menu') ? 0 : hb;
+      return vis(el) && r.width > 0 && r.bottom > top + 1 && r.top < innerHeight - 1 && r.right > 0 && r.left < innerWidth });
+    return { n: seen.length, which: seen.map(e => e.closest('.hd') ? 'header' : e.closest('.menu') ? 'menu' : ((e.closest('section') || {}).className || 'main').split(' ')[0]),
+      away: !!(hd && hd.classList.contains('away')), headerCta: !!(hd && hd.querySelector('.cta') && vis(hd.querySelector('.cta'))) };
+  };
+};
+async function briefScan(p, vp, u, out) {
+  const [w, h] = vp.split('x').map(Number), own = /\/brief\/$/.test(u); /* the brief page is the route itself: nothing to point at */
+  await p.evaluate(BRIEF_PROBE); await p.waitForTimeout(150);
+  const H = await p.evaluate(() => document.documentElement.scrollHeight); let screens = 0;
+  for (let y = 0; y < H; y += Math.round(h / 2)) { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(160);
+    const c = await p.evaluate(() => __briefSeen()); screens++; const at = `${vp} ${u} y${y}`;
+    if (c.n > 1) out.overOne.push(at + ' ' + c.which.join('+'));
+    if (c.n === 0 && !own) out.none.push(at + (w < 320 ? ' [narrow <320, HD-NR1]' : c.away ? ' [header away, C-100]' : ''));
+    if (own && c.headerCta) out.ownHeader.push(at); }
+  return screens;
+}
+async function partCta(b) {
+  const out = { overOne: [], none: [], ownHeader: [], tucked: [], menu: [] }; let screens = 0;
+  for (const vp of ['320x568', '360x800', '390x844', '844x390', '1024x768', '1440x900']) { const [w, h] = vp.split('x').map(Number);
+    for (const u of PAGES) { const { ctx, p } = await open(b, u, w, h);
+      screens += await briefScan(p, vp, u, out);
+      /* tucked: each page button scrolled down to sit 8 px inside the header's bottom edge, coming from above */
+      const n = await p.evaluate(() => document.querySelectorAll('main a.btn[href*="brief"]').length);
+      for (let i = 0; i < n; i++) {
+        await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(120);
+        await p.evaluate(i => { const el = document.querySelectorAll('main a.btn[href*="brief"]')[i], hd = document.querySelector('.hd');
+          scrollTo(0, el.getBoundingClientRect().bottom - hd.offsetHeight + 8) }, i); await p.waitForTimeout(200);
+        const c = await p.evaluate(() => __briefSeen());
+        if (c.n === 0 && !(w < 320) && !c.away) out.tucked.push(`${vp} ${u} button ${i + 1} under the header at y${await p.evaluate(() => Math.round(scrollY))}: none in sight`); }
+      /* the menu (under 901): its foot holds the one brief button, the header's steps aside */
+      if (w <= 900) { await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(120); await p.click('#menu-btn'); await p.waitForTimeout(200);
+        const m = await p.evaluate(() => __briefSeen('.menu a.btn[href*="brief"],.hd .cta'));
+        if (m.n !== 1 || m.which[0] !== 'menu') out.menu.push(`${vp} ${u} menu open: ${m.n} in sight (${m.which.join('+') || 'none'})`); }
+      await ctx.close(); }
+    log('cta', vp, 'done'); }
+  /* noHas: the built CSS with :has() renamed, as an older browser that drops any rule naming it would read it */
+  const noHas = { overOne: [], none: [], ownHeader: [], tucked: [], menu: [] };
+  for (const vp of ['390x844', '1366x768']) { const [w, h] = vp.split('x').map(Number);
+    for (const u of PAGES.filter(u => /^\/(en\/)?(brief\/|about\/|services\/)?$/.test(u))) {
+      const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 900, reducedMotion: 'reduce' });
+      await ctx.route(/typekit\.net/, r => r.abort());
+      await ctx.route(/\/assets\/site\.[0-9a-f]{8}\.css$/, async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace(/:has\(/g, ':x-has(') }) });
+      const p = await ctx.newPage(); await p.goto(BASE + u, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+      await briefScan(p, vp, u, noHas); await ctx.close(); } }
+  R.cta = { screens, ...out, noHas: { overOne: noHas.overOne, ownHeader: noHas.ownHeader } };
+  const known = out.none.filter(s => /\[/.test(s)), open_ = out.none.filter(s => !/\[/.test(s));
+  log('cta screens', screens, 'over one', out.overOne.length, out.overOne.slice(0, 4));
+  log('cta none in sight', open_.length, open_.slice(0, 4), '· by design', known.length, known.slice(0, 2));
+  log('cta brief page shows header button', out.ownHeader.length, out.ownHeader.slice(0, 2));
+  log('cta tucked under the header', out.tucked.length, out.tucked.slice(0, 4)); log('cta menu', out.menu.length, out.menu.slice(0, 4));
+  log('cta without :has(): over one', noHas.overOne.length, noHas.overOne.slice(0, 4), '· brief page shows header button', noHas.ownHeader.length, noHas.ownHeader.slice(0, 2));
+}
+
 /* ── keyboard: skip link, focus under the header, ticker stop, strip arrows, wheel routing (T4-AX-023/024/026/033, C-023) ── */
 async function partKbd(b) {
   const out = { skip: [], hidden: [], noRing: [], strip: [], ticker: [], wheel: [] };
@@ -238,6 +306,7 @@ async function partKbd(b) {
   if (PARTS.includes('brass')) await partBrass(b);
   if (PARTS.includes('media')) await partMedia(b);
   if (PARTS.includes('kbd')) await partKbd(b);
+  if (PARTS.includes('cta')) await partCta(b);
   await b.close();
   const f = path.join(OUT, 'test-' + PARTS.join('-') + '.json'); fs.writeFileSync(f, JSON.stringify({ pages: PAGES, ran: new Date().toISOString(), secs: Math.round((Date.now() - t0) / 1000), ...R }, null, 1));
   log('wrote', f, Math.round((Date.now() - t0) / 1000) + 's');

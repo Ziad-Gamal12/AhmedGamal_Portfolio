@@ -81,9 +81,11 @@
     /* while the brass closing is on screen, no other brass appears (C-085) */
     var cl=$('.close');if(cl)new IntersectionObserver(function(es){root.classList.toggle('close-in',es[0].isIntersecting)}).observe(cl);
     /* one ink brief button at a time: the header's steps aside while any brief button in the page is on screen (S1-F2, S4-F1, S9-F1) */
+    /* [HD-IO1] (v0.18.2) "on screen" starts under the fixed header: a page button scrolled up behind it is out of sight, so the header's returns
+       (it counted as on screen, and for the header's height of scroll no brief button was in sight: test.js part cta, "tucked") */
     var pb=$$('main a.btn[href*="brief"]'),seen=[];
     if(pb.length){var io4=new IntersectionObserver(function(es){es.forEach(function(e){var i=seen.indexOf(e.target);if(e.isIntersecting){if(i<0)seen.push(e.target)}else if(i>=0)seen.splice(i,1)});
-      root.classList.toggle('cta-dup',seen.length>0);root.classList.add('cta-ready')});pb.forEach(function(b){io4.observe(b)})}else root.classList.add('cta-ready');
+      root.classList.toggle('cta-dup',seen.length>0);root.classList.add('cta-ready')},{rootMargin:'-'+hd.offsetHeight+'px 0px 0px 0px'});pb.forEach(function(b){io4.observe(b)})}else root.classList.add('cta-ready');
   }else{root.classList.add('cta-ready');$$('.rv').forEach(function(el){el.classList.add('in')});$$('.arc').forEach(function(el){el.classList.add('go')})}
 
   /* ── the label that follows a fine pointer over work ── */

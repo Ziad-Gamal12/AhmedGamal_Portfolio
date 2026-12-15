@@ -282,10 +282,20 @@ html[dir=rtl] .hd::after{transform-origin:right}
 @media (max-height:500px){.menu li a{font-size:var(--fs-title)}}
 @media (orientation:landscape) and (max-height:500px){.menu ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut)}.menu-f{margin-top:0}}
 @media (max-width:900px){.hd nav{display:none}.hd{gap:var(--s12)}.menu-btn{display:inline-flex}.hd .tx{min-width:var(--target);justify-content:center}
-  .hd .cta-f{display:none}.hd .cta-s{display:inline}}
+  .hd .cta-f{display:none}.hd .cta-s{display:inline}
+  /* [HD-OR1] (v0.18.2) on phones the brief button comes straight after the name (name · button · language · menu): where it steps aside
+     (the opening, the brief page) its kept place falls into the free space beside the name, not as a gap between the language and the menu.
+     Order only, the source keeps name · language · button · menu (desktop's order, where the gap at the edge reads as nothing). */
+  .hd .lang,.hd .menu-btn{order:1}}
 @media (max-width:359px){.hd .cta{display:none}}
+/* [HD-NR1] (v0.18.2) 320–359: the language link leaves the header instead of the brief button (the menu's foot keeps it), so a brief
+   button is in sight here too. With script only: without it the menu is dead and the header's link is the only way to the other language.
+   Below 320 the name needs the room (measured: cut by up to 40 px at 280), so there the button still leaves */
+@media (min-width:320px) and (max-width:359px){.js .hd{gap:7px}.js .hd .cta{display:inline-flex;padding-inline:8px}.js .hd .lang{display:none}}
 /* 360–389: the compact brief button, the language link and the menu fit without cutting the name (C-070) */
-@media (min-width:360px) and (max-width:389px){.hd{gap:8px}.hd .cta{padding-inline:8px}
+/* [HD-NM1] (v0.18.2) gap 8 → 7: at 360 the Arabic wordmark's box was 0.2 px short of its text (Acumin; 0.3 with the stand-in),
+   enough for the ellipsis, «...MED GAMAL». 7 leaves room at every width 360–389, in both languages and both faces (measured 15 Dec) */
+@media (min-width:360px) and (max-width:389px){.hd{gap:7px}.hd .cta{padding-inline:8px}
   /* S1-T4: in this tight band the Arabic header's reserved button («أرسل الموجز») is 11 px wider than «Send brief»,
      so the Arabic wordmark takes half the tracking here rather than be cut (measured: 4 px short at 360 with the full value) */
   html[lang=ar] .hd .nm b{letter-spacing:var(--tr-mark-tight)}}
@@ -904,7 +914,10 @@ html:not(.js) .menu-btn{display:none!important}
    shows at a time. Its place stays reserved: nothing in the header moves when it appears. Without JavaScript it stays visible. */
 /* S4-F1 extends it to every page: the header button also steps aside while the closing's brief button is on screen. */
 /* [S10-PL2] (v0.18.1) on the brief page the header's button is the page itself (aria-current, S10-PL1): hidden there, its place kept, with or without script */
-.js:has(.hero .btn) .hd .cta,.js.cta-dup .hd .cta,.hd .cta[aria-current]{visibility:hidden;opacity:0}
+/* [HD-HAS1] (v0.18.2) the :has() selector keeps a rule of its own: a browser that does not know :has() (Safari < 15.4, Firefox < 121) drops
+   every rule that names it, and in one list it took the other two with it (two ink buttons in sight, and the button on the brief page) */
+.js:has(.hero .btn) .hd .cta{visibility:hidden;opacity:0}
+.js.cta-dup .hd .cta,.hd .cta[aria-current]{visibility:hidden;opacity:0}
 .js.cta-ready:not(.cta-dup):not(.mo) .hd .cta:not([aria-current]){visibility:visible;opacity:1}
 @media (prefers-reduced-motion:no-preference){
   .js .hd .cta{transition:opacity var(--t-fast) var(--ease),visibility 0s linear var(--t-fast)}
