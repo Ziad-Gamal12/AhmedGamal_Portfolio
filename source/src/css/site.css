@@ -614,7 +614,7 @@ html[dir=rtl] .svd:hover h3{transform:translateX(-12px)}
 .traits{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gut) var(--cgap);margin-top:var(--v5)}
 .traits>div{grid-column:span 3;border-top:var(--rule-2) solid var(--fg);padding-top:var(--s24);display:grid;gap:var(--s12);align-content:start}
 .facts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gut) var(--cgap)}
-.facts>div{grid-column:span 3;border-top:var(--rule-1) solid var(--hl);padding-top:var(--s12);display:grid;gap:4px;align-content:start}
+.facts>div{grid-column:span 4;border-top:var(--rule-1) solid var(--hl);padding-top:var(--s12);display:grid;gap:4px;align-content:start}
 .facts dt{color:var(--mu)}
 
 /* brief */
@@ -697,7 +697,7 @@ html[lang=ar] .fld input[dir=auto]:invalid,html[lang=ar] .fld textarea[dir=auto]
   .svd{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-bottom:var(--v4)}
   .svd>*,.svd>.sv-art{grid-column:1/-1;grid-row:auto}
   .svd>.sv-art{order:-1;width:min(100%,640px,calc((100svh - var(--hd) - var(--s48))*1.6));margin-bottom:var(--s12)}   /* adapt: on a landscape phone the design fits the screen's height */
-  .traits>div,.facts>div{grid-column:span 6}
+  .traits>div{grid-column:span 6}
   .story dt,.story dd{grid-column:1/-1}
   .mt{grid-column:span 6}
 }
