@@ -804,7 +804,7 @@ html[lang=ar] .fld input[dir=auto]:invalid,html[lang=ar] .fld textarea[dir=auto]
   .pj-cover img{height:100%;width:100%;object-fit:contain}
 }
 
-/* the project Arc by width (§P2): one stage at a time with arrows and counter on phones, then two and three columns;
+/* the project Arc by width (§P2): on phones two pairs and the trophy (S7-DS4), then two and three columns;
    the stage label sits above its design until the five columns return */
 @media (max-width:1100px) and (orientation:portrait),(max-width:899px){
   .arc5 figcaption{order:-1;border-top:0;border-bottom:var(--rule-2) solid var(--fg);padding:0 0 var(--s12)}
@@ -813,18 +813,19 @@ html[lang=ar] .fld input[dir=auto]:invalid,html[lang=ar] .fld textarea[dir=auto]
   .arc5 figure{grid-column:auto}
 }
 @media (max-width:599px){
-  .arc5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(77vw,340px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;
-    margin-inline:calc(var(--m)*-1);padding-inline:var(--m);scroll-padding-inline:var(--m);padding-block:var(--focus-room);margin-block:calc(var(--focus-room)*-1)}
-  .arc5-c{display:flex;justify-content:flex-end;margin-top:var(--s24)}
+  /* [S7-DS4] (v0.20.0) phones: the five stages in sight without a swipe, and the size tells the story: the teaser and the reveal side by
+     side, the matchday and the result under them, then the trophy alone at the column's whole width. A tap opens any of them full screen.
+     It replaces the sideways row with its arrows and counter (.arc5-c, now shown nowhere) */
+  .arc5{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s36) var(--s12)}
+  .arc5 figure:nth-child(5){grid-column:1/-1}
+  .more-d,.chap .more-d{margin-top:var(--s48)}
   .grid-d{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (pointer:coarse) and (max-width:599px){.arc5{scroll-snap-type:x proximity}.arc5>figure{scroll-snap-align:start}}
 @media (min-width:600px) and (max-width:899px){.arc5{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--v3)}}
 @media (orientation:landscape) and (max-height:500px) and (min-width:600px){.arc5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:900px) and (max-width:1100px) and (orientation:portrait){.arc5{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--v3)}}
 /* IN2: three a row where the arc leaves its five columns (it keeps them on landscape tablets from 900 px) */
 @media (min-width:600px) and (max-width:899px),(min-width:900px) and (max-width:1100px) and (orientation:portrait),(orientation:landscape) and (max-height:500px) and (min-width:600px){.grid-d{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.arc5:focus-visible{outline-offset:4px}
 
 /* work rows: the controls under the gallery on phones and portrait tablets (§W1) */
 @media (max-width:899px){
