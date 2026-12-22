@@ -42,10 +42,12 @@ table{border-collapse:collapse;width:100%;max-width:1100px}th,td{text-align:star
 <div id="specs"></div>
 <script>
 {
-  /* every character the site prints (v0.18.0 pages, plus the arrows, the dot and the viewer's strings), and the common Arabic punctuation */
+  /* every character the site prints (v0.18.0 pages, plus the arrows ← →, the dot and the viewer's strings), and the common Arabic punctuation.
+     T-PL2 (v0.18.3): ↗ left the list. The site draws it as an SVG, never as a character, and Acumin has no such glyph, so the page reported
+     five problems (one for each Acumin weight) that the site does not have. The verdict now names what is missing */
   const AR = 'ءآأؤإئابةتثجحخدذرزسشصضطظعغـفقكلمنهوىيًَُّ،؛؟';
   const SHARED = '«»·…0123456789';   /* inside Arabic lines: CoFo draws them if it has them, Acumin (next in the site's stack) if not */
-  const LAT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&(),-./:;@©«·»’“”…←→↗!?';
+  const LAT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&(),-./:;@©«·»’“”…←→!?';
   /* the faces and weights the site uses (13_Typography, DESIGN.md): CoFo 500 and 700; Acumin at 360, 400, 500, 650 and 700 */
   const CO = '"cofo-sans-pro-arabic"', AC = '"acumin-variable"';
   const FACES = [
@@ -68,7 +70,7 @@ table{border-collapse:collapse;width:100%;max-width:1100px}th,td{text-align:star
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   async function run() {
     const rows = document.getElementById('rows'), verdict = document.getElementById('verdict');
-    let missingAll = 0, notLoaded = 0, html = '';
+    let missingAll = 0, notLoaded = 0, html = ''; const lost = new Set();
     for (const f of FACES) {
       const spec = `${f.w} 48px ${f.stack}`;
       try { await Promise.race([Promise.all([document.fonts.load(spec, f.set), document.fonts.load('60px "AG Blank"', f.set)]), new Promise(r => setTimeout(r, 8000))]); } catch (e) {}
@@ -82,7 +84,7 @@ table{border-collapse:collapse;width:100%;max-width:1100px}th,td{text-align:star
         if (MARK.test(ch) ? same(ink(font, 'ب' + ch), ink(font, 'ب')) : blank(ink(font, ch))) miss.push(ch);
       }
       if (!loaded) notLoaded++;
-      missingAll += miss.length;
+      missingAll += miss.length; miss.forEach(c => lost.add(c));
       html += `<tr><td class="lt">${esc(f.label)}</td><td>${loaded ? 'نعم' : '<b>لا</b>'}</td><td class="n">${[...new Set(f.set)].length}</td><td>${miss.length ? `<span class="miss" style="font-family:system-ui">${esc(miss.join(' '))}</span> <span class="n">(${miss.length})</span>` : 'لا شيء'}</td></tr>`;
     }
     /* «العربي متصل» (the condition in 01, 8 Dec): a joined word is narrower than its letters drawn apart. If the subset lost the joining
@@ -98,7 +100,7 @@ table{border-collapse:collapse;width:100%;max-width:1100px}th,td{text-align:star
     missingAll += joinBad;
     rows.innerHTML = html;
     if (notLoaded) { verdict.textContent = `الحزمة ما اتحمّلتش كاملة: ${notLoaded} من ${FACES.length} أوزان. اتأكد من الاتصال، أو إن الوزن ما اتحذفش بالغلط.`; verdict.className = 'bad'; }
-    else if (missingAll) { verdict.textContent = `في الخط الحقيقي ${missingAll} مشكلة (حرف ناقص أو عربي غير متصل). ما تنشرش بالإعداد ده: رجّع All Characters، أو ابعتلي الصورة.`; verdict.className = 'bad'; }
+    else if (missingAll) { verdict.textContent = `${[lost.size ? `حروف ناقصة من الخط الحقيقي: ${[...lost].join(' ')}` : '', joinBad ? 'العربي غير متصل' : ''].filter(Boolean).join('، و')}. لو كانت موجودة في صورة «قبل»، ارجع لـ All Characters. ولو كانت ناقصة في الصورتين، ابعت الصورتين.`; verdict.className = 'bad'; }
     else verdict.textContent = 'كل الأوزان اتحمّلت، وكل حرف بيظهر في الموقع موجود في الخط الحقيقي، والعربي متصل.';
     /* the kit's files, as far as the browser lets this page see their sizes */
     const files = performance.getEntriesByType('resource').filter(e => /typekit\.net/.test(e.name));

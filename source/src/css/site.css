@@ -1215,7 +1215,11 @@ html.vw-vt::view-transition-new(root){animation:an-in var(--t-fast) linear both!
   .arc-p .sys{display:none}
   .arc-ms{grid-row:3;width:var(--mws);margin-top:var(--s24)}
   .arc{grid-row:4;width:var(--mws);justify-self:start}
-  .arc-cap{grid-row:5;padding-top:var(--s24)}
+  /* [S3-AD5] (v0.18.3) the index under the design is its five parts alone: the numbers leave the phone's screen (a screen reader still
+     reads them with the stage's name). Each part keeps its 44 px target, and the campaign line stands 36 px under the bar */
+  .arc-s .lb{padding:0}
+  .arc-s .no{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .arc-cap{grid-row:5;padding-top:0;margin-top:calc(var(--s36) + var(--rule-4) - var(--target))}
 }
 
 /* [S4-AD1] phones: the result pair keeps the page margins, side by side, like every other design on the page (reopens D-15 b) */
