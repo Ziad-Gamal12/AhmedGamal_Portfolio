@@ -1308,6 +1308,40 @@ html.vw-vt::view-transition-new(root){animation:an-in var(--t-fast) linear both!
 /* [S7-DS3] phones: the closing's button asks for the brief right after the story, so the story's own link to it leaves; Behance stays */
 @media (max-width:599px){.sec-f>.sf-b{display:none}}
 
+/* ── distill on phones, the last three pages (v0.21.0, approved by Ahmed 23 Dec 2026). Nothing is rewritten: a line leaves only where the
+      same words are said elsewhere on the phone, or where the design says it. Tablets, landscape phones and desktop keep everything ── */
+@media (max-width:599px){
+  .ph-x{display:none}
+  /* [S8-DS2] services: the title and one sentence, then the first design. «الخدمات الأربع» repeats «خدماتي» above it, so only a screen reader reads it */
+  .sv-h{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  /* [S8-DS3] a service is its design, its name, one sentence and the projects that show it; its number and its list of parts leave */
+  .svd>.no,.svd>ul{display:none}
+  .svd{padding-block:var(--s24) var(--s48)}
+  .svd:first-child{border-top:0;padding-top:0}
+  .svd:last-child{padding-bottom:0}
+  .svd:first-child.hl{border-top:var(--rule-4) solid var(--fg);padding-top:var(--s24)}
+  /* [S8-DS4] the way of work: a row a step, the number beside the name, 44 px tall; the English name leaves the Arabic page's rows */
+  .track{row-gap:0}
+  .mt{padding-block:var(--s12);border-top:var(--rule-1) solid var(--hl)}
+  .mt:first-child{border-top:var(--rule-2) solid var(--fg)}
+  .mt::before{display:none}
+  .mt summary{display:flex;align-items:center;gap:var(--s12);min-height:var(--target)}
+  .mt .alt{display:none}
+  .mt p{margin-top:0;padding-bottom:var(--s12)}
+  /* [S9-DS2] about: the same words in two paragraphs. The line on Arabic and English is on the services page, and the text itself opens with the name and the title */
+  .ph-p{display:block;margin-top:var(--s24)}
+  .about .st1,.about-h~.lockup{display:none}
+  .about-h~.tags{margin-top:var(--s24)}
+  /* [S10-DS1] the brief: the question comes first, so the form starts on the first screen. The direct email follows the send button,
+     and the footer does not repeat it right under */
+  .brief>.w>.lab{display:none}
+  .brief h1{margin-top:0}
+  .brief .lead{margin-top:var(--s12)}
+  .a-mail{order:1}
+  .form-end .btn{width:100%}
+  :root:has(.brief) .foot-mr a[href^="mailto:"]{display:none}
+}
+
 
 /* [S1-HV3] (option C, approved by Ahmed 8 Dec 2026) phones: the opening on Ink, like the end card, and the crowning words in brass,
    the screen's one brass moment (brass on Ink, 7.24:1). The page opens on the trophy and closes on it. No design is added;
