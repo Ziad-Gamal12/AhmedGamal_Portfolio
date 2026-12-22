@@ -9,7 +9,7 @@
 | Code | What changed | Files | Roll back |
 |---|---|---|---|
 | **S1-DS1** | The opening: the line above the claim leaves and the claim stands right under the header. Its second sentence («توجه واحد، مصمم كنظام، وجاهز لكل نتيجة.») gives its place to the title, «مصمم بصري للرياضات الإلكترونية» / Esports Visual Designer, one line from 320 up. The colon only introduced that sentence, so on phones the claim ends with a full stop | `source/src/index.html` (`.hero-id`, `.pt-w`, `.pt-p`), `source/src/css/site.css` `[S1-DS1]` | delete the `[S1-DS1]` media rule (keep `.hero-id,.pt-p{display:none}`) |
-| **S2-DS1** | «من أعمالي» on the home page: the six projects one under the other at the column's width, 48 apart. The arrows, the counter and the «All work» card leave. `sizes` of the six covers follow | `site.css` `[S2-DS1]`; `index.html` (`sizes`) | delete the `[S2-DS1]` rule |
+| **S2-DS1** | «من أعمالي» on the home page: the six projects one under the other at the column's width, 48 apart. The arrows, the counter and the «All work» card leave. The kind under each title («حملة البطولة وتغطيتها») stays here (Ahmed, 22 December). `sizes` of the six covers follow | `site.css` `[S2-DS1]`; `index.html` (`sizes`) | delete the `[S2-DS1]` rule |
 | **S6-DS1** | The Work page's rows: the kind, the credit and the role leave the list. The designs follow the title, and «تفاصيل المشروع» stands under them beside the counter and the arrows (under them below 360) | `site.css` `[S6-DS1]` | delete the `[S6-DS1]` rules |
 | **test kbd** | The phone's strip check stepped through arrows that are no longer there. It now checks six projects in one column and no leftovers | `source/tools/test.js` (`partKbd`) | restore the old loop |
 
