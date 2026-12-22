@@ -1255,6 +1255,40 @@ html.vw-vt::view-transition-new(root){animation:an-in var(--t-fast) linear both!
    the paragraph lives on the About page, one tap away */
 @media (max-width:599px){.hero~.s .about .lead{display:none}}
 
+/* ── distill on phones, second round (v0.19.0, Ahmed, 22 Dec 2026): the work speaks first. Tablets, landscape phones and desktop are unchanged ── */
+
+/* [S1-DS1] phones: the opening is the claim and who says it. The line above the claim leaves, the claim stands right under the header,
+   and the title («مصمم بصري للرياضات الإلكترونية», from the approved name block) takes the place of the claim's second sentence.
+   The colon only introduced that sentence, so here the claim closes with a full stop */
+.hero-id,.pt-p{display:none}
+@media (max-width:599px){
+  .hero .eyebrow,.hero .h1b,.hero .pt-w{display:none}
+  .hero .pt-p{display:inline}
+  .hero h1{margin-top:0}
+  /* one line from 320 up: the Arabic title is 13.25 em wide, so under 375 it takes the size that fits the column (22.9 at 360) */
+  .hero-id{display:block;margin-top:var(--s24);max-width:none;font-size:max(18px,min(var(--fs-h3),calc((100vw - 2*var(--m))/13.6)));line-height:var(--lh-lead)}
+  .hero-foot{padding-top:var(--s36)}
+}
+
+/* [S2-DS1] phones: the six projects stand one under the other, each cover at the column's whole width, so the page's own scroll shows
+   all of them. The arrows, the counter and the «All work» card served the sideways strip and leave with it; the Work page stays in the menu */
+@media (max-width:599px){
+  .strip{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s48);overflow:visible;margin-inline:0;padding:0;margin-bottom:0}
+  .strip>.pc-all,.strip-g>.strip-c{display:none}
+  .strip-g>.hf-m{margin-top:var(--s48)}
+}
+
+/* [S6-DS1] phones, the Work page: a project is its title and its designs. Its kind, credit and role leave this list (the client, the agency
+   and the year open the project's own page, one tap away), the designs follow the title, and the link stands under them beside the arrows */
+@media (max-width:599px){
+  .prow{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"h h" "g g" "s c";align-items:center}
+  .prow-s .info{display:none}
+  .prow>.gal{margin-top:var(--s24)}
+  .prow-s,.prow>.gal-c{margin-top:var(--s24)}
+  .prow>.gal-c{justify-self:end}
+}
+@media (max-width:359px){.prow{grid-template-areas:"h h" "g g" "c c" "s s"}}
+
 
 /* [S1-HV3] (option C, approved by Ahmed 8 Dec 2026) phones: the opening on Ink, like the end card, and the crowning words in brass,
    the screen's one brass moment (brass on Ink, 7.24:1). The page opens on the trophy and closes on it. No design is added;

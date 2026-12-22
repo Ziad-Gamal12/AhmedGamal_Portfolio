@@ -283,6 +283,11 @@ async function partKbd(b) {
   // home strip: Next ×5 reaches the last card, then Next is disabled; ticker stop with motion on; wheel over the strip moves the page
   for (const [u, w, h] of [['/', 1366, 768], ['/en/', 1366, 768], ['/', 390, 844]]) {
     const { ctx, p } = await open(b, u, w, h, { motion: 'no-preference' }); await p.waitForTimeout(600);
+    /* [S2-DS1] (v0.19.0) phones: no strip to step through; the six projects stand one under the other at one width, with no arrows, counter or «All work» card */
+    if (w < 600) { out.strip.push(`${w} ${u} stacked: ` + await p.evaluate(() => { const vis = e => !!e && e.getClientRects().length > 0, s = document.querySelector('#work .strip');
+        const c = [...s.querySelectorAll('.pc')].filter(vis).map(e => e.getBoundingClientRect());
+        const ok = c.every((r, i) => Math.abs(r.width - c[0].width) < 1 && (!i || r.top >= c[i - 1].bottom)) && s.scrollWidth <= s.clientWidth + 1;
+        return `${c.length} projects, one column=${ok}, leftovers=${[...document.querySelectorAll('#work .strip-c,#work .pc-all')].filter(vis).length}`; })); await ctx.close(); continue; }
     const nx = p.locator('#work .arw-n'); await nx.scrollIntoViewIfNeeded();
     for (let i = 0; i < 5; i++) { await nx.click(); await p.waitForTimeout(450); }
     await p.waitForTimeout(400); const st = await p.evaluate(() => ({ cnt: (document.querySelector('#work .cnt-n') || {}).textContent, dis: document.querySelector('#work .arw-n').getAttribute('aria-disabled') }));
