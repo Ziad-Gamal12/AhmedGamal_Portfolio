@@ -1289,6 +1289,24 @@ html.vw-vt::view-transition-new(root){animation:an-in var(--t-fast) linear both!
 }
 @media (max-width:359px){.prow{grid-template-areas:"h h" "g g" "c c" "s s"}}
 
+/* [S7-DS1] (v0.20.0) phones, the project page's head: the way back and the counter share a row, the cover follows the title, and the
+   kind, the credit and the role stand under it as one block without rules. The whole cover is on the first screen in all six */
+@media (max-width:599px){
+  .pj-h{padding-top:calc(var(--hd) + var(--s24));padding-bottom:var(--s48)}
+  .pj-h .w{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:none;column-gap:var(--gut);align-items:center}
+  .pj-t{display:contents}
+  .pj-h .back{grid-column:1;grid-row:1;justify-self:start}
+  .pj-t>.no{grid-column:2;grid-row:1;justify-self:end}
+  .pj-t h1{grid-column:1/-1;grid-row:2;margin-top:var(--s24)}
+  .pj-cover{grid-column:1/-1;grid-row:3;margin-top:var(--s24)}
+  .pj-t .meta{grid-column:1/-1;grid-row:4;margin-top:var(--s24);row-gap:4px}
+  .pj-t .meta>p{border-top:0;padding-top:0}
+}
+/* [S7-DS2] phones: a chapter's role is said once, in the page's head */
+@media (max-width:599px){.chap-r{display:none}.chap-h:has(+.chap-r){margin-bottom:var(--s24)}}
+/* [S7-DS3] phones: the closing's button asks for the brief right after the story, so the story's own link to it leaves; Behance stays */
+@media (max-width:599px){.sec-f>.sf-b{display:none}}
+
 
 /* [S1-HV3] (option C, approved by Ahmed 8 Dec 2026) phones: the opening on Ink, like the end card, and the crowning words in brass,
    the screen's one brass moment (brass on Ink, 7.24:1). The page opens on the trophy and closes on it. No design is added;
