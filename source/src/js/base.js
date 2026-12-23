@@ -112,10 +112,11 @@
       fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:body,signal:ctl?ctl.signal:undefined})
         .then(function(r){done(r.ok,r.status===429||r.status>=500?'again':'stop')},function(){done(false,navigator.onLine===false?'off':'again')});
     }
+    /* every way to send passes the same checks, Try again too (N04) */
+    function whole(){var first=null;['from','name','email','org','goal'].forEach(function(n){if(flag(n,bad(n))&&!first)first=n});
+      if(first)form.querySelector('[name="'+first+'"]').focus();return !first}
     form.addEventListener('submit',function(e){
-      e.preventDefault();if(send&&send.disabled)return;var first=null;
-      ['from','name','email','org','goal'].forEach(function(n){if(flag(n,bad(n))&&!first)first=n});
-      if(first){form.querySelector('[name="'+first+'"]').focus();return}
+      e.preventDefault();if(send&&send.disabled)return;if(!whole())return;
       var data=compose();
       if(EP){post(data);return}
       /* the prototype sends nothing: the brief is composed for email or copy, and the panel's heading takes focus (C-098) */
@@ -124,7 +125,7 @@
     });
     $('#brief-edit').addEventListener('click',function(){out.hidden=true;form.hidden=false;form.elements.namedItem('name').focus()});
     $('#brief-copy').addEventListener('click',function(){copy(bstat)});
-    if(fail){$('#brief-retry').addEventListener('click',function(){post(compose())});$('#brief-fcopy').addEventListener('click',function(){copy($('#brief-fstat'))})}
+    if(fail){$('#brief-retry').addEventListener('click',function(){if(send.disabled||!whole())return;post(compose())});$('#brief-fcopy').addEventListener('click',function(){copy($('#brief-fstat'))})}
   }
   /* remember a chosen format for the brief page */
   $$('[data-brief]').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('ag-brief',a.getAttribute('data-brief'))}catch(e){}})});
