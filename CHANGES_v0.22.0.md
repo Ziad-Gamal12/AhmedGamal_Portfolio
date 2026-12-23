@@ -4,21 +4,7 @@
 
 ## 1. Needed outside the code (N01, S1)
 
-The EmailJS template `template_uk0tnuc` waits for other variable names than the ones the site sends. The test briefs of 8 and 13 December reached Gmail with no name, no email and no Reply-To; those of 2 December, from the older site, were whole. **No launch before this is fixed.**
-
-| Field | Value |
-|---|---|
-| To Email | `ahmedgeemmii@gmail.com` |
-| From Name | `{{name}}` |
-| Reply To | `{{reply_to}}` |
-| Subject | `{{subject}}` |
-
-```html
-<div dir="auto" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.8;white-space:pre-line">{{message}}</div>
-<p dir="ltr" style="font-family:Tahoma,Arial,sans-serif;font-size:12px;color:#777">{{page}}</p>
-```
-
-The content must be `{{message}}`, not `{{goal}}`: a very long brief sends `goal` empty (N09).
+The EmailJS template `template_uk0tnuc` waited for other variable names than the ones the site sends, so briefs reached Gmail with no name, no email and no Reply-To. **Done on 24 December.** The template as it stands, and the code that goes with it, are in `CHANGES_v0.22.1.md`. The content first proposed here (`{{message}}`) was not used.
 
 ## 2. Applied, one commit a code
 
