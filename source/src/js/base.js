@@ -58,7 +58,11 @@
     var pick=function(n){return $$('input[name="'+n+'"]:checked',form).map(function(r){return r.parentNode.textContent.trim()}).join(AR?'، ':', ')};
     function saveDraft(){if(form.hidden)return;try{var d={name:val('name'),org:val('org'),email:val('email'),goal:val('goal'),format:fmtIn?fmtIn.value:''};
       var r=$('input[name=from]:checked',form);d.from=r?r.value:'';sessionStorage.setItem(DRAFT,JSON.stringify(d))}catch(e){}}
-    function clearDraft(){try{sessionStorage.removeItem(DRAFT);sessionStorage.removeItem('ag-brief')}catch(e){}}
+    /* N05: a send that ended with no answer may have arrived. Until the service answers, the next one is marked «sent again» in its subject */
+    var TRY='ag-brief-try';
+    function again(){try{return !!sessionStorage.getItem(TRY)}catch(e){return false}}
+    function untry(){try{sessionStorage.removeItem(TRY)}catch(e){}}
+    function clearDraft(){untry();try{sessionStorage.removeItem(DRAFT);sessionStorage.removeItem('ag-brief')}catch(e){}}
     /* a chosen format arrives with the link (#focused …) or from the services page; a half-written brief comes back (C-123) */
     var h=location.hash.slice(1),pre={},d=null;
     try{pre=JSON.parse(sessionStorage.getItem('ag-brief')||'{}')}catch(e){}
@@ -90,15 +94,15 @@
     function copy(stat){var ok=AR?'نُسخ الموجز.':'Brief copied.',no=AR?'تعذّر النسخ. حدّد النص وانسخه يدويًا.':'Copy failed. Select the text and copy it manually.';
       try{navigator.clipboard.writeText(last.text).then(function(){stat.textContent=ok},function(){stat.textContent=no})}catch(e){stat.textContent=no}}
     /* production (C-072): a real request with four states, used once the form carries data-endpoint.
-       S10-HD1/HD4 (approved 8 Dec 2026): the failure says why. again = try again (network, timeout, 429, 5xx); off = no connection;
+       S10-HD1/HD4 (approved 8 Dec 2026): the failure says why. again = try again (network, 429, 5xx); late = no answer in 30 s, so it may have arrived (N05); off = no connection;
        stop = retrying cannot help (EmailJS refused it: quota, a disconnected Gmail, a wrong ID, or a brief over 50 KB), so email leads */
-    function params(data){return {subject:(AR?'موجز مشروع: ':'Project brief: ')+data.org,name:data.name,email:data.email,reply_to:data.email,org:data.org,
+    function params(data){return {subject:(again()?(AR?'إعادة إرسال: ':'Sent again: '):'')+(AR?'موجز مشروع: ':'Project brief: ')+data.org,name:data.name,email:data.email,reply_to:data.email,org:data.org,
       from:pick('from'),format:fmtIn&&names[fmtIn.value]?names[fmtIn.value][AR?0:1]:'',goal:data.goal,message:last.text,lang:data.lang,page:location.href}}
     /* N08: the page title and the thank-you are both whole when the screen holds them; otherwise the thank-you leads */
     function thanks(){var t=$('h1',okP.closest('section')),pad=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
       (okP.getBoundingClientRect().bottom-t.getBoundingClientRect().top<innerHeight-pad?t:okP).scrollIntoView({block:'start'})}
     function post(data){
-      var lab=send.innerHTML,ctl=window.AbortController?new AbortController():null,to=null;
+      var lab=send.innerHTML,ctl=window.AbortController?new AbortController():null,to=null,late=false;
       function done(ok,why){clearTimeout(to);send.disabled=false;send.removeAttribute('aria-busy');send.innerHTML=lab;
         if(ok){$$('[data-email]',okP).forEach(function(el){el.textContent=data.email});form.hidden=true;okP.hidden=false;form.reset();showFmt('');clearDraft(); /* N03: Back never brings a sent brief */
           thanks();okH.focus({preventScroll:true})}
@@ -112,10 +116,11 @@
       var body=EJS?JSON.stringify({service_id:EJS.s,template_id:EJS.t,user_id:EJS.k,template_params:params(data)}):JSON.stringify(data);
       if(window.TextEncoder&&new TextEncoder().encode(body).length>48000){done(false,'stop');return}
       if(navigator.onLine===false){done(false,'off');return}
-      to=setTimeout(function(){if(ctl)ctl.abort()},15000);
+      late=false;to=setTimeout(function(){late=true;if(ctl)ctl.abort()},30000);
+      try{sessionStorage.setItem(TRY,'1')}catch(e){}
       send.disabled=true;send.setAttribute('aria-busy','true');send.textContent=AR?'جارٍ الإرسال…':'Sending…';fail.hidden=true;
-      fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:body,signal:ctl?ctl.signal:undefined})
-        .then(function(r){done(r.ok,r.status===429||r.status>=500?'again':'stop')},function(){done(false,navigator.onLine===false?'off':'again')});
+      fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true,signal:ctl?ctl.signal:undefined})
+        .then(function(r){untry();done(r.ok,r.status===429||r.status>=500?'again':'stop')},function(){done(false,late?'late':navigator.onLine===false?'off':'again')});
     }
     /* every way to send passes the same checks, Try again too (N04) */
     function whole(){var first=null;['from','name','email','org','goal'].forEach(function(n){if(flag(n,bad(n))&&!first)first=n});
