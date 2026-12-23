@@ -24,7 +24,8 @@
     function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=ease(k);scrollTo(0,Math.round(y0+d*e));climb=k<1?requestAnimationFrame(f):0}
     climb=requestAnimationFrame(f)}
   function hashTarget(){var h=location.hash.slice(1);try{return h&&document.getElementById(decodeURIComponent(h))}catch(x){return null}}
-  function arrive(){if(!hashTarget())toTop()}
+  /* N10: a refresh on a section stays on it (the browser does not go back to it under manual restoration) */
+  function arrive(){var t=hashTarget();if(!t)toTop();else if(navType()==='reload')t.scrollIntoView()}
 
   /* ── arrival: every new visit starts at the top; Back and Forward return to the place the visitor left (D-13 b, C-028) ── */
   var YKEY='ag-y:'+location.pathname;
