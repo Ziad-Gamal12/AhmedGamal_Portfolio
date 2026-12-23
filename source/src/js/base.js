@@ -50,9 +50,11 @@
     var out=$('#brief-out'),outH=$('#brief-out-h'),btext=$('#brief-text'),bmail=$('#brief-mail'),bstat=$('#brief-stat'),blong=$('#brief-long');
     var okP=$('#brief-ok'),okH=$('#brief-ok-h'),fail=$('#brief-fail'),send=$('#brief-send');
     var fmtBox=$('#fmt'),fmtIn=$('#f-format'),fmtV=$('#fmt-v'),names={};try{names=JSON.parse(fmtBox.getAttribute('data-names'))}catch(e){}
-    var DRAFT='ag-brief-draft',EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,BASE={goal:'h-goal'},last={text:'',href:''};
+    var DRAFT='ag-brief-draft',EMAIL=/^[^\s@<>(),;:"]+@[^\s@<>(),;:".]+(\.[^\s@<>(),;:".]+)+$/,BASE={goal:'h-goal'},last={text:'',href:''};
     function showFmt(k){if(!fmtBox)return;if(k&&names[k]){fmtIn.value=k;fmtV.textContent=names[k][AR?0:1];fmtBox.hidden=false}else{fmtIn.value='';fmtBox.hidden=true}}
-    var val=function(n){var el=form.elements.namedItem(n);return el&&el.value?el.value.trim():''};
+    /* N06: an address pasted from a chat or a document brings direction marks, mailto:, brackets or a last comma. A reply to it would bounce */
+    function clean(v){return v.replace(/[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g,'').trim().replace(/^mailto:/i,'').replace(/^<+|>+$/g,'').replace(/[.,;:\/]+$/,'')}
+    var val=function(n){var el=form.elements.namedItem(n),v=el&&el.value?el.value.trim():'';return n==='email'?clean(v):v};
     var pick=function(n){return $$('input[name="'+n+'"]:checked',form).map(function(r){return r.parentNode.textContent.trim()}).join(AR?'، ':', ')};
     function saveDraft(){try{var d={name:val('name'),org:val('org'),email:val('email'),goal:val('goal'),format:fmtIn?fmtIn.value:''};
       var r=$('input[name=from]:checked',form);d.from=r?r.value:'';sessionStorage.setItem(DRAFT,JSON.stringify(d))}catch(e){}}
