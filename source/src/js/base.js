@@ -46,7 +46,7 @@
   if(form){
     var MAIL=(form.getAttribute('action')||'mailto:').replace(/^mailto:/,''),EP=form.getAttribute('data-endpoint');
     /* S10-HD1 (approved 8 Dec 2026, v0.17.0): EmailJS REST, no SDK, no third-party script (Q3, 6 Dec 2026) */
-    var EJS=EP&&/emailjs\.com/.test(EP)?{s:form.getAttribute('data-service'),t:form.getAttribute('data-template'),k:form.getAttribute('data-key')}:null,hp=form.elements.namedItem('website');
+    var EJS=EP&&/emailjs\.com/.test(EP)?{s:form.getAttribute('data-service'),t:form.getAttribute('data-template'),k:form.getAttribute('data-key')}:null,hp=form.elements.namedItem('ag-hp');
     var out=$('#brief-out'),outH=$('#brief-out-h'),btext=$('#brief-text'),bmail=$('#brief-mail'),bstat=$('#brief-stat'),blong=$('#brief-long');
     var okP=$('#brief-ok'),okH=$('#brief-ok-h'),fail=$('#brief-fail'),send=$('#brief-send');
     var fmtBox=$('#fmt'),fmtIn=$('#f-format'),fmtV=$('#fmt-v'),names={};try{names=JSON.parse(fmtBox.getAttribute('data-names'))}catch(e){}
@@ -101,8 +101,9 @@
           var rt=$('#brief-retry'),fm=$('#brief-fmail');rt.hidden=why==='stop';fm.className=why==='stop'?'btn':'lnk';
           var fl=$('#brief-flong');if(fl)fl.hidden=last.href.length<=2000;
           fail.hidden=false;fail.scrollIntoView({block:'nearest'});(why==='stop'?fm:rt).focus({preventScroll:true})}}
-      /* the hidden field is filled only by bots: they see the thank-you, nothing is sent (S10-HD3) */
-      if(hp&&hp.value){done(true);return}
+      /* the hidden field stops bots (S10-HD3). A password tool can fill it too, so it never says «received» (N02): the reader gets
+         the failure with the email button, and a second press sends */
+      if(hp&&hp.value){hp.value='';done(false,'stop');return}
       var body=EJS?JSON.stringify({service_id:EJS.s,template_id:EJS.t,user_id:EJS.k,template_params:params(data)}):JSON.stringify(data);
       if(window.TextEncoder&&new TextEncoder().encode(body).length>48000){done(false,'stop');return}
       if(navigator.onLine===false){done(false,'off');return}
