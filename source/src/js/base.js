@@ -95,12 +95,28 @@
       try{navigator.clipboard.writeText(last.text).then(function(){stat.textContent=ok},function(){stat.textContent=no})}catch(e){stat.textContent=no}}
     /* production (C-072): a real request with four states, used once the form carries data-endpoint.
        S10-HD1/HD4 (approved 8 Dec 2026): the failure says why. again = try again (network, 429, 5xx); late = no answer in 30 s, so it may have arrived (N05); off = no connection;
-       stop = retrying cannot help (EmailJS refused it: quota, a disconnected Gmail, a wrong ID, or a brief over 50 KB), so email leads */
+       stop = retrying cannot help (EmailJS refused it: quota, a disconnected Gmail, a wrong ID), so email leads */
     function params(data){return {subject:(again()?(AR?'إعادة إرسال: ':'Sent again: '):'')+(AR?'موجز مشروع: ':'Project brief: ')+data.org,name:data.name,email:data.email,reply_to:data.email,org:data.org,
       from:pick('from'),format:fmtIn&&names[fmtIn.value]?names[fmtIn.value][AR?0:1]:'',goal:data.goal,message:last.text,lang:data.lang,page:location.href}}
     /* N08: the page title and the thank-you are both whole when the screen holds them; otherwise the thank-you leads */
     function thanks(){var t=$('h1',okP.closest('section')),pad=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
       (okP.getBoundingClientRect().bottom-t.getBoundingClientRect().top<innerHeight-pad?t:okP).scrollIntoView({block:'start'})}
+    /* N09: a brief of any length goes from the form. EmailJS takes 50 KB a request: past it the text travels once (the message holds it
+       already), then in numbered parts. Over 5 parts, about 40 pages, is not a brief, and each part spends one of the month's requests */
+    function pack(p){
+      function wrap(q){return JSON.stringify({service_id:EJS.s,template_id:EJS.t,user_id:EJS.k,template_params:q})}
+      function size(s){return window.TextEncoder?new TextEncoder().encode(s).length:s.length*2}
+      function part(text,subject){var q={};for(var k in p)q[k]=p[k];q.goal='';q.message=text;q.subject=subject;return wrap(q)}
+      var one=wrap(p),MAX=48000;if(size(one)<=MAX)return [one];
+      one=part(p.message,p.subject);if(size(one)<=MAX)return [one];
+      var room=MAX-size(part('',p.subject+' (0/0)')),left=p.message,cut=[];
+      if(room<4000)return null;
+      while(left){var n=Math.min(left.length,room);while(size(JSON.stringify(left.slice(0,n)))>room)n=Math.floor(n*.9);
+        if(n<left.length){var sp=Math.max(left.lastIndexOf('\n',n),left.lastIndexOf(' ',n));if(sp>n*.8)n=sp+1;
+          else if(/[\ud800-\udbff]/.test(left.charAt(n-1)))n--}
+        cut.push(left.slice(0,n));left=left.slice(n);if(cut.length>5)return null}
+      return cut.map(function(t,i){return part(t,p.subject+' ('+(i+1)+'/'+cut.length+')')});
+    }
     var fails=0;
     function post(data){
       var lab=send.innerHTML,ctl=window.AbortController?new AbortController():null,to=null,late=false;
@@ -115,14 +131,19 @@
       /* the hidden field stops bots (S10-HD3). A password tool can fill it too, so it never says «received» (N02): the reader gets
          the failure with the email button, and a second press sends */
       if(hp&&hp.value){hp.value='';done(false,'stop');return}
-      var body=EJS?JSON.stringify({service_id:EJS.s,template_id:EJS.t,user_id:EJS.k,template_params:params(data)}):JSON.stringify(data);
-      if(window.TextEncoder&&new TextEncoder().encode(body).length>48000){done(false,'stop');return}
+      var bodies=EJS?pack(params(data)):[JSON.stringify(data)];
+      if(!bodies){done(false,'stop');return}
       if(navigator.onLine===false){done(false,'off');return}
-      late=false;to=setTimeout(function(){late=true;if(ctl)ctl.abort()},30000);
       try{sessionStorage.setItem(TRY,'1')}catch(e){}
       send.disabled=true;send.setAttribute('aria-busy','true');send.textContent=AR?'جارٍ الإرسال…':'Sending…';fail.hidden=true;
+      ship(0);
+      function ship(i){var body=bodies[i];
+      late=false;to=setTimeout(function(){late=true;if(ctl)ctl.abort()},30000);
       fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true,signal:ctl?ctl.signal:undefined})
-        .then(function(r){untry();done(r.ok,r.status===429||r.status>=500?'again':'stop')},function(){done(false,late?'late':navigator.onLine===false?'off':'again')});
+        .then(function(r){
+          if(r.ok&&i<bodies.length-1){clearTimeout(to);setTimeout(function(){ship(i+1)},1200);return} /* the service takes one request a second; a part that fails after another arrived leaves the next send marked */
+          if(!i)untry();done(r.ok,r.status===429||r.status>=500?'again':'stop')},function(){done(false,late?'late':navigator.onLine===false?'off':'again')});
+      }
     }
     /* every way to send passes the same checks, Try again too (N04) */
     function whole(){var first=null;['from','name','email','org','goal'].forEach(function(n){if(flag(n,bad(n))&&!first)first=n});
