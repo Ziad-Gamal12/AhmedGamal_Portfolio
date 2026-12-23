@@ -161,6 +161,10 @@
     $('#brief-copy').addEventListener('click',function(){copy(bstat)});
     if(fail){$('#brief-retry').addEventListener('click',function(){if(send.disabled||!whole())return;post(compose())});$('#brief-fcopy').addEventListener('click',function(){copy($('#brief-fstat'))})}
   }
+  /* N07: the language link opens the same section, or the brief with the same format */
+  $$('a.lang').forEach(function(a){a.addEventListener('click',function(){var h=location.hash.slice(1),f=$('#fmt'),t=null;
+    if(!h)return;try{t=document.getElementById(decodeURIComponent(h))}catch(e){}
+    if(t||(f&&!f.hidden))a.hash=h})});
   /* remember a chosen format for the brief page */
   $$('[data-brief]').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('ag-brief',a.getAttribute('data-brief'))}catch(e){}})});
 })();
