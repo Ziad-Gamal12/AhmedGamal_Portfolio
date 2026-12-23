@@ -94,11 +94,14 @@
        stop = retrying cannot help (EmailJS refused it: quota, a disconnected Gmail, a wrong ID, or a brief over 50 KB), so email leads */
     function params(data){return {subject:(AR?'موجز مشروع: ':'Project brief: ')+data.org,name:data.name,email:data.email,reply_to:data.email,org:data.org,
       from:pick('from'),format:fmtIn&&names[fmtIn.value]?names[fmtIn.value][AR?0:1]:'',goal:data.goal,message:last.text,lang:data.lang,page:location.href}}
+    /* N08: the page title and the thank-you are both whole when the screen holds them; otherwise the thank-you leads */
+    function thanks(){var t=$('h1',okP.closest('section')),pad=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
+      (okP.getBoundingClientRect().bottom-t.getBoundingClientRect().top<innerHeight-pad?t:okP).scrollIntoView({block:'start'})}
     function post(data){
       var lab=send.innerHTML,ctl=window.AbortController?new AbortController():null,to=null;
       function done(ok,why){clearTimeout(to);send.disabled=false;send.removeAttribute('aria-busy');send.innerHTML=lab;
         if(ok){$$('[data-email]',okP).forEach(function(el){el.textContent=data.email});form.hidden=true;okP.hidden=false;form.reset();showFmt('');clearDraft(); /* N03: Back never brings a sent brief */
-          okP.scrollIntoView({block:'start'});okH.focus({preventScroll:true})}
+          thanks();okH.focus({preventScroll:true})}
         else{why=why||'again';$('#brief-fmail').href=last.href;$$('[data-f]',fail).forEach(function(p){p.hidden=p.getAttribute('data-f')!==why});
           var rt=$('#brief-retry'),fm=$('#brief-fmail');rt.hidden=why==='stop';fm.className=why==='stop'?'btn':'lnk';
           var fl=$('#brief-flong');if(fl)fl.hidden=last.href.length<=2000;
