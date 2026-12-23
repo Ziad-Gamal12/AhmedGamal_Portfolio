@@ -96,20 +96,21 @@
     /* production (C-072): a real request with four states, used once the form carries data-endpoint.
        S10-HD1/HD4 (approved 8 Dec 2026): the failure says why. again = try again (network, 429, 5xx); late = no answer in 30 s, so it may have arrived (N05); off = no connection;
        stop = retrying cannot help (EmailJS refused it: quota, a disconnected Gmail, a wrong ID), so email leads */
+    /* N01: these are the names the EmailJS template prints (template_uk0tnuc, CHANGES_v0.22.1). A name changed on one side only arrives
+       empty: that is how briefs came with no name and no email. tools/review/form.js holds the same list */
     function params(data){return {subject:(again()?(AR?'إعادة إرسال: ':'Sent again: '):'')+(AR?'موجز مشروع: ':'Project brief: ')+data.org,name:data.name,email:data.email,reply_to:data.email,org:data.org,
-      from:pick('from'),format:fmtIn&&names[fmtIn.value]?names[fmtIn.value][AR?0:1]:'',goal:data.goal,message:last.text,lang:data.lang,page:location.href}}
+      from:pick('from'),format:fmtIn&&names[fmtIn.value]?names[fmtIn.value][AR?0:1]:(AR?'لم تُحدَّد':'Not chosen'),goal:data.goal,lang:AR?'العربية':'الإنجليزية',page:location.href}}
     /* N08: the page title and the thank-you are both whole when the screen holds them; otherwise the thank-you leads */
     function thanks(){var t=$('h1',okP.closest('section')),pad=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
       (okP.getBoundingClientRect().bottom-t.getBoundingClientRect().top<innerHeight-pad?t:okP).scrollIntoView({block:'start'})}
-    /* N09: a brief of any length goes from the form. EmailJS takes 50 KB a request: past it the text travels once (the message holds it
-       already), then in numbered parts. Over 5 parts, about 40 pages, is not a brief, and each part spends one of the month's requests */
+    /* N09: a brief of any length goes from the form. EmailJS takes 50 KB a request, about 23,000 Arabic letters: past it the text goes in
+       numbered parts. Over 5 parts, about 40 pages, is not a brief, and each part spends one of the month's requests */
     function pack(p){
-      function wrap(q){return JSON.stringify({service_id:EJS.s,template_id:EJS.t,user_id:EJS.k,template_params:q})}
       function size(s){return window.TextEncoder?new TextEncoder().encode(s).length:s.length*2}
-      function part(text,subject){var q={};for(var k in p)q[k]=p[k];q.goal='';q.message=text;q.subject=subject;return wrap(q)}
-      var one=wrap(p),MAX=48000;if(size(one)<=MAX)return [one];
-      one=part(p.message,p.subject);if(size(one)<=MAX)return [one];
-      var room=MAX-size(part('',p.subject+' (0/0)')),left=p.message,cut=[];
+      function part(text,subject){var q={};for(var k in p)q[k]=p[k];q.goal=text;q.subject=subject;
+        return JSON.stringify({service_id:EJS.s,template_id:EJS.t,user_id:EJS.k,template_params:q})}
+      var one=part(p.goal,p.subject),MAX=48000;if(size(one)<=MAX)return [one];
+      var room=MAX-size(part('',p.subject+' (0/0)')),left=p.goal,cut=[];
       if(room<4000)return null;
       while(left){var n=Math.min(left.length,room);while(size(JSON.stringify(left.slice(0,n)))>room)n=Math.floor(n*.9);
         if(n<left.length){var sp=Math.max(left.lastIndexOf('\n',n),left.lastIndexOf(' ',n));if(sp>n*.8)n=sp+1;
