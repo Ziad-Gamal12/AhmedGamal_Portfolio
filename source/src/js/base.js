@@ -56,7 +56,7 @@
     function clean(v){return v.replace(/[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g,'').trim().replace(/^mailto:/i,'').replace(/^<+|>+$/g,'').replace(/[.,;:\/]+$/,'')}
     var val=function(n){var el=form.elements.namedItem(n),v=el&&el.value?el.value.trim():'';return n==='email'?clean(v):v};
     var pick=function(n){return $$('input[name="'+n+'"]:checked',form).map(function(r){return r.parentNode.textContent.trim()}).join(AR?'، ':', ')};
-    function saveDraft(){try{var d={name:val('name'),org:val('org'),email:val('email'),goal:val('goal'),format:fmtIn?fmtIn.value:''};
+    function saveDraft(){if(form.hidden)return;try{var d={name:val('name'),org:val('org'),email:val('email'),goal:val('goal'),format:fmtIn?fmtIn.value:''};
       var r=$('input[name=from]:checked',form);d.from=r?r.value:'';sessionStorage.setItem(DRAFT,JSON.stringify(d))}catch(e){}}
     function clearDraft(){try{sessionStorage.removeItem(DRAFT);sessionStorage.removeItem('ag-brief')}catch(e){}}
     /* a chosen format arrives with the link (#focused …) or from the services page; a half-written brief comes back (C-123) */
@@ -97,7 +97,7 @@
     function post(data){
       var lab=send.innerHTML,ctl=window.AbortController?new AbortController():null,to=null;
       function done(ok,why){clearTimeout(to);send.disabled=false;send.removeAttribute('aria-busy');send.innerHTML=lab;
-        if(ok){$$('[data-email]',okP).forEach(function(el){el.textContent=data.email});form.hidden=true;okP.hidden=false;clearDraft();
+        if(ok){$$('[data-email]',okP).forEach(function(el){el.textContent=data.email});form.hidden=true;okP.hidden=false;form.reset();showFmt('');clearDraft(); /* N03: Back never brings a sent brief */
           okP.scrollIntoView({block:'start'});okH.focus({preventScroll:true})}
         else{why=why||'again';$('#brief-fmail').href=last.href;$$('[data-f]',fail).forEach(function(p){p.hidden=p.getAttribute('data-f')!==why});
           var rt=$('#brief-retry'),fm=$('#brief-fmail');rt.hidden=why==='stop';fm.className=why==='stop'?'btn':'lnk';
