@@ -20,9 +20,12 @@ with sync_playwright() as p:
         gs=[c.new_page() for c in cs]
         for l in ('','en/'):
             for q in PG:
-                o=[]
+                for ms in (200,700,1500): # a late font or image reads as a difference: it counts only if it is still there on the third look
+                    o=[]
+                    for g,u in zip(gs,(A,B)):
+                        g.goto(f'http://127.0.0.1:{u}/{l}{q}'); g.evaluate('()=>document.fonts.ready'); g.wait_for_timeout(ms); o.append(g.evaluate(J))
+                    if o[0]==o[1]: break
                 for g,u in zip(gs,(A,B)):
-                    g.goto(f'http://127.0.0.1:{u}/{l}{q}'); g.evaluate('()=>document.fonts.ready'); g.wait_for_timeout(200); o.append(g.evaluate(J))
                     if g.evaluate('document.documentElement.scrollWidth>innerWidth'): print('SIDEWAYS SCROLL','before' if u==A else 'after',f'{w}x{h}',l+q)
                 n+=1
                 if len(o[0])!=len(o[1]): print(f'{w}x{h}',l+q or '/','elements',len(o[0]),'->',len(o[1])); t+=1; continue

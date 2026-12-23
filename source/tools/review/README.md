@@ -10,6 +10,8 @@
 | `boards.py` | الصفحات الـ 24 كاملة على الهاتف والتابلت والديسكتوب، في لوحات بأسماء الصفحات (claude/33) | `python3 tools/review/boards.py dist out phone tablet desktop` |
 | `compare.py` | يقارن كل عنصر بين نسختين مبنيتين على 16 مقاسًا باللغتين، ويطبع المختلف فقط (claude/33) | `python3 tools/review/compare.py before/dist after/dist 393x722 1440x900` |
 | `pair.py` | صورة قبل وبعد عليها الرمز، لأي صفحة ومقاس وقسم (claude/33) | `python3 tools/review/pair.py before/dist after/dist L03.jpg L03 work/bright-future/ 834x1112 ".arc5"` |
+| `form.js` | نموذج الموجز بكل حالاته باللغتين، بخدمة إرسال مُحاكاة: لا تخرج رسالة حقيقية. ينتهي بعدد الناجح والفاشل | `node tools/review/form.js http://localhost:8013` |
+| `links.js` | يضغط كل رابط داخلي ظاهر في الصفحات الـ 24 ويتأكد من الوصول | `node tools/review/links.js http://localhost:8013 393x722` |
 | `boards_template.py` | لوحات قبل وبعد لكل رمز: نفس الصفحة والمقاس والعنصر من خادمين. القاموس `CH` فيه رموز جولة typeset كمثال؛ استبدله برموز الجولة الحالية | `python3 -I tools/review/boards_template.py http://localhost:8014 http://localhost:8013 out/boards` |
 
 قواعد اللوحة: المقاس مكتوب بالـ CSS، والقبل والبعد على المقاس نفسه، والرمز في العنوان.
