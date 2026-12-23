@@ -115,6 +115,7 @@
     /* every way to send passes the same checks, Try again too (N04) */
     function whole(){var first=null;['from','name','email','org','goal'].forEach(function(n){if(flag(n,bad(n))&&!first)first=n});
       if(first)form.querySelector('[name="'+first+'"]').focus();return !first}
+    form.noValidate=true; /* N13: the script brings its own messages; without it the browser checks the fields */
     form.addEventListener('submit',function(e){
       e.preventDefault();if(send&&send.disabled)return;if(!whole())return;
       var data=compose();
