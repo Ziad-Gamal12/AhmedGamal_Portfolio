@@ -101,12 +101,14 @@
     /* N08: the page title and the thank-you are both whole when the screen holds them; otherwise the thank-you leads */
     function thanks(){var t=$('h1',okP.closest('section')),pad=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
       (okP.getBoundingClientRect().bottom-t.getBoundingClientRect().top<innerHeight-pad?t:okP).scrollIntoView({block:'start'})}
+    var fails=0;
     function post(data){
       var lab=send.innerHTML,ctl=window.AbortController?new AbortController():null,to=null,late=false;
       function done(ok,why){clearTimeout(to);send.disabled=false;send.removeAttribute('aria-busy');send.innerHTML=lab;
-        if(ok){$$('[data-email]',okP).forEach(function(el){el.textContent=data.email});form.hidden=true;okP.hidden=false;form.reset();showFmt('');clearDraft(); /* N03: Back never brings a sent brief */
+        if(ok){$$('[data-email]',okP).forEach(function(el){el.textContent=data.email});form.hidden=true;okP.hidden=false;fails=0;form.reset();showFmt('');clearDraft(); /* N03: Back never brings a sent brief */
           thanks();okH.focus({preventScroll:true})}
-        else{why=why||'again';$('#brief-fmail').href=last.href;$$('[data-f]',fail).forEach(function(p){p.hidden=p.getAttribute('data-f')!==why});
+        else{why=why||'again';if((why==='again'||why==='late')&&++fails>1)why='stop'; /* N12: the second failure in a row leads with email */
+          $('#brief-fmail').href=last.href;$$('[data-f]',fail).forEach(function(p){p.hidden=p.getAttribute('data-f')!==why});
           var rt=$('#brief-retry'),fm=$('#brief-fmail');rt.hidden=why==='stop';fm.className=why==='stop'?'btn':'lnk';
           var fl=$('#brief-flong');if(fl)fl.hidden=last.href.length<=2000;
           fail.hidden=false;fail.scrollIntoView({block:'nearest'});(why==='stop'?fm:rt).focus({preventScroll:true})}}
