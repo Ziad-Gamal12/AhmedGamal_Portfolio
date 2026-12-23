@@ -317,7 +317,9 @@
   }).filter(function(g){return g.length});
   if(groups.length&&window.HTMLDialogElement){
     var dlg=document.createElement('dialog');dlg.className='vw md';dlg.setAttribute('aria-label',T.name);
-    var pg=rtl()?['→','←']:['←','→'];
+    /* [OP5] (v0.21.1) the two arrows are drawn, like every arrow on the pages (drawArrows in build.mjs) */
+    var aw=function(d){return '<svg class="aw" viewBox="0 0 876 800"><path d="'+d+'"/></svg>'},
+        L=aw('M829 400H105M453 50 103 400 453 750'),N=aw('M47 400H771M423 50 773 400 423 750'),pg=rtl()?[N,L]:[L,N];
     dlg.innerHTML='<div class="vw-bar"><p class="vw-n" aria-live="polite"></p><button class="vw-x" type="button"></button></div><div class="vw-st"></div>'+
       '<div class="vw-nav"><button class="arw vw-p" type="button"><span aria-hidden="true">'+pg[0]+'</span></button><button class="arw vw-nx" type="button"><span aria-hidden="true">'+pg[1]+'</span></button></div>';
     document.body.appendChild(dlg);

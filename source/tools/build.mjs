@@ -180,6 +180,32 @@ function hideArrows(doc) { // C-094: a link's or button's name never includes an
     walk(el);
   }
 }
+/* [OP5] (v0.21.1) the site draws its own ← and →, as it already draws ↗ (svg.ne). In the source they stay characters; here each one becomes
+   an svg.aw, so no arrow waits for a font, and the Adobe web project does not need a character set that carries them. site.js draws the
+   viewer's two the same way. The word beside an arrow is untouched, and a screen reader never read the arrow (C-094). */
+const AW = { '←': 'M829 400H105M453 50 103 400 453 750', '→': 'M47 400H771M423 50 773 400 423 750' };
+const awSvg = c => `<svg class="aw" viewBox="0 0 876 800" aria-hidden="true"><path d="${AW[c]}"/></svg>`;
+function drawArrows(doc) {
+  const walk = n => { for (const c of [...n.childNodes]) {
+    if (c.nodeType === 1) { if (!/^(script|style|svg)$/i.test(c.tagName)) walk(c); continue; }
+    if (c.nodeType !== 3 || !/[←→]/.test(c.textContent)) continue;
+    const box = doc.createElement('span'); box.innerHTML = c.textContent.split(/([←→])/).map(s => AW[s] ? awSvg(s) : s.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('');
+    for (const k of [...box.childNodes]) c.parentNode.insertBefore(k, c); c.parentNode.removeChild(c);
+  } };
+  walk(doc.querySelector('body'));
+}
+/* [T-FT1] (v0.21.1) the Adobe web project serves Acumin with a lighter character set. Every character below was seen in that set on the real
+   face (23 December 2026). A page that prints anything else would show it in another font with no error, so the build names it:
+   a warning in review, a stop in prod. A new character is fine once it is checked on checks/adobe-kit-check.html and added here.
+   CoFo Sans Pro Arabic is served with All Characters and stays so: Arabic is checked only against what the site has printed so far. */
+const KIT_LATIN = new Set('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&(),-./:;@©«·»’“”…!?+_#%*="\'–—‘€£éüñç×');
+const KIT_ARABIC = new Set('ءآأؤإئابةتثجحخدذرزسشصضطظعغـفقكلمنهوىيًٌٍَُِّْ،؛؟٠١٢٣٤٥٦٧٨٩٪');
+const kitMiss = text => [...new Set(text.replace(/[\s\u00a0\u200b-\u200f\u2060\u2066-\u2069\ufeff]/g, ''))].filter(c => !KIT_LATIN.has(c) && !KIT_ARABIC.has(c));
+function printed(doc) { // what a page can show: its text, and the attributes that become text
+  let t = ''; const walk = n => { for (const c of n.childNodes) { if (c.nodeType === 3) t += c.textContent; else if (c.nodeType === 1 && !/^(script|style|svg|noscript)$/i.test(c.tagName)) {
+    for (const a of ['placeholder', 'value', 'data-cur']) t += c.getAttribute(a) || ''; walk(c); } } };
+  walk(doc.querySelector('body')); return t;
+}
 /* S1-T2: «الرياضات الإلكترونية» never breaks across lines. The term, with a short preposition right before it and the punctuation
    right after it, is wrapped in a phrase lock (.lk) wherever it appears in the body, so new pages inherit the rule. */
 const TERM = /((?:(?:في|من|إلى|على|عن|مع)\s+)?(?:ال|لل)رياضات\s+الإلكترونية[،.:؛]?)/g;
@@ -265,6 +291,7 @@ async function buildPage(p, lang) {
     img.parentNode.replaceChild(pic, img); pic.appendChild(img);
   }
   hideArrows(doc);
+  drawArrows(doc);
   lockTerms(doc, TERM);
   lockTerms(doc, NAMES);
   lockTerms(doc, AR_NAMES);
@@ -274,6 +301,8 @@ async function buildPage(p, lang) {
   /* the page address, printed under the title (C-128) */
   const main = doc.querySelector('main');
   if (main) { const pu = doc.createElement('p'); pu.setAttribute('class', 'purl'); pu.setAttribute('aria-hidden', 'true'); pu.setAttribute('dir', 'ltr'); pu.setAttribute('lang', 'en'); pu.textContent = SITE + url; main.insertBefore(pu, main.firstChild); }
+  const off = kitMiss(printed(doc)); // T-FT1
+  if (off.length) { const msg = `${url}: not in the fonts' character set: ${off.join(' ')}`; if (MODE === 'prod') problems.push(msg); else console.warn('T-FT1 ' + msg); }
   const cov = doc.querySelector('.pj-cover img');
   doc.querySelector('head').innerHTML = head(p, lang, url, cov && cov.getAttribute('alt'));
   let out = '<!DOCTYPE html>\n' + html.outerHTML.replace(/<!--(?!\[)[\s\S]*?-->/g, '') + '\n';
@@ -285,7 +314,7 @@ async function buildPage(p, lang) {
 
 const report = [];
 for (const p of PAGES) for (const lang of LANGS) report.push(await buildPage(p, lang));
-if (problems.length) { console.error('PROD BUILD FAILED: placeholders remain\n' + problems.join('\n')); process.exit(1); }
+if (problems.length) { console.error('PROD BUILD FAILED: placeholders remain, or a character the fonts do not carry (T-FT1)\n' + problems.join('\n')); process.exit(1); }
 
 /* ── site files ── */
 const idx = PAGES.filter(p => !p.noindex);

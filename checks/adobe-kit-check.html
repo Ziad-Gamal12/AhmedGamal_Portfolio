@@ -29,6 +29,7 @@ table{border-collapse:collapse;width:100%;max-width:1100px}th,td{text-align:star
 <body>
 <h1>فحص حزمة Adobe للموقع (yix6bdk)</h1>
 <p>افتح الصفحة دي من الجهاز على كروم <b>قبل</b> أي تغيير في مشروع الويب على Adobe Fonts، وصوّرها. وبعد حذف الأوزان أو تفعيل Language Subsetting، استنى دقيقتين، وافتحها تاني بـ Ctrl+F5 وصوّرها. الصفحة بتحمّل نفس حزمة الموقع، وبتسأل الخط الحقيقي عن كل حرف بيظهر في الموقع: موجود ولا لأ.</p>
+<p><b>الإعداد المعتمد (23 ديسمبر):</b> CoFo Sans Pro Arabic على All Characters دايمًا، بوزني 500 و700. وAcumin Variable على Default. وOpenType features شغالة، وFont display على swap.</p>
 <p><b>المهم المقارنة:</b> أي حرف يطلع ناقص في صورة «بعد» ومكانش ناقص في صورة «قبل»، يبقى الإعداد الجديد هو اللي أسقطه، فرجّع All Characters.</p>
 <p class="mu">الحرف اللي يقع من الحزمة بيظهر على الموقع بخط تاني من غير أي خطأ ظاهر، عشان كده الفحص ده. والأحجام بالكيلوبايت تظهر هنا لو Adobe سمح بقراءتها، وإلا خدها من تبويب Network.</p>
 <div id="verdict">جارٍ التحميل…</div>
@@ -42,12 +43,13 @@ table{border-collapse:collapse;width:100%;max-width:1100px}th,td{text-align:star
 <div id="specs"></div>
 <script>
 {
-  /* every character the site prints (v0.18.0 pages, plus the arrows ← →, the dot and the viewer's strings), and the common Arabic punctuation.
+  /* every character the site prints (v0.18.0 pages, the dot and the viewer's strings), and the common Arabic punctuation.
      T-PL2 (v0.18.3): ↗ left the list. The site draws it as an SVG, never as a character, and Acumin has no such glyph, so the page reported
-     five problems (one for each Acumin weight) that the site does not have. The verdict now names what is missing */
+     five problems (one for each Acumin weight) that the site does not have. The verdict now names what is missing.
+     OP5 (v0.21.1): ← and → left it too: the site draws them (svg.aw). The settings this page guards: CoFo on All Characters, Acumin on Default */
   const AR = 'ءآأؤإئابةتثجحخدذرزسشصضطظعغـفقكلمنهوىيًَُّ،؛؟';
   const SHARED = '«»·…0123456789';   /* inside Arabic lines: CoFo draws them if it has them, Acumin (next in the site's stack) if not */
-  const LAT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&(),-./:;@©«·»’“”…←→!?';
+  const LAT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&(),-./:;@©«·»’“”…!?';
   /* the faces and weights the site uses (13_Typography, DESIGN.md): CoFo 500 and 700; Acumin at 360, 400, 500, 650 and 700 */
   const CO = '"cofo-sans-pro-arabic"', AC = '"acumin-variable"';
   const FACES = [

@@ -148,6 +148,12 @@ button{touch-action:manipulation}
 p,dd,li,figcaption,.lead{text-wrap:pretty}
 h1,h2,h3,.disp,blockquote{text-wrap:balance}
 .ne{display:inline-block;width:.78em;height:.78em;margin-inline-start:.3em;vertical-align:-.02em}
+/* [OP5] (v0.21.1) ← and → drawn by the site (build.mjs, drawArrows). Each takes the width, the height on the line and the stroke of the
+   arrow the real face drew there, so nothing around it moves: Acumin 500 by default, CoFo 500 inside an Arabic link, Acumin 700 condensed
+   after the next project's name */
+.aw{display:inline-block;width:.876em;height:.8em;vertical-align:-.0425em;fill:none;stroke:currentColor;stroke-width:80;stroke-linejoin:miter;overflow:visible}
+html[lang=ar] :is(.lnk,.back) .aw{width:.8em;height:.7306em;vertical-align:-.047em}
+.next .n .aw{stroke-width:111;margin-inline-end:-.091em}
 .sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* [G-PL5] (v0.18.1) selected text in the palette, never the browser's blue: the ground's text colour as the block, the ground's colour as the text
    (roles, so every ground and the phone's ink opening follow); on brass the text is paper, and inside a solid block the inverse:
