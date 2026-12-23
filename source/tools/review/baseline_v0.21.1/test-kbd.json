@@ -1,0 +1,48 @@
+{
+ "pages": [
+  "/",
+  "/404.html",
+  "/about/",
+  "/brief/",
+  "/en/",
+  "/en/404.html",
+  "/en/about/",
+  "/en/brief/",
+  "/en/services/",
+  "/en/work/",
+  "/en/work/bright-future/",
+  "/en/work/fifae-world-cup-riyadh-2024/",
+  "/en/work/prime-eleague-2026/",
+  "/en/work/saudi-eleague-pubg-mobile/",
+  "/en/work/saudi-esports-awards-2025/",
+  "/en/work/saudi-national-esports-team-2026/",
+  "/services/",
+  "/work/",
+  "/work/bright-future/",
+  "/work/fifae-world-cup-riyadh-2024/",
+  "/work/prime-eleague-2026/",
+  "/work/saudi-eleague-pubg-mobile/",
+  "/work/saudi-esports-awards-2025/",
+  "/work/saudi-national-esports-team-2026/"
+ ],
+ "ran": "2026-12-23T13:37:47.882Z",
+ "secs": 20,
+ "kbd": {
+  "skip": [],
+  "hidden": [],
+  "noRing": [],
+  "strip": [
+   "1366 / after Next×5: 06 nextDisabled=true",
+   "1366 /en/ after Next×5: 06 nextDisabled=true",
+   "390 / stacked: 6 projects, one column=true, leftovers=0"
+  ],
+  "ticker": [
+   "1366 / pressed=true movingAfterStopAndBlur=false",
+   "1366 /en/ pressed=true movingAfterStopAndBlur=false"
+  ],
+  "wheel": [
+   "1366 / vertical wheel over the strip moved the page by 720 px",
+   "1366 /en/ vertical wheel over the strip moved the page by 720 px"
+  ]
+ }
+}
